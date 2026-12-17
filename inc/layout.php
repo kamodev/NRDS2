@@ -115,13 +115,17 @@ function nrds_get_sidebars() {
 }
 
 /**
- * Body classes for the site width and sidebars.
+ * Body classes for the site width, sidebars, button style and sticky header.
  *
  * @param array $classes Body classes.
  * @return array
  */
 function nrds_layout_body_class( $classes ) {
 	$classes[] = 'full' === nrds_setting( 'site_width' ) ? 'nrds-fullscreen' : 'nrds-sized';
+	$classes[] = 'nrds-buttons-' . nrds_setting( 'button_style' );
+	if ( 'on' === nrds_setting( 'sticky_header' ) ) {
+		$classes[] = 'nrds-sticky-header';
+	}
 
 	$sidebars = nrds_get_sidebars();
 	foreach ( $sidebars as $side => $area ) {

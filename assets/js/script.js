@@ -6,7 +6,8 @@ jQuery(document).ready(function($) {
     var headerPlaceholder = $('<div class="nrd-header-placeholder" aria-hidden="true"></div>').hide().insertAfter(header);
 
     $(window).scroll(function() {
-        if (!header.length) return;
+        // Theme Settings → Header can turn the sticky header off
+        if (!header.length || !$('body').hasClass('nrds-sticky-header')) return;
         if ($(window).scrollTop() > headerOffset) {
             if (!header.hasClass(stickyClass)) {
                 headerPlaceholder.height(header.outerHeight()).show();
@@ -171,6 +172,23 @@ jQuery(document).ready(function($) {
             }
         }, 10);
     });
+
+    // Back-to-top button (Theme Settings → Layout): shows after scrolling down
+    var toTop = $('.nrds-to-top');
+    if (toTop.length) {
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var updateToTop = function() {
+            toTop.prop('hidden', $(window).scrollTop() < 400);
+        };
+        $(window).on('scroll', updateToTop);
+        updateToTop();
+        toTop.on('click', function() {
+            window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+            // Move keyboard focus back to the top of the page too
+            var first = $('#masthead a').first()[0];
+            if (first) first.focus({ preventScroll: true });
+        });
+    }
 
     // Submenus: the chevron toggles added by inc/navigation.php open them as
     // dropdowns on wide screens (hover and keyboard focus open them too, in

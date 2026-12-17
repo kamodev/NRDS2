@@ -99,18 +99,41 @@ function nrds_footer_brand_has_content() {
 }
 
 /**
- * Date, author and categories for a post.
+ * Whether any post detail (date, author, categories) is turned on in
+ * Theme Settings → Blog.
+ *
+ * @return bool
+ */
+function nrds_has_post_meta() {
+	foreach ( array( 'meta_date', 'meta_author', 'meta_categories' ) as $key ) {
+		if ( 'show' === nrds_setting( $key ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Date, author and categories for a post, as turned on in Theme Settings → Blog.
  */
 function nrds_posted_on() {
-	printf(
+	$date   = 'show' === nrds_setting( 'meta_date' ) ? '<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time>' : '';
+	$author = 'show' === nrds_setting( 'meta_author' ) && get_the_author() ? '<a href="' . esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a>' : '';
+
+	if ( $date && $author ) {
 		/* translators: 1: date, 2: author link. */
-		wp_kses_post( __( 'Posted on %1$s by %2$s', 'nrds-theme' ) ),
-		'<time datetime="' . esc_attr( get_the_date( DATE_W3C ) ) . '">' . esc_html( get_the_date() ) . '</time>',
-		'<a href="' . esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a>'
-	);
-	$cats = get_the_category_list( ', ' );
-	if ( $cats && 'post' === get_post_type() ) {
-		echo ' &middot; ' . wp_kses_post( $cats );
+		printf( wp_kses_post( __( 'Posted on %1$s by %2$s', 'nrds-theme' ) ), $date, $author ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	} elseif ( $date ) {
+		/* translators: %s: date. */
+		printf( wp_kses_post( __( 'Posted on %s', 'nrds-theme' ) ), $date ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	} elseif ( $author ) {
+		/* translators: %s: author link. */
+		printf( wp_kses_post( __( 'By %s', 'nrds-theme' ) ), $author ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	}
+
+	$cats = 'show' === nrds_setting( 'meta_categories' ) && 'post' === get_post_type() ? get_the_category_list( ', ' ) : '';
+	if ( $cats ) {
+		echo ( $date || $author ? ' &middot; ' : '' ) . wp_kses_post( $cats );
 	}
 }
 
@@ -148,6 +171,21 @@ function nrds_page_header( $title, $description = '' ) {
 		<?php endif; ?>
 	</header>
 	<?php
+}
+
+/**
+ * Classes for the post list wrapper, from Theme Settings → Blog.
+ *
+ * @return string
+ */
+function nrds_posts_classes() {
+	$classes = array( 'nrds-posts' );
+	if ( 'list' === nrds_setting( 'blog_layout' ) ) {
+		$classes[] = 'nrds-posts--list';
+	} elseif ( 'auto' !== nrds_setting( 'blog_columns' ) ) {
+		$classes[] = 'nrds-posts--cols-' . absint( nrds_setting( 'blog_columns' ) );
+	}
+	return implode( ' ', $classes );
 }
 
 /**

@@ -23,10 +23,24 @@ A custom WordPress theme for National Readiness & Defense: color themes, a sized
   - *Site width*: **Sized** (centered, with a maximum content width set by the slider) or **Full screen** (edge to edge).
   - *Sidebars*: turn the left and right sidebars on or off separately for the front page, posts, pages, and the blog/archives/search. A sidebar only appears when its widget area has widgets.
   - Single posts and pages can override the sidebars in the **Sidebars** box on their edit screen. The **Full Width (no sidebars)** page template never shows them.
-  - *Post header image*: show or hide the featured image banner on single posts.
+  - *Buttons*: angled (knife-edge, the default), rounded (with a corner radius) or square corners, for theme, block, form and WooCommerce buttons.
+  - *Back-to-top button*: a round button that appears after scrolling down.
+- **Header**: sticky header on/off, the thin top bar on/off, the header logo's width, and an optional header button (text and link, for example "Book a Class"; hidden on phones).
+- **Typography**: body and heading fonts (a list of Google Fonts plus system and Georgia fonts that need no download), base text size, headings in capitals or as typed, and whether fonts load from Google Fonts at all. Only the two chosen fonts are loaded, and the block editor uses them too.
 - **Colors**: a four-color palette (Primary, Dark, Secondary, Light). The defaults are the logo colors: orange `#ff4c00`, black, charcoal `#333333` and white. Color themes fill in all four colors at once (NRDS Blaze, Navy & Orange, Signal Red, Field Olive, Woodland, Desert Tan); every theme keeps white as the light color. The screen shows a live preview and checks the text contrast of each combination. The palette also becomes the block editor's color palette.
+- **Blog**: grid or list layout, column count (automatic, 2, 3 or 4), featured images in lists, excerpt length, the "Read more" text, which post details show (date, author, categories), and tags and previous/next links on single posts.
+- **Post Header**: the banner with the title over an image at the top of posts, and of pages if turned on. See *Post header* below.
 - **Footer**: brand column on/off, footer logo, about text, social links (Facebook, Instagram, X, YouTube, LinkedIn, email), a disclaimer band and the copyright line (`{year}` is replaced with the current year).
   - *Footer logo*: upload a **light version** (for dark backgrounds) and a **dark version** (for light backgrounds) from the Media Library, then choose what the footer shows: **Automatic** (the light version on a dark footer, the dark version on a light one, judged from the palette's Dark color), either version, the header's site logo, the site name as text, or **Off**. Off hides only the logo; the about text and social icons stay. If the version needed hasn't been uploaded, the footer falls back to the site logo, then the site name.
+
+### Post header
+
+Posts show a header banner by default. The banner uses, in order: the post's featured image, the **Default header image** from Theme Settings → Post Header, then the header image from Customize → Header Image. With no image at all it shows in the palette's Dark color, or the plain title if that is chosen.
+
+- *Theme Settings → Post Header* sets: on/off for posts and for pages, the default image, banner height on wide screens and on phones, how much the image is darkened, the image focus (center, top or bottom), title alignment and position, whether post details show in the banner, and the **header image size**.
+- *Header image size*: WordPress saves a copy of each uploaded image at this width and height (cropped or scaled), named "Post header", and the banner uses it. Images uploaded before a size change keep their old copy until thumbnails are regenerated (for example with the Regenerate Thumbnails plugin).
+- *Per post or page*: the **Header Image** box on the edit screen overrides the defaults for that one post: show or hide the banner, its height on wide screens and on phones, and the image focus. Blank boxes use the theme defaults.
+- The front page, the Full Width template, and WooCommerce's cart, checkout and account pages never show the banner.
 
 ### Primary menu
 
@@ -74,7 +88,7 @@ Everything below turns on when the WooCommerce plugin is active; without it the 
 
 - Templates: `header.php`, `footer.php`, `index.php` (blog, archives, search), `front-page.php`, `page.php`, `single.php`, `404.php`, `comments.php`, `searchform.php`, `page-full-width.php`, `sidebar-left.php`, `sidebar-right.php`
 - Template parts: `template-parts/header/`, `template-parts/footer/`, `template-parts/content*.php`
-- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `icons.php`, `admin-settings.php`) and `inc/woocommerce/` (store support, loaded only when WooCommerce is active), plus `inc/sensei-lms.php` (Sensei LMS adjustments: hides the "There are no published lessons in this course yet." notice and the "Please contact the course administrator to sign up for this course." self-enrollment notice)
+- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `post-header.php`, `icons.php`, `admin-settings.php`) and `inc/woocommerce/` (store support, loaded only when WooCommerce is active), plus `inc/sensei-lms.php` (Sensei LMS adjustments: hides the "There are no published lessons in this course yet." notice and the "Please contact the course administrator to sign up for this course." self-enrollment notice)
 - Stylesheets are enqueued in order by `nrds_theme_scripts()` in `functions.php`; `screens.css` holds all breakpoints and loads last.
 - Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen)
 - `nrds-site/` is a static HTML mockup of the design; it isn't part of the theme zip.

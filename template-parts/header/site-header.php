@@ -1,12 +1,16 @@
 <?php
 /**
- * Site header: top bar, logo, primary menu and header widgets.
+ * Site header: top bar, logo, primary menu, header icons and button, and
+ * header widgets (Appearance → Theme Settings → Header).
  *
  * @package NRDS
  */
 
+$nrds_header_button = nrds_setting( 'header_button_text' ) && nrds_setting( 'header_button_url' );
 ?>
-<div class="nrd-topbar"></div>
+<?php if ( 'show' === nrds_setting( 'top_bar' ) ) : ?>
+	<div class="nrd-topbar"></div>
+<?php endif; ?>
 <header id="masthead" class="nrd-header" role="banner">
 	<div class="nrd-container nrd-header__inner">
 		<div class="site-branding">
@@ -29,7 +33,7 @@
 			?>
 		</nav>
 
-		<?php if ( has_action( 'nrds_header_actions' ) ) : ?>
+		<?php if ( has_action( 'nrds_header_actions' ) || $nrds_header_button ) : ?>
 			<div class="nrd-header__actions">
 				<?php
 				/**
@@ -37,6 +41,9 @@
 				 */
 				do_action( 'nrds_header_actions' );
 				?>
+				<?php if ( $nrds_header_button ) : ?>
+					<a class="btn btn-sm nrd-header__cta" href="<?php echo esc_url( nrds_setting( 'header_button_url' ) ); ?>"><?php echo esc_html( nrds_setting( 'header_button_text' ) ); ?></a>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 

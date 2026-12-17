@@ -174,7 +174,7 @@ p.demo_store {
 	padding: 0 1.1rem;
 	font-family: var(--nrd-font-head);
 	font-size: 1.1rem;
-	text-transform: uppercase;
+	text-transform: var(--nrds-heading-case, uppercase);
 	color: var(--nrd-dark);
 }
 .woocommerce ul.products li.product .price,
@@ -430,7 +430,7 @@ p.no-comments {
 
 .woocommerce-products-header .page-title,
 .woocommerce div.product .product_title {
-	text-transform: uppercase;
+	text-transform: var(--nrds-heading-case, uppercase);
 }
 
 /* Cart, checkout and account pages run full width; keep long forms readable. */

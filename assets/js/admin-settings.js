@@ -149,7 +149,7 @@
 		update();
 	}
 
-	// Media Library pickers for the footer logo versions.
+	// Media Library pickers (footer logo versions, default post header image).
 	function initImageFields() {
 		$( '.nrds-image-field' ).each( function () {
 			var $field = $( this );
@@ -165,7 +165,7 @@
 				$img.attr( 'src', url || '' ).prop( 'hidden', ! url );
 				$empty.prop( 'hidden', !! url );
 				$remove.prop( 'hidden', ! id );
-				$select.text( id ? ( i18n.replace || 'Replace' ) : ( i18n.pick || 'Choose logo' ) );
+				$select.text( id ? ( i18n.replace || 'Replace' ) : ( i18n.pick || 'Choose image' ) );
 			}
 
 			$select.on( 'click', function () {

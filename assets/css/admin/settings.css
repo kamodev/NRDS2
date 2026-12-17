@@ -90,3 +90,6 @@
 .nrds-image-field__empty { color: #8c8f94; font-style: italic; background: #fff; padding: 2px 8px; }
 .nrds-image-field__remove { margin-left: 8px; vertical-align: middle; }
 .nrds-image-field [hidden] { display: none !important; }
+
+/* Number fields: allowed range and default */
+.nrds-range-hint { color: #646970; margin-left: 6px; }

@@ -13,7 +13,7 @@ $nrds_heading = nrds_archive_heading();
 	<?php nrds_page_header( $nrds_heading['title'], $nrds_heading['description'] ); ?>
 
 	<?php if ( have_posts() ) : ?>
-		<div class="nrds-posts">
+		<div class="<?php echo esc_attr( nrds_posts_classes() ); ?>">
 			<?php
 			while ( have_posts() ) :
 				the_post();

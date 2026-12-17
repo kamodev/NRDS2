@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NRDS_VERSION', '3.3.2' );
+define( 'NRDS_VERSION', '3.4.0' );
 define( 'NRDS_DIR', get_template_directory() );
 define( 'NRDS_URI', get_template_directory_uri() );
 
@@ -18,6 +18,7 @@ require NRDS_DIR . '/inc/settings.php';
 require NRDS_DIR . '/inc/layout.php';
 require NRDS_DIR . '/inc/template-tags.php';
 require NRDS_DIR . '/inc/navigation.php';
+require NRDS_DIR . '/inc/post-header.php';
 
 // WooCommerce store support; the file returns early when WooCommerce isn't active.
 require NRDS_DIR . '/inc/woocommerce/woocommerce.php';
@@ -74,7 +75,11 @@ function nrds_theme_setup() {
 		)
 	);
 
-	add_editor_style( array( nrds_fonts_url(), 'assets/css/tokens.css', 'assets/css/button.css' ) );
+	$editor_styles = array( 'assets/css/tokens.css', 'assets/css/button.css' );
+	if ( nrds_fonts_url() ) {
+		array_unshift( $editor_styles, nrds_fonts_url() );
+	}
+	add_editor_style( $editor_styles );
 }
 add_action( 'after_setup_theme', 'nrds_theme_setup' );
 
@@ -87,12 +92,13 @@ function nrds_content_width() {
 add_action( 'after_setup_theme', 'nrds_content_width', 0 );
 
 /**
- * Google Fonts URL (Oswald for headings and navigation, Roboto for text).
+ * Google Fonts URL for the body and heading fonts chosen in Theme Settings →
+ * Typography (Roboto and Oswald by default), or '' when none is needed.
  *
  * @return string
  */
 function nrds_fonts_url() {
-	return 'https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap';
+	return nrds_google_fonts_url();
 }
 
 /**
@@ -196,8 +202,12 @@ function nrds_style_parts() {
  * Scripts and styles.
  */
 function nrds_theme_scripts() {
-	wp_enqueue_style( 'nrds-fonts', nrds_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts.
-	wp_enqueue_style( 'nrds-tokens', NRDS_URI . '/assets/css/tokens.css', array( 'nrds-fonts' ), NRDS_VERSION );
+	$tokens_deps = array();
+	if ( nrds_fonts_url() ) {
+		wp_enqueue_style( 'nrds-fonts', nrds_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts.
+		$tokens_deps[] = 'nrds-fonts';
+	}
+	wp_enqueue_style( 'nrds-tokens', NRDS_URI . '/assets/css/tokens.css', $tokens_deps, NRDS_VERSION );
 	wp_enqueue_style( 'nrds-theme-style', NRDS_URI . '/style.css', array( 'nrds-tokens' ), NRDS_VERSION );
 
 	// Each part depends on the previous one so they print in order.
@@ -249,10 +259,28 @@ function nrds_theme_json_palette( $theme_json ) {
 			'color' => $value ? $value : $field[1],
 		);
 	}
+	$fonts = nrds_fonts();
 	return $theme_json->update_with(
 		array(
 			'version'  => 2,
-			'settings' => array( 'color' => array( 'palette' => $palette ) ),
+			'settings' => array(
+				'color'      => array( 'palette' => $palette ),
+				// The editor's body and heading fonts follow Theme Settings → Typography.
+				'typography' => array(
+					'fontFamilies' => array(
+						array(
+							'slug'       => 'body',
+							'name'       => $fonts[ nrds_setting( 'font_body' ) ][0] ?? 'Body',
+							'fontFamily' => nrds_font_stack( 'font_body' ),
+						),
+						array(
+							'slug'       => 'heading',
+							'name'       => $fonts[ nrds_setting( 'font_heading' ) ][0] ?? 'Heading',
+							'fontFamily' => nrds_font_stack( 'font_heading' ),
+						),
+					),
+				),
+			),
 		)
 	);
 }
@@ -275,6 +303,16 @@ function nrds_resource_hints( $urls, $relation_type ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'nrds_resource_hints', 10, 2 );
+
+/**
+ * Excerpt length from Theme Settings → Blog.
+ *
+ * @return int
+ */
+function nrds_excerpt_length() {
+	return absint( nrds_setting( 'blog_excerpt_length' ) );
+}
+add_filter( 'excerpt_length', 'nrds_excerpt_length', 20 );
 
 // Shortcodes in text widgets and excerpts.
 add_filter( 'widget_text', 'do_shortcode' );
