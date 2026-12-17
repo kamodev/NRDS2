@@ -81,3 +81,23 @@
 @media (prefers-reduced-motion: reduce) {
 	.btn, .button, button[type="submit"], input[type="submit"] { transition: none; }
 }
+
+/* ---------- Button style (Theme Settings → Layout) ----------
+   The angled "knife edge" cut above is the default. Rounded and square
+   corners replace it everywhere the theme styles a button, including
+   WooCommerce and block buttons. */
+.nrds-buttons-rounded :is(.btn, .button, button[type="submit"], input[type="submit"], .wp-block-button__link, .wpcf7-submit, .elementor-button, .wc-block-components-button:not(.is-link)),
+.nrds-buttons-rounded .woocommerce :is(a, button, input).button,
+.nrds-buttons-rounded .woocommerce #respond input#submit,
+.nrds-buttons-rounded .woocommerce ul.products li.product .button {
+	border-radius: var(--nrds-btn-radius, 6px);
+	clip-path: none;
+}
+
+.nrds-buttons-square :is(.btn, .button, button[type="submit"], input[type="submit"], .wp-block-button__link, .wpcf7-submit, .elementor-button, .wc-block-components-button:not(.is-link)),
+.nrds-buttons-square .woocommerce :is(a, button, input).button,
+.nrds-buttons-square .woocommerce #respond input#submit,
+.nrds-buttons-square .woocommerce ul.products li.product .button {
+	border-radius: 0;
+	clip-path: none;
+}

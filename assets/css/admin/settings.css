@@ -90,3 +90,23 @@
 .nrds-image-field__empty { color: #8c8f94; font-style: italic; background: #fff; padding: 2px 8px; }
 .nrds-image-field__remove { margin-left: 8px; vertical-align: middle; }
 .nrds-image-field [hidden] { display: none !important; }
+
+/* Number fields: allowed range and default */
+.nrds-range-hint { color: #646970; margin-left: 6px; }
+
+/* Integrations tab */
+.nrds-integrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; margin-top: 12px; }
+.nrds-integration { background: #fff; border: 1px solid #dcdcde; border-top: 4px solid #dcdcde; padding: 4px 20px 16px; }
+.nrds-integration.is-running { border-top-color: #00a32a; }
+.nrds-integration header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border-bottom: 1px solid #f0f0f1; padding-bottom: 8px; }
+.nrds-integration h2 { margin: .8em 0 .6em; font-size: 16px; flex: 1 1 auto; }
+.nrds-integration__switch { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 1em 0; padding: 10px 12px; background: #f6f7f7; }
+.nrds-integration__option { margin: 1em 0 .4em; }
+.nrds-integration__option .nrds-inline-field select { max-width: 100%; min-width: 260px; }
+.nrds-integration__option .description { margin-top: 4px; }
+.nrds-integration details { margin-top: 12px; }
+.nrds-integration summary { cursor: pointer; font-weight: 600; }
+.nrds-integration table { margin-top: 8px; }
+.nrds-integration td { vertical-align: middle; }
+.nrds-integration h4 { margin: 1.4em 0 .4em; }
+.nrds-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid #c3c4c7; vertical-align: middle; }

@@ -66,7 +66,7 @@ $nrds_disclaimer = nrds_setting( 'footer_disclaimer' );
 							<?php dynamic_sidebar( $nrds_column['sidebar_id'] ); ?>
 						<?php endif; ?>
 
-						<?php do_action( $nrds_column['action'] ); ?>
+						<?php do_action( $nrds_column['action'] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- nrds_footer_column_N. ?>
 					</div>
 				<?php endforeach; ?>
 			</div>

@@ -11,11 +11,15 @@ get_header();
 	<?php
 	while ( have_posts() ) :
 		the_post();
+
+		// Page-builder layouts and funnel steps render only their own content.
+		if ( nrds_is_bare_content() ) {
+			get_template_part( 'template-parts/content', 'bare' );
+			continue;
+		}
 		?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-			<header class="entry-header">
-				<h1 class="entry-title"><?php the_title(); ?></h1>
-			</header>
+			<?php get_template_part( 'template-parts/post-header' ); ?>
 
 			<div class="entry-content">
 				<?php

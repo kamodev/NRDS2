@@ -23,10 +23,26 @@ A custom WordPress theme for National Readiness & Defense: color themes, a sized
   - *Site width*: **Sized** (centered, with a maximum content width set by the slider) or **Full screen** (edge to edge).
   - *Sidebars*: turn the left and right sidebars on or off separately for the front page, posts, pages, and the blog/archives/search. A sidebar only appears when its widget area has widgets.
   - Single posts and pages can override the sidebars in the **Sidebars** box on their edit screen. The **Full Width (no sidebars)** page template never shows them.
-  - *Post header image*: show or hide the featured image banner on single posts.
+  - *Buttons*: angled (knife-edge, the default), rounded (with a corner radius) or square corners, for theme, block, form and WooCommerce buttons.
+  - *Back-to-top button*: a round button that appears after scrolling down.
+- **Header**: sticky header on/off, the thin top bar on/off, the header logo's width, and an optional header button (text and link, for example "Book a Class"; hidden on phones).
+- **Typography**: body and heading fonts (a list of Google Fonts plus system and Georgia fonts that need no download), base text size, headings in capitals or as typed, and whether fonts load from Google Fonts at all. Only the two chosen fonts are loaded, and the block editor uses them too.
 - **Colors**: a four-color palette (Primary, Dark, Secondary, Light). The defaults are the logo colors: orange `#ff4c00`, black, charcoal `#333333` and white. Color themes fill in all four colors at once (NRDS Blaze, Navy & Orange, Signal Red, Field Olive, Woodland, Desert Tan); every theme keeps white as the light color. The screen shows a live preview and checks the text contrast of each combination. The palette also becomes the block editor's color palette.
+- **Blog**: grid or list layout, column count (automatic, 2, 3 or 4), featured images in lists, excerpt length, the "Read more" text, which post details show (date, author, categories), and tags and previous/next links on single posts.
+- **Post Header**: the banner with the title over an image at the top of posts, and of pages if turned on. See *Post header* below.
+- **Login Page**: see *Login page* below.
+- **Integrations**: see *Plugin integrations* below.
 - **Footer**: brand column on/off, footer logo, about text, social links (Facebook, Instagram, X, YouTube, LinkedIn, email), a disclaimer band and the copyright line (`{year}` is replaced with the current year).
   - *Footer logo*: upload a **light version** (for dark backgrounds) and a **dark version** (for light backgrounds) from the Media Library, then choose what the footer shows: **Automatic** (the light version on a dark footer, the dark version on a light one, judged from the palette's Dark color), either version, the header's site logo, the site name as text, or **Off**. Off hides only the logo; the about text and social icons stay. If the version needed hasn't been uploaded, the footer falls back to the site logo, then the site name.
+
+### Post header
+
+Posts show a header banner by default. The banner uses, in order: the post's featured image, the **Default header image** from Theme Settings → Post Header, then the header image from Customize → Header Image. With no image at all it shows in the palette's Dark color, or the plain title if that is chosen.
+
+- *Theme Settings → Post Header* sets: on/off for posts and for pages, the default image, banner height on wide screens and on phones, how much the image is darkened, the image focus (center, top or bottom), title alignment and position, whether post details show in the banner, and the **header image size**.
+- *Header image size*: WordPress saves a copy of each uploaded image at this width and height (cropped or scaled), named "Post header", and the banner uses it. Images uploaded before a size change keep their old copy until thumbnails are regenerated (for example with the Regenerate Thumbnails plugin).
+- *Per post or page*: the **Header Image** box on the edit screen overrides the defaults for that one post: show or hide the banner, its height on wide screens and on phones, and the image focus. Blank boxes use the theme defaults.
+- The front page, the Full Width template, and WooCommerce's cart, checkout and account pages never show the banner.
 
 ### Primary menu
 
@@ -49,9 +65,41 @@ The footer has, from top to bottom:
 3. **Disclaimer** band (Theme Settings > Footer).
 4. **Bottom bar**: copyright line, the **Footer Bottom Bar Menu** location and the **Footer Bottom Bar** widget area.
 
+### Login page
+
+The WordPress sign-in page (`wp-login.php`, also used for password resets) is branded by default. **Theme Settings → Login Page** sets:
+
+- *Look*: **NRDS branded** or **WordPress default** (leaves the page exactly as WordPress makes it).
+- *Logo* and its width. With no login logo chosen, the page uses the footer's light logo on a dark or image background, or the site logo on a light one, and falls back to the site name. The logo links to the home page instead of WordPress.org.
+- *Background*: the palette's Dark color, a light gray, or an image with adjustable darkening.
+- *Message above the form* (sign-in screen only) and a *note below the form*, for example who to contact for help.
+
+The page uses the theme fonts, palette and button style, and its title reads "Log In ‹ Site name".
+
+### Plugin integrations
+
+**Theme Settings → Integrations** has a card for each plugin the theme works with. Each card shows whether the plugin is installed and active (with Install and Activate buttons), a theme-wide **on/off switch** (on by default), and the integration's own options. An integration only runs when its plugin is active and its switch is on; switched off, the theme leaves that plugin exactly as any other theme would.
+
+- **WooCommerce**: see *WooCommerce store* below. The checkout can use a **minimal header and footer** (logo and a secure-checkout note) so buyers are not pulled away from paying; the order confirmation keeps the full header.
+- **FunnelKit (Funnel Builder)**: sales, opt-in, checkout, upsell and thank-you steps show only their own content, with no title banner, sidebars or post links, and a minimal or full header and footer. FunnelKit's own checkout designs keep their form styles. For a completely blank step, pick FunnelKit's "Canvas" template on that step.
+- **Elementor**:
+  - Pages built with Elementor run full width under the theme header, without the title banner, sidebars or theme padding (or, if chosen, inside the normal theme layout).
+  - Elementor Pro's Theme Builder can replace the header, footer, single and archive templates; all core locations are registered.
+  - Elementor's global colors and fonts follow Theme Settings: Primary = Dark, Secondary = Secondary, Text = Dark, Accent = Primary, the theme fonts, and the content width. The whole palette is added as "NRDS" custom colors, and your own Elementor colors are kept. **Restore Elementor's previous colors and fonts** puts back what Elementor had before and turns matching off.
+  - Elementor buttons follow the theme's button style.
+  - *Editor for new pages and posts*: with Elementor chosen, **Add New** opens Elementor, and an **Add New (Block Editor)** item stays in each menu.
+- **Amelia (booking)**:
+  - A **Booking (Amelia)** box on posts and pages adds a booking form, service catalog, event list, event calendar or customer panel (Amelia Pro) before or after the content, with a heading, narrowed to a service, category, employee, location, package, event or event tag picked from Amelia's lists.
+  - `[nrds_booking type="booking" service="3" heading="Book a lesson"]` places the same section anywhere (types: `booking`, `catalog`, `events`, `calendar`, `panel`; `heading="-"` for none).
+  - The section has the anchor `#booking`, so any button linking to `#booking`, including the header button, jumps to the form.
+  - Booking forms take the theme colors and fonts (or keep Amelia's own), and the card lists the values to copy into Amelia → Customize for its emails.
+  - Sidebars can step aside on pages with a booking form, unless the page picks its own sidebars.
+  - **Create a booking page** publishes a "Book an Appointment" page with the step-by-step form.
+- **Sensei LMS**: hides "There are no published lessons in this course yet." and the self-enrollment notice "Please contact the course administrator to sign up for this course."; each can be shown again.
+
 ### WooCommerce store
 
-Everything below turns on when the WooCommerce plugin is active; without it the theme is unchanged.
+Everything below turns on when the WooCommerce plugin is active and its integration is switched on; otherwise the theme is unchanged.
 
 - **Theme Settings > Store** lists the pages a store needs and whether each one is set up: Shop, Cart, Checkout, My account, Terms and conditions, Privacy policy, and Refund and returns policy. **Create missing pages** makes any that are missing:
   - Shop, Cart, Checkout, My account and Refund and returns policy come from WooCommerce's own installer, so they get the content WooCommerce expects (the Cart and Checkout blocks).
@@ -74,10 +122,23 @@ Everything below turns on when the WooCommerce plugin is active; without it the 
 
 - Templates: `header.php`, `footer.php`, `index.php` (blog, archives, search), `front-page.php`, `page.php`, `single.php`, `404.php`, `comments.php`, `searchform.php`, `page-full-width.php`, `sidebar-left.php`, `sidebar-right.php`
 - Template parts: `template-parts/header/`, `template-parts/footer/`, `template-parts/content*.php`
-- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `icons.php`, `admin-settings.php`) and `inc/woocommerce/` (store support, loaded only when WooCommerce is active), plus `inc/sensei-lms.php` (Sensei LMS adjustments: hides the "There are no published lessons in this course yet." notice and the "Please contact the course administrator to sign up for this course." self-enrollment notice)
+- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `post-header.php`, `login.php`, `icons.php`, `admin-settings.php`)
+- Plugin integrations: `inc/integrations/`. `integrations.php` lists them and loads each one's file (`woocommerce/`, `funnelkit.php`, `elementor.php`, `amelia.php`, `sensei-lms.php`) only when its plugin is active and its switch is on; `admin.php` draws the Integrations tab. Their styles are `assets/css/woocommerce.css`, `elementor.css` and `amelia.css`.
+- Hooks for plugins and child themes: `nrds_bare_content` and `nrds_bare_full_width` (show a post's content alone, with no banner or sidebars), `nrds_minimal_header` (logo-only header and short footer), `nrds_do_header_location`, `nrds_do_footer_location` and `nrds_do_content_location` (let a page builder print the header, footer, single or archive), `nrds_integrations` and `nrds_integration_loaders` (add an integration), `nrds_integration_panel_{slug}` (extra content on an integration's card), `nrds_funnel_post_types`, `nrds_amelia_form_types` and `nrds_amelia_post_types`.
 - Stylesheets are enqueued in order by `nrds_theme_scripts()` in `functions.php`; `screens.css` holds all breakpoints and loads last.
 - Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen)
 - `nrds-site/` is a static HTML mockup of the design; it isn't part of the theme zip.
+
+### Coding standards
+
+The PHP follows the [WordPress Coding Standards](https://github.com/WordPress/WordPress-Coding-Standards) (WPCS 3) with PHP 7.4+ and WordPress 6.1+ compatibility checks, and the JavaScript follows the WordPress ESLint rules. To check:
+
+```sh
+composer install && composer lint      # PHP (composer lint:fix fixes what it can)
+npm install && npm run lint:js         # JavaScript (npm run lint:js:fix)
+```
+
+The rules are in `phpcs.xml.dist` and `eslint.config.js`. The dev tooling (`vendor/`, `node_modules/`, the composer, npm and lint config files) is left out of the theme zip.
 
 ### Support
 

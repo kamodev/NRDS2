@@ -21,7 +21,17 @@
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'nrds-theme' ); ?></a>
 
 <div class="site-container">
-	<?php get_template_part( 'template-parts/header/site-header' ); ?>
+	<?php
+	/**
+	 * Lets an integration print its own header instead, such as an Elementor
+	 * Pro Theme Builder header. Return true once a header has been printed.
+	 *
+	 * @param bool $done Default false.
+	 */
+	if ( ! apply_filters( 'nrds_do_header_location', false ) ) {
+		get_template_part( 'template-parts/header/' . ( nrds_is_minimal_header() ? 'minimal' : 'site-header' ) );
+	}
+	?>
 
 	<div id="site-content" class="site-content">
 		<?php get_sidebar( 'left' ); ?>

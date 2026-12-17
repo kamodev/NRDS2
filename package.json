@@ -1,0 +1,16 @@
+{
+	"name": "nrds-theme",
+	"private": true,
+	"description": "Dev tooling for the NRDS Business Theme: JavaScript linting to the WordPress coding standards. Not needed to use the theme.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"lint:js": "eslint assets/js",
+		"lint:js:fix": "eslint --fix assets/js"
+	},
+	"devDependencies": {
+		"@wordpress/eslint-plugin": "^30.0.1",
+		"eslint": "^9.39.0",
+		"prettier": "^3.0.0",
+		"typescript": "^5.0.0"
+	}
+}

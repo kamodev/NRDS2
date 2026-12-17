@@ -69,7 +69,7 @@ function nrds_legal_page_content( $heading ) {
 		$heading,
 		__( 'This page was created by the theme as a starting point. Replace this text with your own before publishing it, and have it reviewed if you are unsure what it needs to cover.', 'nrds-theme' ),
 	);
-	$content = '';
+	$content    = '';
 	foreach ( $paragraphs as $text ) {
 		$content .= "<!-- wp:paragraph -->\n<p>" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n\n";
 	}
@@ -227,6 +227,15 @@ function nrds_render_store_tab() {
 	<?php endif; ?>
 
 	<h2><?php esc_html_e( 'Finish setting up', 'nrds-theme' ); ?></h2>
+	<p>
+		<?php
+		printf(
+			/* translators: %s: Integrations tab link. */
+			wp_kses_post( __( 'The checkout header and the WooCommerce integration switch are on the <a href="%s">Integrations</a> tab.', 'nrds-theme' ) ),
+			esc_url( admin_url( 'themes.php?page=nrds-theme-settings&tab=integrations' ) )
+		);
+		?>
+	</p>
 	<ul class="ul-disc">
 		<li>
 			<?php
@@ -268,3 +277,15 @@ function nrds_render_store_tab() {
 	</ul>
 	<?php
 }
+
+/**
+ * Link to the Store tab from the WooCommerce card on the Integrations tab.
+ */
+function nrds_wc_integration_panel() {
+	printf(
+		'<p><a class="button" href="%1$s">%2$s</a></p>',
+		esc_url( admin_url( 'themes.php?page=nrds-theme-settings&tab=store' ) ),
+		esc_html__( 'Set up the store pages', 'nrds-theme' )
+	);
+}
+add_action( 'nrds_integration_panel_woocommerce', 'nrds_wc_integration_panel' );

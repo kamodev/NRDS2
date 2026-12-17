@@ -14,8 +14,8 @@ THEME_SLUG="$(basename "$THEME_DIR")"
 OUT_DIR="${1:-$HOME/Downloads}"
 
 # Directories and files left out of the zip
-EXCLUDE_DIRS=".git .claude nrds-site"
-EXCLUDE_FILES=".DS_Store .gitignore build-zip.sh"
+EXCLUDE_DIRS=".git .claude nrds-site vendor node_modules"
+EXCLUDE_FILES=".DS_Store .gitignore build-zip.sh composer.json composer.lock phpcs.xml.dist package.json package-lock.json eslint.config.js"
 
 cd "$THEME_DIR"
 
@@ -35,15 +35,26 @@ if command -v php >/dev/null; then
             echo "$out" >&2
             errors=1
         fi
-    done < <(find . -name '*.php' -not -path './.git/*' -not -path './nrds-site/*' | sort)
+    done < <(find . -name '*.php' -not -path './.git/*' -not -path './nrds-site/*' -not -path './vendor/*' -not -path './node_modules/*' | sort)
 else
     echo "Warning: php not found, skipping syntax check" >&2
 fi
 
-# Every stylesheet part listed in nrds_style_parts() (functions.php) must exist
-for part in tokens $(python3 -c 'import re; m=re.search(r"function nrds_style_parts\(\).*?array\((.*?)\)", open("functions.php").read(), re.S); print(" ".join(re.findall(r"\x27([\w-]+)\x27", m.group(1))) if m else "")'); do
+# Every stylesheet part listed in nrds_style_parts() (functions.php) or added
+# by an integration, plus login.css, must exist
+for part in tokens login $(python3 - <<'PY'
+import glob, re
+parts = []
+m = re.search(r"function nrds_style_parts\(\).*?array\((.*?)\)", open("functions.php").read(), re.S)
+if m:
+    parts += re.findall(r"'([\w-]+)'", m.group(1))
+for f in glob.glob("inc/integrations/**/*.php", recursive=True):
+    parts += re.findall(r"array_splice\(.*?array\( '([\w-]+)' \)", open(f).read())
+print(" ".join(parts))
+PY
+); do
     if [ ! -f "assets/css/$part.css" ]; then
-        echo "Error: functions.php enqueues assets/css/$part.css, which does not exist" >&2
+        echo "Error: the theme enqueues assets/css/$part.css, which does not exist" >&2
         errors=1
     fi
 done

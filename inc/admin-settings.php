@@ -1,6 +1,8 @@
 <?php
 /**
- * Appearance → Theme Settings: Layout, Colors and Footer tabs.
+ * Appearance → Theme Settings: Layout & Sidebars, Header, Typography, Colors,
+ * Blog, Post Header, Footer, Login Page and Integrations tabs (and Store,
+ * while the WooCommerce integration runs).
  *
  * @package NRDS
  */
@@ -55,8 +57,8 @@ function nrds_settings_assets( $hook ) {
 			'ok'      => __( 'Readable', 'nrds-theme' ),
 			'large'   => __( 'OK for large or bold text such as buttons and headings; too low for body text.', 'nrds-theme' ),
 			'low'     => __( 'Low contrast: hard to read for many people.', 'nrds-theme' ),
-			'pick'    => __( 'Choose logo', 'nrds-theme' ),
-			'use'     => __( 'Use this logo', 'nrds-theme' ),
+			'pick'    => __( 'Choose image', 'nrds-theme' ),
+			'use'     => __( 'Use this image', 'nrds-theme' ),
 			'replace' => __( 'Replace', 'nrds-theme' ),
 		)
 	);
@@ -88,7 +90,369 @@ function nrds_render_choice_field( $key, $values, $label, $inline = true ) {
 }
 
 /**
- * Layout tab: site width, sidebars and post header images.
+ * Kind of setting a key is: color, choice, number, text or image.
+ *
+ * @param string $key Setting key.
+ * @return string
+ */
+function nrds_setting_type( $key ) {
+	foreach ( array(
+		'color'  => nrds_color_fields(),
+		'choice' => nrds_choice_fields(),
+		'number' => nrds_number_fields(),
+		'text'   => nrds_text_fields(),
+		'image'  => nrds_image_fields(),
+	) as $type => $fields ) {
+		if ( isset( $fields[ $key ] ) ) {
+			return $type;
+		}
+	}
+	return '';
+}
+
+/**
+ * A number input for one number setting, with its unit.
+ *
+ * @param string $key    Setting key.
+ * @param array  $values Saved values.
+ */
+function nrds_render_number_field( $key, $values ) {
+	$field   = nrds_number_fields()[ $key ];
+	$current = isset( $values[ $key ] ) ? (int) $values[ $key ] : $field[1];
+	$id      = 'nrds-' . str_replace( '_', '-', $key );
+	?>
+	<input type="number" id="<?php echo esc_attr( $id ); ?>" class="small-text" name="nrds_theme_settings_options[<?php echo esc_attr( $key ); ?>]"
+		min="<?php echo esc_attr( $field[2] ); ?>" max="<?php echo esc_attr( $field[3] ); ?>" step="<?php echo esc_attr( $field[4] ); ?>"
+		value="<?php echo esc_attr( $current ); ?>"> <?php echo esc_html( $field[5] ); ?>
+	<span class="nrds-range-hint">
+		<?php
+		/* translators: 1: minimum, 2: maximum, 3: unit, 4: default. */
+		echo esc_html( sprintf( __( '(%1$s–%2$s %3$s, default %4$s)', 'nrds-theme' ), $field[2], $field[3], $field[5], $field[1] ) );
+		?>
+	</span>
+	<?php
+}
+
+/**
+ * A text, link or textarea input for one text setting.
+ *
+ * @param string $key         Setting key.
+ * @param array  $values      Saved values.
+ * @param string $placeholder Placeholder text.
+ */
+function nrds_render_text_field( $key, $values, $placeholder = '' ) {
+	$field   = nrds_text_fields()[ $key ];
+	$current = isset( $values[ $key ] ) ? $values[ $key ] : '';
+	$id      = 'nrds-' . str_replace( '_', '-', $key );
+	$name    = 'nrds_theme_settings_options[' . $key . ']';
+	if ( 'textarea' === $field[2] ) {
+		printf( '<textarea id="%1$s" class="large-text" rows="3" name="%2$s" placeholder="%3$s">%4$s</textarea>', esc_attr( $id ), esc_attr( $name ), esc_attr( $placeholder ), esc_textarea( $current ) );
+		return;
+	}
+	printf(
+		'<input type="%1$s" id="%2$s" class="regular-text" name="%3$s" value="%4$s" placeholder="%5$s">',
+		esc_attr( 'url' === $field[2] || 'email' === $field[2] ? $field[2] : 'text' ),
+		esc_attr( $id ),
+		esc_attr( $name ),
+		esc_attr( $current ),
+		esc_attr( $placeholder )
+	);
+}
+
+/**
+ * Settings rows for a form table.
+ *
+ * Each row is key => args: label (defaults to the field's own label),
+ * description, placeholder (text fields) and background (image preview).
+ *
+ * @param array $rows   key => args.
+ * @param array $values Saved values.
+ */
+function nrds_render_rows( $rows, $values ) {
+	$numbers = nrds_number_fields();
+	$texts   = nrds_text_fields();
+	$images  = nrds_image_fields();
+	?>
+	<table class="form-table" role="presentation">
+		<tbody>
+		<?php
+		foreach ( $rows as $key => $args ) :
+			$type  = nrds_setting_type( $key );
+			$label = isset( $args['label'] ) ? $args['label'] : '';
+			if ( ! $label ) {
+				$label = 'number' === $type ? $numbers[ $key ][0] : ( 'text' === $type ? $texts[ $key ][0] : ( 'image' === $type ? $images[ $key ][0] : $key ) );
+			}
+			$id = 'nrds-' . str_replace( '_', '-', $key );
+			?>
+			<tr>
+				<th scope="row">
+					<?php if ( 'image' === $type ) : ?>
+						<?php echo esc_html( $label ); ?>
+					<?php else : ?>
+						<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
+					<?php endif; ?>
+				</th>
+				<td>
+					<?php
+					switch ( $type ) {
+						case 'choice':
+							nrds_render_choice_field( $key, $values, $label, false );
+							break;
+						case 'number':
+							nrds_render_number_field( $key, $values );
+							break;
+						case 'text':
+							nrds_render_text_field( $key, $values, isset( $args['placeholder'] ) ? $args['placeholder'] : '' );
+							break;
+						case 'image':
+							nrds_render_image_field( $key, $values, isset( $args['background'] ) ? $args['background'] : '#1a1a1a' );
+							break;
+					}
+					?>
+					<?php if ( ! empty( $args['description'] ) ) : ?>
+						<p class="description"><?php echo wp_kses_post( $args['description'] ); ?></p>
+					<?php endif; ?>
+				</td>
+			</tr>
+		<?php endforeach; ?>
+		</tbody>
+	</table>
+	<?php
+}
+
+/**
+ * Sections of a settings tab built from rows: [ heading, intro, rows ].
+ *
+ * @param string $tab Tab slug.
+ * @return array
+ */
+function nrds_settings_sections( $tab ) {
+	$palette = nrds_palette();
+
+	switch ( $tab ) {
+		case 'layout':
+			return array(
+				array(
+					__( 'Buttons', 'nrds-theme' ),
+					'',
+					array(
+						'button_style'  => array(
+							'label'       => __( 'Button corners', 'nrds-theme' ),
+							'description' => __( 'Applies to theme, block, form and WooCommerce buttons.', 'nrds-theme' ),
+						),
+						'button_radius' => array( 'description' => __( 'How round the corners are when Button corners is Rounded.', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Extras', 'nrds-theme' ),
+					'',
+					array(
+						'back_to_top' => array(
+							'label'       => __( 'Back-to-top button', 'nrds-theme' ),
+							'description' => __( 'A round button in the bottom corner that appears after scrolling down and jumps back to the top.', 'nrds-theme' ),
+						),
+					),
+				),
+			);
+
+		case 'header':
+			return array(
+				array(
+					__( 'Header bar', 'nrds-theme' ),
+					'',
+					array(
+						'sticky_header' => array(
+							'label'       => __( 'Sticky header', 'nrds-theme' ),
+							'description' => __( 'On: the header stays at the top of the window while scrolling. Off: it scrolls away with the page.', 'nrds-theme' ),
+						),
+						'top_bar'       => array(
+							'label'       => __( 'Top bar', 'nrds-theme' ),
+							'description' => __( 'The thin strip in the Primary color above the header.', 'nrds-theme' ),
+						),
+						'logo_width'    => array(
+							'description' => sprintf(
+								/* translators: %s: link to Site Identity in the Customizer. */
+								__( 'Largest width the header logo is shown at. Set the logo itself in <a href="%s">Customize → Site Identity</a>.', 'nrds-theme' ),
+								esc_url( admin_url( 'customize.php?autofocus[section]=title_tagline' ) )
+							),
+						),
+					),
+				),
+				array(
+					__( 'Header button', 'nrds-theme' ),
+					__( 'An optional call-to-action button at the right of the header, for example "Book a Class". It shows when both boxes are filled in, and hides on phones to leave room for the menu.', 'nrds-theme' ),
+					array(
+						'header_button_text' => array( 'placeholder' => __( 'Book a Class', 'nrds-theme' ) ),
+						'header_button_url'  => array( 'placeholder' => 'https://' ),
+					),
+				),
+			);
+
+		case 'typography':
+			return array(
+				array(
+					__( 'Fonts', 'nrds-theme' ),
+					__( 'The body font is used for text; the heading font for titles, headings, the menu and buttons.', 'nrds-theme' ),
+					array(
+						'font_body'      => array( 'label' => __( 'Body font', 'nrds-theme' ) ),
+						'font_heading'   => array( 'label' => __( 'Heading font', 'nrds-theme' ) ),
+						'font_size_base' => array( 'description' => __( 'Size of body text. Headings and other text scale with it.', 'nrds-theme' ) ),
+						'heading_case'   => array(
+							'label'       => __( 'Heading letters', 'nrds-theme' ),
+							'description' => __( 'Whether page, post, card and widget titles are shown in capitals.', 'nrds-theme' ),
+						),
+						'google_fonts'   => array(
+							'label'       => __( 'Font loading', 'nrds-theme' ),
+							'description' => __( 'Only the two fonts chosen above are loaded. Turning loading off avoids requests to Google; text then uses a similar font installed on the visitor\'s device.', 'nrds-theme' ),
+						),
+					),
+				),
+			);
+
+		case 'blog':
+			return array(
+				array(
+					__( 'Blog, archive and search lists', 'nrds-theme' ),
+					'',
+					array(
+						'blog_layout'         => array( 'label' => __( 'Layout', 'nrds-theme' ) ),
+						'blog_columns'        => array(
+							'label'       => __( 'Columns', 'nrds-theme' ),
+							'description' => __( 'For the grid layout. Tablets show at most 2 columns and phones 1.', 'nrds-theme' ),
+						),
+						'blog_thumbnails'     => array( 'label' => __( 'Featured images', 'nrds-theme' ) ),
+						'blog_excerpt_length' => array( 'description' => __( 'How many words of each post the list shows, when the post has no hand-written excerpt.', 'nrds-theme' ) ),
+						'blog_read_more'      => array( 'placeholder' => __( 'Read more', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Post details', 'nrds-theme' ),
+					__( 'Shown under post titles in lists and on single posts.', 'nrds-theme' ),
+					array(
+						'meta_date'       => array( 'label' => __( 'Date', 'nrds-theme' ) ),
+						'meta_author'     => array( 'label' => __( 'Author', 'nrds-theme' ) ),
+						'meta_categories' => array( 'label' => __( 'Categories', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Single posts', 'nrds-theme' ),
+					'',
+					array(
+						'single_tags'     => array( 'label' => __( 'Tags', 'nrds-theme' ) ),
+						'single_post_nav' => array( 'label' => __( 'Previous / next post links', 'nrds-theme' ) ),
+					),
+				),
+			);
+
+		case 'post-header':
+			return array(
+				array(
+					__( 'Where it shows', 'nrds-theme' ),
+					__( 'The post header is a banner with the title over an image at the top of a post or page. Each post and page can override these defaults in the "Header Image" box on its edit screen.', 'nrds-theme' ),
+					array(
+						'post_header_image'         => array( 'label' => __( 'Posts', 'nrds-theme' ) ),
+						'page_header_image'         => array( 'label' => __( 'Pages', 'nrds-theme' ) ),
+						'post_header_default_image' => array(
+							'background'  => $palette['--nrd-dark'],
+							'description' => __( 'The banner uses, in order: the post\'s featured image, this image, then the header image from Customize → Header Image.', 'nrds-theme' ),
+						),
+						'post_header_fallback'      => array( 'label' => __( 'With no image at all', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Banner size and look', 'nrds-theme' ),
+					'',
+					array(
+						'post_header_height'        => array(),
+						'post_header_height_mobile' => array( 'description' => __( 'Screens up to 700px wide.', 'nrds-theme' ) ),
+						'post_header_overlay'       => array( 'description' => __( 'A dark layer over the image so the title stays readable. 0% shows the image as it is.', 'nrds-theme' ) ),
+						'post_header_position'      => array(
+							'label'       => __( 'Image focus', 'nrds-theme' ),
+							'description' => __( 'Which part of the image stays in view when the banner crops it.', 'nrds-theme' ),
+						),
+						'post_header_align'         => array( 'label' => __( 'Title alignment', 'nrds-theme' ) ),
+						'post_header_valign'        => array( 'label' => __( 'Title position', 'nrds-theme' ) ),
+						'post_header_meta'          => array(
+							'label'       => __( 'Post details in the banner', 'nrds-theme' ),
+							'description' => __( 'Date, author and categories under the title, as turned on in the Blog tab.', 'nrds-theme' ),
+						),
+					),
+				),
+				array(
+					__( 'Header image size', 'nrds-theme' ),
+					__( 'WordPress makes a copy of each uploaded image at this size, named "Post header", and the banner uses it. A size close to the banner keeps pages fast. Images uploaded before you change the size keep the old size until their thumbnails are regenerated, for example with the Regenerate Thumbnails plugin.', 'nrds-theme' ),
+					array(
+						'post_header_size_width'  => array(),
+						'post_header_size_height' => array(),
+						'post_header_size_crop'   => array( 'label' => __( 'Cropping', 'nrds-theme' ) ),
+					),
+				),
+			);
+
+		case 'login':
+			return array(
+				array(
+					__( 'Login page', 'nrds-theme' ),
+					__( 'The WordPress sign-in page, which also handles password resets. Members, staff and customers see it when they sign in.', 'nrds-theme' ),
+					array(
+						'login_style' => array(
+							'label'       => __( 'Look', 'nrds-theme' ),
+							'description' => sprintf(
+								/* translators: %s: login page URL. */
+								__( 'Branded uses the logo, colors, fonts and button style of the site. <a href="%s" target="_blank" rel="noopener">Open the login page</a> to see it (opens in a new tab).', 'nrds-theme' ),
+								esc_url( wp_login_url() )
+							),
+						),
+					),
+				),
+				array(
+					__( 'Logo', 'nrds-theme' ),
+					'',
+					array(
+						'login_logo'       => array( 'background' => $palette['--nrd-dark'] ),
+						'login_logo_width' => array(),
+					),
+				),
+				array(
+					__( 'Background', 'nrds-theme' ),
+					'',
+					array(
+						'login_background'       => array( 'label' => __( 'Background', 'nrds-theme' ) ),
+						'login_background_image' => array( 'background' => $palette['--nrd-dark'] ),
+						'login_overlay'          => array( 'description' => __( 'A dark layer over the background image so the form and links stay readable.', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Text', 'nrds-theme' ),
+					'',
+					array(
+						'login_message'     => array( 'description' => __( 'Shown above the sign-in form, for example "Members: sign in to see your courses and bookings."', 'nrds-theme' ) ),
+						'login_footer_text' => array( 'description' => __( 'Shown under the form, for example who to contact for help signing in.', 'nrds-theme' ) ),
+					),
+				),
+			);
+	}
+	return array();
+}
+
+/**
+ * Render a tab, or part of one, made of row sections.
+ *
+ * @param string $tab    Tab slug.
+ * @param array  $values Saved values.
+ */
+function nrds_render_sections_tab( $tab, $values ) {
+	foreach ( nrds_settings_sections( $tab ) as $section ) {
+		echo '<h2>' . esc_html( $section[0] ) . '</h2>';
+		if ( $section[1] ) {
+			echo '<p>' . esc_html( $section[1] ) . '</p>';
+		}
+		nrds_render_rows( $section[2], $values );
+	}
+}
+
+/**
+ * Layout tab: site width, sidebars, buttons and extras.
  *
  * @param array $values Saved values.
  */
@@ -170,18 +534,16 @@ function nrds_render_layout_tab( $values ) {
 		?>
 	</p>
 
-	<h2><?php esc_html_e( 'Posts', 'nrds-theme' ); ?></h2>
-	<table class="form-table" role="presentation">
-		<tbody>
-			<tr>
-				<th scope="row"><?php esc_html_e( 'Post header image', 'nrds-theme' ); ?></th>
-				<td>
-					<?php nrds_render_choice_field( 'post_header_image', $values, __( 'Post header image', 'nrds-theme' ), false ); ?>
-					<p class="description"><?php esc_html_e( 'Shows the featured image (or the custom header image) as a banner behind the title on single posts.', 'nrds-theme' ); ?></p>
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	<?php nrds_render_sections_tab( 'layout', $values ); ?>
+	<p class="description">
+		<?php
+		printf(
+			/* translators: %s: Post Header tab link. */
+			wp_kses_post( __( 'The header image banner on posts and pages is set on the <a href="%s">Post Header</a> tab.', 'nrds-theme' ) ),
+			esc_url( admin_url( 'themes.php?page=nrds-theme-settings&tab=post-header' ) )
+		);
+		?>
+	</p>
 	<?php
 }
 
@@ -309,10 +671,10 @@ function nrds_render_image_field( $key, $values, $background ) {
 	<div class="nrds-image-field">
 		<div class="nrds-image-field__preview" style="background-color:<?php echo esc_attr( $background ); ?>">
 			<img src="<?php echo esc_url( $url ); ?>" alt=""<?php echo $url ? '' : ' hidden'; ?>>
-			<span class="nrds-image-field__empty"<?php echo $url ? ' hidden' : ''; ?>><?php esc_html_e( 'No logo chosen', 'nrds-theme' ); ?></span>
+			<span class="nrds-image-field__empty"<?php echo $url ? ' hidden' : ''; ?>><?php esc_html_e( 'No image chosen', 'nrds-theme' ); ?></span>
 		</div>
 		<input type="hidden" class="nrds-image-field__id" name="nrds_theme_settings_options[<?php echo esc_attr( $key ); ?>]" value="<?php echo $id ? esc_attr( $id ) : ''; ?>">
-		<button type="button" class="button nrds-image-field__select" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: logo version, e.g. "Light version". */ __( 'Choose %s', 'nrds-theme' ), $fields[ $key ][0] ) ); ?>"><?php echo $id ? esc_html__( 'Replace', 'nrds-theme' ) : esc_html__( 'Choose logo', 'nrds-theme' ); ?></button>
+		<button type="button" class="button nrds-image-field__select" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: image setting, e.g. "Light version". */ __( 'Choose %s', 'nrds-theme' ), $fields[ $key ][0] ) ); ?>"><?php echo $id ? esc_html__( 'Replace', 'nrds-theme' ) : esc_html__( 'Choose image', 'nrds-theme' ); ?></button>
 		<button type="button" class="button-link button-link-delete nrds-image-field__remove"<?php echo $id ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'nrds-theme' ); ?></button>
 		<p class="description"><?php echo esc_html( $fields[ $key ][1] ); ?></p>
 	</div>
@@ -440,9 +802,15 @@ function nrds_render_settings_page() {
 		return;
 	}
 	$tabs = array(
-		'layout' => __( 'Layout & Sidebars', 'nrds-theme' ),
-		'colors' => __( 'Colors', 'nrds-theme' ),
-		'footer' => __( 'Footer', 'nrds-theme' ),
+		'layout'       => __( 'Layout & Sidebars', 'nrds-theme' ),
+		'header'       => __( 'Header', 'nrds-theme' ),
+		'typography'   => __( 'Typography', 'nrds-theme' ),
+		'colors'       => __( 'Colors', 'nrds-theme' ),
+		'blog'         => __( 'Blog', 'nrds-theme' ),
+		'post-header'  => __( 'Post Header', 'nrds-theme' ),
+		'footer'       => __( 'Footer', 'nrds-theme' ),
+		'login'        => __( 'Login Page', 'nrds-theme' ),
+		'integrations' => __( 'Integrations', 'nrds-theme' ),
 	);
 	if ( function_exists( 'nrds_render_store_tab' ) ) {
 		$tabs['store'] = __( 'Store', 'nrds-theme' );
@@ -474,8 +842,12 @@ function nrds_render_settings_page() {
 				nrds_render_colors_tab( $values );
 			} elseif ( 'footer' === $tab ) {
 				nrds_render_footer_tab( $values );
-			} else {
+			} elseif ( 'layout' === $tab ) {
 				nrds_render_layout_tab( $values );
+			} elseif ( 'integrations' === $tab ) {
+				nrds_render_integrations_tab( $values );
+			} else {
+				nrds_render_sections_tab( $tab, $values );
 			}
 			submit_button();
 			?>

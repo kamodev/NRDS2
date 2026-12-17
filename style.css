@@ -1,8 +1,8 @@
 /*
 Theme Name: NRDS Business Theme
 Theme URI: https://www.n0kmo.com
-Description: Custom business theme for National Readiness & Defense. Theme Settings for color themes, sized or full-screen layout and left/right sidebars, a four-column footer that takes menus, widgets and hooked content, and WooCommerce store support with a store page setup checklist.
-Version: 3.3.2
+Description: Custom business theme for National Readiness & Defense. Theme Settings for color themes, sized or full-screen layout and left/right sidebars, a four-column footer that takes menus, widgets and hooked content, a branded login page, and integrations with WooCommerce, FunnelKit, Elementor, Amelia booking and Sensei LMS that can each be switched off.
+Version: 3.5.0
 Requires at least: 6.1
 Requires PHP: 7.4
 Author: Jeremiah Bagula
@@ -24,6 +24,7 @@ body {
     background-color: var(--nrd-light);
     color: var(--nrd-dark);
     font-family: var(--nrd-font-body);
+    font-size: var(--nrds-font-size, 16px);
     line-height: 1.6;
     margin: 0;
     min-height: 100vh;
@@ -261,7 +262,7 @@ nav.social-navigation {
     font-weight: 700;
     line-height: 1.1;
     margin: 0;
-    text-transform: uppercase;
+    text-transform: var(--nrds-heading-case, uppercase);
 }
 
 .site-branding .site-title a {
@@ -274,8 +275,95 @@ nav.social-navigation {
 }
 
 .custom-logo-link img {
-    max-width: 200px;
+    max-width: var(--nrds-logo-width, 200px);
     height: auto;
+}
+
+/* Bare content (Elementor layouts, funnel steps): no theme padding or card
+   around the content, which sets its own widths */
+.nrds-bare-page #site-content {
+    max-width: none;
+    padding: 0;
+}
+
+.nrds-bare-page #main {
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+}
+
+/* Bare content written in the block editor keeps a centered column */
+.nrds-bare__content {
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: var(--content-max-width);
+    padding: var(--content-padding);
+}
+
+/* Minimal header (checkout, funnel steps): logo and a secure-checkout note */
+.nrd-header--minimal .nrd-header__inner {
+    min-height: 76px;
+}
+
+.nrd-header__secure {
+    align-items: center;
+    color: var(--nrd-text-muted);
+    display: inline-flex;
+    font-size: .9rem;
+    gap: 8px;
+}
+
+.nrd-header__secure svg {
+    height: 18px;
+    width: 18px;
+}
+
+.nrds-footer--minimal {
+    margin-top: 0;
+}
+
+/* Header button (Theme Settings → Header) */
+.nrd-header__cta {
+    margin-left: 6px;
+    white-space: nowrap;
+}
+
+/* Back-to-top button (Theme Settings → Layout) */
+.nrds-to-top {
+    align-items: center;
+    background: var(--nrd-primary);
+    border: 0;
+    border-radius: 50%;
+    bottom: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+    color: var(--nrd-on-primary);
+    cursor: pointer;
+    display: inline-flex;
+    height: 46px;
+    justify-content: center;
+    position: fixed;
+    right: 20px;
+    width: 46px;
+    z-index: 900;
+}
+
+.nrds-to-top[hidden] {
+    display: none;
+}
+
+.nrds-to-top:hover,
+.nrds-to-top:focus-visible {
+    background: var(--nrd-primary-hover);
+}
+
+.nrds-to-top:focus-visible {
+    outline: 3px solid var(--nrd-dark);
+    outline-offset: 2px;
+}
+
+.nrds-to-top svg {
+    height: 22px;
+    width: 22px;
 }
 
 /* All the post related styling */

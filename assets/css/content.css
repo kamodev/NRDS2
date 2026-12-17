@@ -22,7 +22,7 @@ h1, h2, h3, h4 {
 .entry-title {
     font-size: clamp(1.9rem, 4vw, 2.8rem);
     margin: 0;
-    text-transform: uppercase;
+    text-transform: var(--nrds-heading-case, uppercase);
 }
 
 .page-description {
@@ -78,6 +78,28 @@ h1, h2, h3, h4 {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
+/* Fixed column counts (Theme Settings → Blog); phones and tablets in screens.css */
+.nrds-posts--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nrds-posts--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nrds-posts--cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* List layout: one post per row, image beside the text */
+.nrds-posts--list {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.nrds-posts--list .nrds-card {
+    flex-direction: row;
+}
+
+.nrds-posts--list .nrds-card__media {
+    flex: 0 0 min(38%, 340px);
+}
+
+.nrds-posts--list .nrds-card__media img {
+    height: 100%;
+}
+
 .nrds-card {
     background: var(--nrd-light);
     border: 1px solid var(--nrd-border);
@@ -104,7 +126,7 @@ h1, h2, h3, h4 {
 .nrds-card__title {
     font-size: 1.35rem;
     margin: 0 0 .4rem;
-    text-transform: uppercase;
+    text-transform: var(--nrds-heading-case, uppercase);
 }
 
 .nrds-card__title a {
@@ -142,7 +164,7 @@ h1, h2, h3, h4 {
 
 .nrds-callout h2 {
     margin-top: 0;
-    text-transform: uppercase;
+    text-transform: var(--nrds-heading-case, uppercase);
 }
 
 /* ---------- Pagination and post navigation ---------- */
@@ -229,7 +251,7 @@ h1, h2, h3, h4 {
     letter-spacing: .08em;
     margin: 0 0 .75rem;
     padding-bottom: .4rem;
-    text-transform: uppercase;
+    text-transform: var(--nrds-heading-case, uppercase);
 }
 
 .sidebar ul {
