@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NRDS_VERSION', '3.4.0' );
+define( 'NRDS_VERSION', '3.5.0' );
 define( 'NRDS_DIR', get_template_directory() );
 define( 'NRDS_URI', get_template_directory_uri() );
 
@@ -19,12 +19,12 @@ require NRDS_DIR . '/inc/layout.php';
 require NRDS_DIR . '/inc/template-tags.php';
 require NRDS_DIR . '/inc/navigation.php';
 require NRDS_DIR . '/inc/post-header.php';
+require NRDS_DIR . '/inc/login.php';
 
-// WooCommerce store support; the file returns early when WooCommerce isn't active.
-require NRDS_DIR . '/inc/woocommerce/woocommerce.php';
-
-// Sensei LMS adjustments.
-require NRDS_DIR . '/inc/sensei-lms.php';
+// Plugin integrations (WooCommerce, FunnelKit, Elementor, Amelia, Sensei LMS),
+// each loaded only when its plugin is active and its switch in Theme Settings
+// → Integrations is on.
+require NRDS_DIR . '/inc/integrations/integrations.php';
 
 if ( is_admin() ) {
 	require NRDS_DIR . '/inc/admin-settings.php';

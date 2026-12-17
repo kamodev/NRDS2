@@ -270,7 +270,7 @@ function nrds_save_post_header_meta( $post_id ) {
 		'nrds_ph_height'        => 'post_header_height',
 		'nrds_ph_height_mobile' => 'post_header_height_mobile',
 	) as $field => $setting ) {
-		$raw                     = isset( $_POST[ $field ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) ) : '';
+		$raw                    = isset( $_POST[ $field ] ) ? trim( sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) ) : '';
 		$values[ '_' . $field ] = is_numeric( $raw ) && $raw > 0 ? nrds_clamp_number( $setting, $raw ) : '';
 	}
 

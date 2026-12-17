@@ -222,6 +222,8 @@ function nrds_number_fields() {
 		'post_header_size_width'    => array( __( 'Image size: width', 'nrds-theme' ), 1920, 640, 2560, 10, 'px' ),
 		'post_header_size_height'   => array( __( 'Image size: height', 'nrds-theme' ), 640, 160, 1440, 10, 'px' ),
 		'button_radius'             => array( __( 'Corner radius', 'nrds-theme' ), 6, 0, 40, 1, 'px' ),
+		'login_logo_width'          => array( __( 'Logo width', 'nrds-theme' ), 220, 80, 400, 5, 'px' ),
+		'login_overlay'             => array( __( 'Image darkening', 'nrds-theme' ), 60, 0, 90, 5, '%' ),
 	);
 }
 
@@ -249,15 +251,15 @@ function nrds_choice_fields() {
 	);
 
 	$fields = array(
-		'site_width'        => array(
+		'site_width'   => array(
 			array(
 				'sized' => __( 'Sized (centered, with a maximum width)', 'nrds-theme' ),
 				'full'  => __( 'Full screen (edge to edge)', 'nrds-theme' ),
 			),
 			'sized',
 		),
-		'footer_brand'      => array( $show_hide, 'show' ),
-		'footer_logo'       => array(
+		'footer_brand' => array( $show_hide, 'show' ),
+		'footer_logo'  => array(
 			array(
 				'auto'  => __( 'Automatic (the version that suits the footer color)', 'nrds-theme' ),
 				'light' => __( 'Light version', 'nrds-theme' ),
@@ -281,20 +283,20 @@ function nrds_choice_fields() {
 
 	$fields += array(
 		// Header.
-		'sticky_header'          => array( $on_off, 'on' ),
-		'top_bar'                => array( $show_hide, 'show' ),
+		'sticky_header'         => array( $on_off, 'on' ),
+		'top_bar'               => array( $show_hide, 'show' ),
 
 		// Typography.
-		'font_body'              => array( $fonts, 'roboto' ),
-		'font_heading'           => array( $fonts, 'oswald' ),
-		'heading_case'           => array(
+		'font_body'             => array( $fonts, 'roboto' ),
+		'font_heading'          => array( $fonts, 'oswald' ),
+		'heading_case'          => array(
 			array(
 				'uppercase' => __( 'UPPERCASE', 'nrds-theme' ),
 				'none'      => __( 'As typed', 'nrds-theme' ),
 			),
 			'uppercase',
 		),
-		'google_fonts'           => array(
+		'google_fonts'          => array(
 			array(
 				'load' => __( 'Load the fonts from Google Fonts', 'nrds-theme' ),
 				'off'  => __( "Don't load web fonts (use fonts already on the visitor's device)", 'nrds-theme' ),
@@ -303,14 +305,14 @@ function nrds_choice_fields() {
 		),
 
 		// Blog lists (blog, archives, search).
-		'blog_layout'            => array(
+		'blog_layout'           => array(
 			array(
 				'grid' => __( 'Grid of cards', 'nrds-theme' ),
 				'list' => __( 'List (image beside the text)', 'nrds-theme' ),
 			),
 			'grid',
 		),
-		'blog_columns'           => array(
+		'blog_columns'          => array(
 			array(
 				'auto' => __( 'Automatic (as many as fit)', 'nrds-theme' ),
 				'2'    => '2',
@@ -319,40 +321,40 @@ function nrds_choice_fields() {
 			),
 			'auto',
 		),
-		'blog_thumbnails'        => array( $show_hide, 'show' ),
-		'meta_date'              => array( $show_hide, 'show' ),
-		'meta_author'            => array( $show_hide, 'show' ),
-		'meta_categories'        => array( $show_hide, 'show' ),
-		'single_tags'            => array( $show_hide, 'show' ),
-		'single_post_nav'        => array( $show_hide, 'show' ),
+		'blog_thumbnails'       => array( $show_hide, 'show' ),
+		'meta_date'             => array( $show_hide, 'show' ),
+		'meta_author'           => array( $show_hide, 'show' ),
+		'meta_categories'       => array( $show_hide, 'show' ),
+		'single_tags'           => array( $show_hide, 'show' ),
+		'single_post_nav'       => array( $show_hide, 'show' ),
 
 		// Post header (the banner behind the title on posts and pages).
-		'post_header_image'      => array( $show_hide, 'show' ),
-		'page_header_image'      => array( $show_hide, 'hide' ),
-		'post_header_fallback'   => array(
+		'post_header_image'     => array( $show_hide, 'show' ),
+		'page_header_image'     => array( $show_hide, 'hide' ),
+		'post_header_fallback'  => array(
 			array(
 				'banner' => __( "Show the banner in the palette's Dark color", 'nrds-theme' ),
 				'title'  => __( 'Show the plain title instead', 'nrds-theme' ),
 			),
 			'banner',
 		),
-		'post_header_align'      => array(
+		'post_header_align'     => array(
 			array(
 				'left'   => __( 'Left', 'nrds-theme' ),
 				'center' => __( 'Center', 'nrds-theme' ),
 			),
 			'left',
 		),
-		'post_header_valign'     => array(
+		'post_header_valign'    => array(
 			array(
 				'center' => __( 'Middle', 'nrds-theme' ),
 				'bottom' => __( 'Bottom', 'nrds-theme' ),
 			),
 			'center',
 		),
-		'post_header_position'   => nrds_post_header_positions_field(),
-		'post_header_meta'       => array( $show_hide, 'show' ),
-		'post_header_size_crop'  => array(
+		'post_header_position'  => nrds_post_header_positions_field(),
+		'post_header_meta'      => array( $show_hide, 'show' ),
+		'post_header_size_crop' => array(
 			array(
 				'crop'  => __( 'Crop to exactly this size', 'nrds-theme' ),
 				'scale' => __( 'Scale down to fit, keeping the proportions', 'nrds-theme' ),
@@ -361,7 +363,7 @@ function nrds_choice_fields() {
 		),
 
 		// Buttons and extras.
-		'button_style'           => array(
+		'button_style'          => array(
 			array(
 				'angled'  => __( 'Angled corners (knife edge)', 'nrds-theme' ),
 				'rounded' => __( 'Rounded corners', 'nrds-theme' ),
@@ -369,7 +371,22 @@ function nrds_choice_fields() {
 			),
 			'angled',
 		),
-		'back_to_top'            => array( $show_hide, 'show' ),
+		'back_to_top'           => array( $show_hide, 'show' ),
+		'login_style'           => array(
+			array(
+				'nrds'    => __( 'NRDS branded', 'nrds-theme' ),
+				'default' => __( 'WordPress default', 'nrds-theme' ),
+			),
+			'nrds',
+		),
+		'login_background'      => array(
+			array(
+				'dark'  => __( 'Dark (the Dark color)', 'nrds-theme' ),
+				'light' => __( 'Light (a light gray from the palette)', 'nrds-theme' ),
+				'image' => __( 'Image', 'nrds-theme' ),
+			),
+			'dark',
+		),
 	);
 
 	$defaults = nrds_sidebar_defaults();
@@ -379,7 +396,12 @@ function nrds_choice_fields() {
 		$fields[ $context . '_right_sidebar' ] = array( $show_hide, $default[1] );
 	}
 
-	return $fields;
+	/**
+	 * Filter the select-style settings (integrations add their own).
+	 *
+	 * @param array $fields key => [ choices, default ].
+	 */
+	return apply_filters( 'nrds_choice_fields', $fields );
 }
 
 /**
@@ -389,17 +411,19 @@ function nrds_choice_fields() {
  */
 function nrds_text_fields() {
 	return array(
-		'footer_about'      => array( __( 'About text', 'nrds-theme' ), '', 'textarea' ),
-		'social_facebook'   => array( 'Facebook', '', 'url' ),
-		'social_instagram'  => array( 'Instagram', '', 'url' ),
-		'social_x'          => array( 'X (Twitter)', '', 'url' ),
-		'social_youtube'    => array( 'YouTube', '', 'url' ),
-		'social_linkedin'   => array( 'LinkedIn', '', 'url' ),
-		'social_email'      => array( __( 'Email address', 'nrds-theme' ), '', 'email' ),
-		'footer_disclaimer' => array( __( 'Disclaimer', 'nrds-theme' ), '', 'textarea' ),
-		'footer_copyright'  => array( __( 'Copyright line', 'nrds-theme' ), '', 'text' ),
+		'footer_about'       => array( __( 'About text', 'nrds-theme' ), '', 'textarea' ),
+		'social_facebook'    => array( 'Facebook', '', 'url' ),
+		'social_instagram'   => array( 'Instagram', '', 'url' ),
+		'social_x'           => array( 'X (Twitter)', '', 'url' ),
+		'social_youtube'     => array( 'YouTube', '', 'url' ),
+		'social_linkedin'    => array( 'LinkedIn', '', 'url' ),
+		'social_email'       => array( __( 'Email address', 'nrds-theme' ), '', 'email' ),
+		'footer_disclaimer'  => array( __( 'Disclaimer', 'nrds-theme' ), '', 'textarea' ),
+		'footer_copyright'   => array( __( 'Copyright line', 'nrds-theme' ), '', 'text' ),
 		'header_button_text' => array( __( 'Button text', 'nrds-theme' ), '', 'text' ),
 		'header_button_url'  => array( __( 'Button link', 'nrds-theme' ), '', 'url' ),
+		'login_message'      => array( __( 'Message above the form', 'nrds-theme' ), '', 'textarea' ),
+		'login_footer_text'  => array( __( 'Note below the form', 'nrds-theme' ), '', 'textarea' ),
 		'blog_read_more'     => array( __( '"Read more" text', 'nrds-theme' ), '', 'text' ),
 	);
 }
@@ -411,9 +435,11 @@ function nrds_text_fields() {
  */
 function nrds_image_fields() {
 	return array(
-		'footer_logo_light' => array( __( 'Light version', 'nrds-theme' ), __( 'For dark backgrounds, such as the default black footer: a white or light-colored logo.', 'nrds-theme' ) ),
-		'footer_logo_dark'  => array( __( 'Dark version', 'nrds-theme' ), __( 'For light backgrounds, if the footer color is changed to a light one: a black or dark-colored logo.', 'nrds-theme' ) ),
+		'footer_logo_light'         => array( __( 'Light version', 'nrds-theme' ), __( 'For dark backgrounds, such as the default black footer: a white or light-colored logo.', 'nrds-theme' ) ),
+		'footer_logo_dark'          => array( __( 'Dark version', 'nrds-theme' ), __( 'For light backgrounds, if the footer color is changed to a light one: a black or dark-colored logo.', 'nrds-theme' ) ),
 		'post_header_default_image' => array( __( 'Default header image', 'nrds-theme' ), __( 'Used on posts and pages that have no featured image of their own.', 'nrds-theme' ) ),
+		'login_logo'                => array( __( 'Login logo', 'nrds-theme' ), __( 'Leave empty to use the footer\'s light logo on a dark or image background, or the site logo on a light one. With no logo at all, the site name shows.', 'nrds-theme' ) ),
+		'login_background_image'    => array( __( 'Background image', 'nrds-theme' ), __( 'Used when Background is Image. A wide photo of at least 1600px works best.', 'nrds-theme' ) ),
 	);
 }
 
@@ -674,7 +700,7 @@ function nrds_is_dark_color( $hex ) {
 function nrds_palette() {
 	$colors = array();
 	foreach ( nrds_color_fields() as $key => $field ) {
-		$value = sanitize_hex_color( nrds_setting( $key ) );
+		$value          = sanitize_hex_color( nrds_setting( $key ) );
 		$colors[ $key ] = $value ? $value : $field[1];
 	}
 
@@ -706,10 +732,10 @@ function nrds_settings_css() {
 	$vars['--content-max-width'] = absint( nrds_setting( 'content_width' ) ) . 'px';
 
 	// Typography.
-	$vars['--nrd-font-body']      = nrds_font_stack( 'font_body' );
-	$vars['--nrd-font-head']      = nrds_font_stack( 'font_heading' );
-	$vars['--nrds-font-size']     = absint( nrds_setting( 'font_size_base' ) ) . 'px';
-	$vars['--nrds-heading-case']  = 'none' === nrds_setting( 'heading_case' ) ? 'none' : 'uppercase';
+	$vars['--nrd-font-body']     = nrds_font_stack( 'font_body' );
+	$vars['--nrd-font-head']     = nrds_font_stack( 'font_heading' );
+	$vars['--nrds-font-size']    = absint( nrds_setting( 'font_size_base' ) ) . 'px';
+	$vars['--nrds-heading-case'] = 'none' === nrds_setting( 'heading_case' ) ? 'none' : 'uppercase';
 
 	// Header and buttons.
 	$vars['--nrds-logo-width'] = absint( nrds_setting( 'logo_width' ) ) . 'px';

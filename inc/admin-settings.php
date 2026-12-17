@@ -1,7 +1,8 @@
 <?php
 /**
  * Appearance → Theme Settings: Layout & Sidebars, Header, Typography, Colors,
- * Blog, Post Header and Footer tabs (and Store, with WooCommerce).
+ * Blog, Post Header, Footer, Login Page and Integrations tabs (and Store,
+ * while the WooCommerce integration runs).
  *
  * @package NRDS
  */
@@ -387,6 +388,49 @@ function nrds_settings_sections( $tab ) {
 					),
 				),
 			);
+
+		case 'login':
+			return array(
+				array(
+					__( 'Login page', 'nrds-theme' ),
+					__( 'The WordPress sign-in page, which also handles password resets. Members, staff and customers see it when they sign in.', 'nrds-theme' ),
+					array(
+						'login_style' => array(
+							'label'       => __( 'Look', 'nrds-theme' ),
+							'description' => sprintf(
+								/* translators: %s: login page URL. */
+								__( 'Branded uses the logo, colors, fonts and button style of the site. <a href="%s" target="_blank" rel="noopener">Open the login page</a> to see it (opens in a new tab).', 'nrds-theme' ),
+								esc_url( wp_login_url() )
+							),
+						),
+					),
+				),
+				array(
+					__( 'Logo', 'nrds-theme' ),
+					'',
+					array(
+						'login_logo'       => array( 'background' => $palette['--nrd-dark'] ),
+						'login_logo_width' => array(),
+					),
+				),
+				array(
+					__( 'Background', 'nrds-theme' ),
+					'',
+					array(
+						'login_background'       => array( 'label' => __( 'Background', 'nrds-theme' ) ),
+						'login_background_image' => array( 'background' => $palette['--nrd-dark'] ),
+						'login_overlay'          => array( 'description' => __( 'A dark layer over the background image so the form and links stay readable.', 'nrds-theme' ) ),
+					),
+				),
+				array(
+					__( 'Text', 'nrds-theme' ),
+					'',
+					array(
+						'login_message'     => array( 'description' => __( 'Shown above the sign-in form, for example "Members: sign in to see your courses and bookings."', 'nrds-theme' ) ),
+						'login_footer_text' => array( 'description' => __( 'Shown under the form, for example who to contact for help signing in.', 'nrds-theme' ) ),
+					),
+				),
+			);
 	}
 	return array();
 }
@@ -758,13 +802,15 @@ function nrds_render_settings_page() {
 		return;
 	}
 	$tabs = array(
-		'layout'      => __( 'Layout & Sidebars', 'nrds-theme' ),
-		'header'      => __( 'Header', 'nrds-theme' ),
-		'typography'  => __( 'Typography', 'nrds-theme' ),
-		'colors'      => __( 'Colors', 'nrds-theme' ),
-		'blog'        => __( 'Blog', 'nrds-theme' ),
-		'post-header' => __( 'Post Header', 'nrds-theme' ),
-		'footer'      => __( 'Footer', 'nrds-theme' ),
+		'layout'       => __( 'Layout & Sidebars', 'nrds-theme' ),
+		'header'       => __( 'Header', 'nrds-theme' ),
+		'typography'   => __( 'Typography', 'nrds-theme' ),
+		'colors'       => __( 'Colors', 'nrds-theme' ),
+		'blog'         => __( 'Blog', 'nrds-theme' ),
+		'post-header'  => __( 'Post Header', 'nrds-theme' ),
+		'footer'       => __( 'Footer', 'nrds-theme' ),
+		'login'        => __( 'Login Page', 'nrds-theme' ),
+		'integrations' => __( 'Integrations', 'nrds-theme' ),
 	);
 	if ( function_exists( 'nrds_render_store_tab' ) ) {
 		$tabs['store'] = __( 'Store', 'nrds-theme' );
@@ -798,6 +844,8 @@ function nrds_render_settings_page() {
 				nrds_render_footer_tab( $values );
 			} elseif ( 'layout' === $tab ) {
 				nrds_render_layout_tab( $values );
+			} elseif ( 'integrations' === $tab ) {
+				nrds_render_integrations_tab( $values );
 			} else {
 				nrds_render_sections_tab( $tab, $values );
 			}

@@ -1,0 +1,33 @@
+/**
+ * Elementor: button shape and page-builder layouts. Loaded only when the
+ * Elementor integration runs (inc/integrations/elementor.php).
+ *
+ * Colors and fonts come from Elementor's global kit, which the theme keeps
+ * matched to Theme Settings. Settings on a single widget still win.
+ *
+ * @package NRDS
+ */
+
+/* Knife-edge corners on small buttons, like .btn-sm (button.css has the rest). */
+.elementor-widget-button .elementor-button.elementor-size-xs,
+.elementor-widget-button .elementor-button.elementor-size-sm {
+	clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+}
+.elementor-widget-button .elementor-button {
+	transition: background-color .2s, color .2s, transform .2s;
+}
+.elementor-widget-button .elementor-button:hover { transform: translateY(-2px); }
+
+/* Rounded and square button styles (Theme Settings → Layout & Sidebars) drop the cut. */
+:is(.nrds-buttons-rounded, .nrds-buttons-square) .elementor-widget-button .elementor-button { clip-path: none; }
+
+/* Elementor pages run edge to edge under the theme header. */
+.nrds-bare > .elementor { width: 100%; }
+
+/* Theme Builder headers and footers sit where the theme's own would. */
+.elementor-location-header { position: relative; z-index: 100; }
+
+@media (prefers-reduced-motion: reduce) {
+	.elementor-widget-button .elementor-button { transition: none; }
+	.elementor-widget-button .elementor-button:hover { transform: none; }
+}

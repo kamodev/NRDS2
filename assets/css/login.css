@@ -1,0 +1,209 @@
+/**
+ * NRDS-branded login page (inc/login.php). Loaded after WordPress's own
+ * login styles, with the palette and fonts from tokens.css and Theme
+ * Settings, and the logo and background image from inline variables.
+ *
+ * @package NRDS
+ */
+
+/* ---------- Page ---------- */
+body.nrds-login {
+	--nrds-login-ink: var(--nrd-light);
+	--nrds-login-muted: var(--nrd-on-dark-muted);
+	min-height: 100vh;
+	background: var(--nrd-dark);
+	color: var(--nrds-login-ink);
+	font-family: var(--nrd-font-body);
+}
+body.nrds-login--light {
+	--nrds-login-ink: var(--nrd-dark);
+	--nrds-login-muted: var(--nrd-text-muted);
+	background: var(--nrd-surface-alt);
+}
+body.nrds-login--image {
+	background:
+		linear-gradient(rgba(0, 0, 0, var(--nrds-login-overlay, .6)), rgba(0, 0, 0, var(--nrds-login-overlay, .6))),
+		var(--nrds-login-image) center / cover no-repeat fixed var(--nrd-dark);
+}
+
+/* An accent stripe along the top, like the site header. */
+body.nrds-login::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto;
+	height: 6px;
+	background: var(--nrd-primary);
+}
+
+.nrds-login #login {
+	width: min(380px, 100% - 32px);
+	padding: 8vh 0 24px;
+}
+
+/* ---------- Logo ---------- */
+.nrds-login h1 a {
+	width: min(100%, var(--nrds-login-logo-width, 220px));
+	height: auto;
+	aspect-ratio: var(--nrds-login-logo-ratio, 3 / 1);
+	margin-bottom: 28px;
+	background-image: var(--nrds-login-logo);
+	background-position: center;
+	background-size: contain;
+}
+.nrds-login--text-logo h1 a {
+	width: auto;
+	aspect-ratio: auto;
+	background: none;
+	color: var(--nrds-login-ink);
+	font: 700 30px / 1.2 var(--nrd-font-head);
+	letter-spacing: .02em;
+	text-align: center;
+	text-indent: 0;
+	text-transform: var(--nrds-heading-case, uppercase);
+}
+.nrds-login h1 a:focus { box-shadow: 0 0 0 2px var(--nrd-primary); }
+
+/* ---------- Messages ---------- */
+.nrds-login-message,
+.nrds-login-footer {
+	color: var(--nrds-login-ink);
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: center;
+}
+.nrds-login-message { margin: 0 0 20px; }
+.nrds-login-message p,
+.nrds-login-footer p { margin: 0 0 .6em; }
+.nrds-login-footer {
+	width: min(380px, 100% - 32px);
+	margin: 8px auto 32px;
+	color: var(--nrds-login-muted);
+	font-size: 14px;
+}
+
+.nrds-login .message,
+.nrds-login .notice,
+.nrds-login #login_error,
+.nrds-login .success {
+	border-left-color: var(--nrd-primary);
+	border-radius: 0;
+	background: var(--nrd-light);
+	color: var(--nrd-dark);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+.nrds-login .notice-error,
+.nrds-login #login_error { border-left-color: var(--nrd-red, #d63638); }
+
+/* ---------- Form ---------- */
+.nrds-login form {
+	margin-top: 0;
+	padding: 28px 28px 32px;
+	border: 0;
+	border-top: 4px solid var(--nrd-primary);
+	border-radius: 0;
+	background: var(--nrd-light);
+	color: var(--nrd-dark);
+	box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+.nrds-login--light form { box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+
+.nrds-login form label {
+	color: var(--nrd-dark);
+	font-family: var(--nrd-font-head);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: .04em;
+	text-transform: var(--nrds-heading-case, uppercase);
+}
+.nrds-login form .forgetmenot label {
+	font-family: var(--nrd-font-body);
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.nrds-login form :is(input[type="text"], input[type="password"], input[type="email"]) {
+	border: 1px solid var(--nrd-border);
+	border-radius: 0;
+	background: #fff;
+	color: var(--nrd-dark);
+	font-family: var(--nrd-font-body);
+	font-size: 18px;
+}
+.nrds-login form :is(input[type="text"], input[type="password"], input[type="email"], input[type="checkbox"]):focus {
+	border-color: var(--nrd-primary);
+	box-shadow: 0 0 0 1px var(--nrd-primary);
+	outline: 2px solid transparent;
+}
+.nrds-login input[type="checkbox"]:checked::before { filter: grayscale(1) brightness(.3); }
+.nrds-login .button.wp-hide-pw { color: var(--nrd-dark); }
+.nrds-login .button.wp-hide-pw:focus { border-color: var(--nrd-primary); box-shadow: 0 0 0 1px var(--nrd-primary); }
+.nrds-login .button.wp-hide-pw .dashicons { color: var(--nrd-primary); }
+
+/* ---------- Button: the theme's knife-edge cut, or the chosen corners ---------- */
+.nrds-login.wp-core-ui .button-primary {
+	min-height: 44px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 0;
+	clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+	background: var(--nrd-primary);
+	color: var(--nrd-on-primary);
+	font-family: var(--nrd-font-head);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-shadow: none;
+	text-transform: uppercase;
+	box-shadow: none;
+	transition: background-color .2s;
+}
+.nrds-login.wp-core-ui .button-primary:is(:hover, :focus) {
+	background: var(--nrd-primary-hover);
+	color: var(--nrd-on-primary);
+}
+.nrds-login.wp-core-ui .button-primary:focus {
+	clip-path: none;
+	box-shadow: 0 0 0 2px var(--nrd-light), 0 0 0 4px var(--nrd-primary);
+}
+.nrds-login.nrds-buttons-rounded.wp-core-ui .button-primary { border-radius: var(--nrds-btn-radius, 6px); clip-path: none; }
+.nrds-login.nrds-buttons-square.wp-core-ui .button-primary { clip-path: none; }
+.nrds-login #wp-submit { width: 100%; margin-top: 18px; }
+.nrds-login .forgetmenot { float: none; }
+
+/* ---------- Links under the form ---------- */
+.nrds-login #nav,
+.nrds-login #backtoblog { padding: 0; text-align: center; }
+.nrds-login #nav { margin-top: 22px; }
+.nrds-login #backtoblog { margin: 12px 0 0; }
+.nrds-login :is(#nav, #backtoblog, .privacy-policy-page-link) a {
+	color: var(--nrds-login-muted);
+	font-size: 14px;
+	text-decoration: none;
+}
+.nrds-login :is(#nav, #backtoblog, .privacy-policy-page-link) a:is(:hover, :focus) {
+	color: var(--nrd-primary);
+	text-decoration: underline;
+}
+.nrds-login .privacy-policy-page-link { margin: 24px 0 0; }
+
+/* ---------- Language switcher ---------- */
+.nrds-login .language-switcher label .dashicons { color: var(--nrds-login-muted); }
+.nrds-login .language-switcher .button {
+	border-color: var(--nrd-primary);
+	border-radius: 0;
+	background: transparent;
+	color: var(--nrds-login-ink);
+}
+
+/* The session-expired sign-in box inside the dashboard stays plain. */
+.nrds-login.interim-login {
+	--nrds-login-ink: var(--nrd-dark);
+	--nrds-login-muted: var(--nrd-text-muted);
+	background: var(--nrd-light);
+}
+.nrds-login.interim-login::before { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.nrds-login.wp-core-ui .button-primary { transition: none; }
+}

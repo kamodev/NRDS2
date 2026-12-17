@@ -21,6 +21,7 @@ function nrds_get_icon( $name ) {
 		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'chevron'   => '<path d="M6 9l6 6 6-6"/>',
 		'up'        => '<path d="M12 19V5M6 11l6-6 6 6"/>',
+		'lock'      => '<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
 		'cart'      => '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/>',
 		'user'      => '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
 		'facebook'  => '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"/>',

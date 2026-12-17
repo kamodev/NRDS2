@@ -1,0 +1,67 @@
+/**
+ * Amelia booking forms. Loaded only when the Amelia integration runs
+ * (inc/integrations/amelia.php).
+ *
+ * With matching on (Theme Settings → Integrations → Amelia) the body has
+ * .nrds-amelia-match and the forms take the theme colors and fonts. Amelia
+ * 2.x forms read these custom properties, which Amelia sets inline from
+ * Amelia → Customize; !important lets the theme's values apply instead.
+ *
+ * @package NRDS
+ */
+
+/* ---------- Booking section (Booking box and [nrds_booking]) ---------- */
+.nrds-booking {
+	margin: var(--section-gap, 48px) 0;
+	scroll-margin-top: 24px;
+}
+.nrds-sticky-header .nrds-booking { scroll-margin-top: 110px; }
+.nrds-booking:first-child { margin-top: 0; }
+.nrds-booking:last-child { margin-bottom: 0; }
+.nrds-booking__title {
+	margin: 0 0 20px;
+	padding-bottom: 12px;
+	border-bottom: 3px solid var(--nrd-primary);
+}
+.nrds-booking__form { min-height: 120px; }
+
+/* Full-width Elementor and funnel pages: keep the section off the edges. */
+.nrds-bare > .nrds-booking {
+	width: min(100% - 2 * var(--nrd-gutter, 20px), var(--content-max-width));
+	margin-inline: auto;
+}
+
+/* ---------- Amelia 2.x forms in the theme colors and fonts ---------- */
+.nrds-amelia-match :is(.amelia-v2-booking, #amelia-container, .am-dialog-popup),
+.nrds-amelia-match :is(.amelia-v2-booking, #amelia-container, .am-dialog-popup) * {
+	--am-c-primary: var(--nrd-primary) !important;
+	--am-c-btn-prim: var(--nrd-primary) !important;
+	--am-c-btn-prim-text: var(--nrd-on-primary) !important;
+	--am-c-btn-sec: var(--nrd-light) !important;
+	--am-c-btn-sec-text: var(--nrd-dark) !important;
+	--am-c-main-bgr: var(--nrd-light) !important;
+	--am-c-main-heading-text: var(--nrd-dark) !important;
+	--am-c-main-text: var(--nrd-dark) !important;
+	--am-c-sb-bgr: var(--nrd-dark) !important;
+	--am-c-sb-text: var(--nrd-light) !important;
+	--am-c-inp-bgr: var(--nrd-light) !important;
+	--am-c-inp-border: var(--nrd-border) !important;
+	--am-c-inp-text: var(--nrd-dark) !important;
+	--am-c-inp-placeholder: var(--nrd-text-muted) !important;
+	--am-c-drop-bgr: var(--nrd-light) !important;
+	--am-c-drop-text: var(--nrd-dark) !important;
+	--am-font-family: var(--nrd-font-body) !important;
+}
+
+/* ---------- Amelia 1.x (classic) forms: fonts and primary buttons ---------- */
+.nrds-amelia-match .amelia-app-booking,
+.nrds-amelia-match .amelia-app-booking * { font-family: var(--nrd-font-body); }
+.nrds-amelia-match .amelia-app-booking .el-button--primary {
+	border-color: var(--nrd-primary);
+	background: var(--nrd-primary);
+	color: var(--nrd-on-primary);
+}
+.nrds-amelia-match .amelia-app-booking .el-button--primary:is(:hover, :focus) {
+	border-color: var(--nrd-primary-hover);
+	background: var(--nrd-primary-hover);
+}

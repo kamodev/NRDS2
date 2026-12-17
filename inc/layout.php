@@ -34,14 +34,16 @@ function nrds_sidebar_areas( $context = null ) {
 
 /**
  * Sidebar context of the current view, or null where the theme shows no
- * sidebars (the Full Width template and 404 pages).
+ * sidebars (bare content, the Full Width template and 404 pages).
  *
  * @return string|null 'front', 'post', 'page', 'archive' or null.
  */
 function nrds_sidebar_context() {
 	$context = null;
 
-	if ( is_front_page() ) {
+	if ( nrds_is_bare_content() ) {
+		$context = null;
+	} elseif ( is_front_page() ) {
 		$context = 'front';
 	} elseif ( is_page_template( 'page-full-width.php' ) ) {
 		$context = null;

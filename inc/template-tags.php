@@ -10,6 +10,54 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Whether the current post or page renders only its own content: no title
+ * banner, sidebars, post navigation or comments. Integrations turn this on
+ * for page-builder layouts (Elementor) and funnel steps (FunnelKit).
+ *
+ * @return bool
+ */
+function nrds_is_bare_content() {
+	/**
+	 * Filter whether the current singular view renders bare content.
+	 *
+	 * @param bool $bare Default false.
+	 */
+	return is_singular() && (bool) apply_filters( 'nrds_bare_content', false );
+}
+
+/**
+ * Whether to use the minimal, distraction-free header and footer (logo and
+ * copyright only). Integrations turn this on for checkout and funnel steps.
+ *
+ * @return bool
+ */
+function nrds_is_minimal_header() {
+	/**
+	 * Filter whether to use the minimal header and footer.
+	 *
+	 * @param bool $minimal Default false.
+	 */
+	return (bool) apply_filters( 'nrds_minimal_header', false );
+}
+
+/**
+ * Body classes for bare content and the minimal header.
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function nrds_bare_body_class( $classes ) {
+	if ( nrds_is_bare_content() ) {
+		$classes[] = 'nrds-bare-page';
+	}
+	if ( nrds_is_minimal_header() ) {
+		$classes[] = 'nrds-minimal-header';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'nrds_bare_body_class' );
+
+/**
  * Site logo, or the site title when no logo is set.
  *
  * @param string $title_tag Tag for the site title text (h1 on the front page, p elsewhere).
@@ -42,7 +90,10 @@ function nrds_footer_logo_choice() {
 	$mode = nrds_setting( 'footer_logo' );
 
 	if ( 'none' === $mode || 'title' === $mode ) {
-		return array( 'mode' => $mode, 'id' => 0 );
+		return array(
+			'mode' => $mode,
+			'id'   => 0,
+		);
 	}
 	if ( 'auto' === $mode ) {
 		$palette = nrds_palette();
@@ -57,7 +108,13 @@ function nrds_footer_logo_choice() {
 		$id = has_custom_logo() ? absint( get_theme_mod( 'custom_logo' ) ) : 0;
 	}
 
-	return $id ? array( 'mode' => 'image', 'id' => $id ) : array( 'mode' => 'title', 'id' => 0 );
+	return $id ? array(
+		'mode' => 'image',
+		'id'   => $id,
+	) : array(
+		'mode' => 'title',
+		'id'   => 0,
+	);
 }
 
 /**
@@ -70,7 +127,15 @@ function nrds_footer_logo() {
 		printf(
 			'<a href="%1$s" class="custom-logo-link nrds-footer__logo" rel="home">%2$s</a>',
 			esc_url( home_url( '/' ) ),
-			wp_get_attachment_image( $logo['id'], 'full', false, array( 'class' => 'custom-logo', 'alt' => get_bloginfo( 'name', 'display' ) ) )
+			wp_get_attachment_image(
+				$logo['id'],
+				'full',
+				false,
+				array(
+					'class' => 'custom-logo',
+					'alt'   => get_bloginfo( 'name', 'display' ),
+				)
+			)
 		);
 	} elseif ( 'title' === $logo['mode'] ) {
 		printf( '<p class="site-title"><a href="%1$s" rel="home">%2$s</a></p>', esc_url( home_url( '/' ) ), esc_html( get_bloginfo( 'name' ) ) );
@@ -144,16 +209,28 @@ function nrds_posted_on() {
  */
 function nrds_archive_heading() {
 	if ( is_search() ) {
-		/* translators: %s: search query. */
-		return array( 'title' => sprintf( __( 'Search results for: %s', 'nrds-theme' ), get_search_query() ), 'description' => '' );
+		return array(
+			/* translators: %s: search query. */
+			'title'       => sprintf( __( 'Search results for: %s', 'nrds-theme' ), get_search_query() ),
+			'description' => '',
+		);
 	}
 	if ( is_archive() ) {
-		return array( 'title' => wp_strip_all_tags( get_the_archive_title() ), 'description' => get_the_archive_description() );
+		return array(
+			'title'       => wp_strip_all_tags( get_the_archive_title() ),
+			'description' => get_the_archive_description(),
+		);
 	}
 	if ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) ) {
-		return array( 'title' => get_the_title( get_option( 'page_for_posts' ) ), 'description' => '' );
+		return array(
+			'title'       => get_the_title( get_option( 'page_for_posts' ) ),
+			'description' => '',
+		);
 	}
-	return array( 'title' => __( 'Latest posts', 'nrds-theme' ), 'description' => '' );
+	return array(
+		'title'       => __( 'Latest posts', 'nrds-theme' ),
+		'description' => '',
+	);
 }
 
 /**

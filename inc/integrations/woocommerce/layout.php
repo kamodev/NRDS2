@@ -99,6 +99,22 @@ function nrds_wc_sidebar_areas( $areas, $context ) {
 add_filter( 'nrds_sidebar_areas', 'nrds_wc_sidebar_areas', 10, 2 );
 
 /**
+ * Minimal, distraction-free header and footer on checkout when chosen in
+ * Theme Settings → Integrations. The order confirmation keeps the full
+ * header so customers can get back to the site after buying.
+ *
+ * @param bool $minimal Whether to use the minimal header.
+ * @return bool
+ */
+function nrds_wc_minimal_header( $minimal ) {
+	if ( is_checkout() && ! is_wc_endpoint_url( 'order-received' ) && 'minimal' === nrds_setting( 'wc_checkout_header' ) ) {
+		return true;
+	}
+	return $minimal;
+}
+add_filter( 'nrds_minimal_header', 'nrds_wc_minimal_header' );
+
+/**
  * Breadcrumbs with a plain slash separator.
  *
  * @param array $args Breadcrumb arguments.
