@@ -2,6 +2,7 @@
 // All functions related to the theme should be added here
 // This file is automatically loaded by WordPress when the theme is activated
 require_once('inc/theme-settings.php');
+require_once('inc/login.php');
 
 // Add a body class if fullscreen mode is enabled
 // Output a dynamic CSS variable for content width based on theme setting
