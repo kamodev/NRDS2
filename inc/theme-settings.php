@@ -113,8 +113,67 @@ function nrds_theme_settings_init() {
         'nrds-theme-settings',
         'nrds_theme_settings_display_section'
     );
+
+    // Logo and login page section
+    add_settings_section(
+        'nrds_theme_settings_login_section',
+        __('Logo & Login Page', 'nrds-theme'),
+        'nrds_theme_settings_login_section',
+        'nrds-theme-settings'
+    );
+
+    add_settings_field(
+        'nrds_theme_setting_site_logo',
+        __('Site Logo', 'nrds-theme'),
+        'nrds_theme_setting_site_logo_callback',
+        'nrds-theme-settings',
+        'nrds_theme_settings_login_section'
+    );
+
+    add_settings_field(
+        'nrds_theme_setting_login_logo_enabled',
+        __('Show logo on login page', 'nrds-theme'),
+        'nrds_theme_setting_login_logo_enabled_callback',
+        'nrds-theme-settings',
+        'nrds_theme_settings_login_section'
+    );
+
+    add_settings_field(
+        'nrds_theme_setting_login_logo',
+        __('Login Page Logo', 'nrds-theme'),
+        'nrds_theme_setting_login_logo_callback',
+        'nrds-theme-settings',
+        'nrds_theme_settings_login_section'
+    );
+
+    add_settings_field(
+        'nrds_theme_setting_login_logo_width',
+        __('Login Logo Width', 'nrds-theme'),
+        'nrds_theme_setting_login_logo_width_callback',
+        'nrds-theme-settings',
+        'nrds_theme_settings_login_section'
+    );
+
+    add_settings_field(
+        'nrds_theme_setting_login_background',
+        __('Login Background Color', 'nrds-theme'),
+        'nrds_theme_setting_login_background_callback',
+        'nrds-theme-settings',
+        'nrds_theme_settings_login_section'
+    );
 }
 add_action('admin_init', 'nrds_theme_settings_init');
+
+// Load the media library and color picker on the theme settings page only
+function nrds_theme_settings_admin_scripts($hook) {
+    if ($hook !== 'appearance_page_nrds-theme-settings') {
+        return;
+    }
+    wp_enqueue_media();
+    wp_enqueue_style('wp-color-picker');
+    wp_enqueue_script('nrds-theme-settings', get_template_directory_uri() . '/assets/js/theme-settings.js', array('jquery', 'wp-color-picker'), null, true);
+}
+add_action('admin_enqueue_scripts', 'nrds_theme_settings_admin_scripts');
 
 function nrds_theme_settings_display_section() {
     echo '<p>' . __('Manage display settings for the NRDS theme.', 'nrds-theme') . '</p>';
@@ -150,6 +209,77 @@ function nrds_theme_setting_disable_post_header_images_callback() {
     <?php
 }
 
+function nrds_theme_settings_login_section() {
+    echo '<p>' . __('Manage the site logo and how the WordPress login page looks.', 'nrds-theme') . '</p>';
+}
+
+// Shared image picker: a preview, a hidden attachment ID, and choose/remove buttons
+function nrds_theme_settings_image_field($name, $attachment_id, $description) {
+    $preview = $attachment_id ? wp_get_attachment_image_url($attachment_id, 'medium') : '';
+    ?>
+    <div class="nrds-image-field">
+        <div class="nrds-image-preview" style="margin-bottom:8px;<?php if (!$preview) echo 'display:none;'; ?>">
+            <img src="<?php echo esc_url($preview); ?>" alt="" style="max-width:320px;max-height:120px;height:auto;" />
+        </div>
+        <input type="hidden" class="nrds-image-id" name="nrds_theme_settings_options[<?php echo esc_attr($name); ?>]" value="<?php echo $attachment_id ? intval($attachment_id) : ''; ?>" />
+        <button type="button" class="button nrds-image-choose"><?php _e('Choose image', 'nrds-theme'); ?></button>
+        <button type="button" class="button-link nrds-image-remove" style="margin-left:8px;<?php if (!$attachment_id) echo 'display:none;'; ?>"><?php _e('Remove', 'nrds-theme'); ?></button>
+        <p class="description"><?php echo esc_html($description); ?></p>
+    </div>
+    <?php
+}
+
+// The site logo is the same Custom Logo set in Appearance > Customize > Site Identity
+function nrds_theme_setting_site_logo_callback() {
+    nrds_theme_settings_image_field(
+        'site_logo',
+        get_theme_mod('custom_logo'),
+        __('Shown in the site header. This is the same logo as Appearance > Customize > Site Identity; changing it here changes it there.', 'nrds-theme')
+    );
+}
+
+function nrds_theme_setting_login_logo_enabled_callback() {
+    $options = get_option('nrds_theme_settings_options');
+    // On by default until the settings are saved with it unchecked
+    $value = isset($options['login_logo_enabled']) ? (bool) $options['login_logo_enabled'] : true;
+    ?>
+    <input type="checkbox" name="nrds_theme_settings_options[login_logo_enabled]" value="1" <?php checked( $value, true ); ?> />
+    <p class="description"><?php _e('When unchecked, the login page shows the standard WordPress logo.', 'nrds-theme'); ?></p>
+    <?php
+}
+
+function nrds_theme_setting_login_logo_callback() {
+    $options = get_option('nrds_theme_settings_options');
+    nrds_theme_settings_image_field(
+        'login_logo',
+        !empty($options['login_logo']) ? intval($options['login_logo']) : 0,
+        __('Optional. Leave empty to use the Site Logo on the login page.', 'nrds-theme')
+    );
+}
+
+function nrds_theme_setting_login_logo_width_callback() {
+    $options = get_option('nrds_theme_settings_options');
+    $value = isset($options['login_logo_width']) ? intval($options['login_logo_width']) : NRDS_LOGIN_LOGO_MAX_WIDTH;
+    ?>
+    <input type="number" min="80" max="<?php echo intval(NRDS_LOGIN_LOGO_MAX_WIDTH); ?>" step="1" name="nrds_theme_settings_options[login_logo_width]" value="<?php echo esc_attr($value); ?>" class="small-text" /> px
+    <p class="description"><?php printf( __('Largest width the logo is shown at, from 80 to %d px (the width of the login form). The height follows the logo\'s proportions.', 'nrds-theme'), NRDS_LOGIN_LOGO_MAX_WIDTH ); ?></p>
+    <?php
+}
+
+function nrds_theme_setting_login_background_callback() {
+    $options = get_option('nrds_theme_settings_options');
+    ?>
+    <input type="text" name="nrds_theme_settings_options[login_background]" value="<?php echo isset($options['login_background']) ? esc_attr($options['login_background']) : ''; ?>" class="nrds-color-field" />
+    <p class="description"><?php _e('Background color of the login page. Leave empty for the WordPress default.', 'nrds-theme'); ?></p>
+    <?php
+}
+
+// Returns the attachment ID if it is an image, otherwise 0
+function nrds_theme_settings_sanitize_image($value) {
+    $id = absint($value);
+    return ($id && wp_attachment_is_image($id)) ? $id : 0;
+}
+
 // Sanitize callback for theme settings
 function nrds_theme_settings_sanitize( $input ) {
     $output = array();
@@ -170,7 +300,30 @@ function nrds_theme_settings_sanitize( $input ) {
         $output['nrds_theme_setting_example'] = sanitize_text_field( $input['nrds_theme_setting_example'] );
     }
 
+    // The site logo is stored as the Customizer's Custom Logo, not in these options
+    if ( array_key_exists( 'site_logo', $input ) ) {
+        $logo_id = nrds_theme_settings_sanitize_image( $input['site_logo'] );
+        if ( $logo_id ) {
+            set_theme_mod( 'custom_logo', $logo_id );
+        } else {
+            remove_theme_mod( 'custom_logo' );
+        }
+    }
+
+    if ( isset( $input['login_logo'] ) ) {
+        $output['login_logo'] = nrds_theme_settings_sanitize_image( $input['login_logo'] );
+    }
+
+    if ( isset( $input['login_logo_width'] ) ) {
+        $output['login_logo_width'] = max( 80, min( NRDS_LOGIN_LOGO_MAX_WIDTH, intval( $input['login_logo_width'] ) ) );
+    }
+
+    if ( isset( $input['login_background'] ) ) {
+        $output['login_background'] = (string) sanitize_hex_color( $input['login_background'] );
+    }
+
     // Ensure checkbox is stored as 1 or 0
+    $output['login_logo_enabled'] = ! empty( $input['login_logo_enabled'] ) ? 1 : 0;
     $output['disable_post_header_images'] = ! empty( $input['disable_post_header_images'] ) ? 1 : 0;
     $output['fullscreen'] = ! empty( $input['fullscreen'] ) ? 1 : 0;
     return $output;
