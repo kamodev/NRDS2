@@ -14,7 +14,7 @@ $nrds_header_button = nrds_setting( 'header_button_text' ) && nrds_setting( 'hea
 <header id="masthead" class="nrd-header" role="banner">
 	<div class="nrd-container nrd-header__inner">
 		<div class="site-branding">
-			<?php nrds_site_brand( is_front_page() ? 'h1' : 'p' ); ?>
+			<?php nrds_site_brand( is_front_page() && ! nrds_fp_hero_has_heading() ? 'h1' : 'p' ); ?>
 		</div>
 
 		<nav class="nrd-nav" aria-label="<?php esc_attr_e( 'Primary', 'nrds-theme' ); ?>">

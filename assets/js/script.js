@@ -5,6 +5,17 @@ jQuery( document ).ready( function( $ ) {
 	// Holds the header's space while it is fixed, so the page doesn't jump up
 	const headerPlaceholder = $( '<div class="nrd-header-placeholder" aria-hidden="true"></div>' ).hide().insertAfter( header );
 
+	// Header and top bar height, for the full-screen front page hero and
+	// for scrolling to sections below the sticky header
+	function setHeaderHeight() {
+		const height = ( header.outerHeight() || 0 ) + ( $( '.nrd-topbar' ).outerHeight() || 0 );
+		document.documentElement.style.setProperty( '--nrds-header-height', height + 'px' );
+	}
+	if ( header.length ) {
+		setHeaderHeight();
+		$( window ).on( 'resize', setHeaderHeight );
+	}
+
 	$( window ).scroll( function() {
 		// Theme Settings → Header can turn the sticky header off
 		if ( ! header.length || ! $( 'body' ).hasClass( 'nrds-sticky-header' ) ) {

@@ -290,3 +290,81 @@
         padding-bottom: 1rem;
     }
 }
+
+/* ---------- Front page hero and sections (from assets/css/front-page.css) ---------- */
+
+/* Phones and tablets: "Fixed" hero images scroll normally (fixed backgrounds
+   are unreliable on touch devices) */
+@media (max-width: 1024px), (hover: none) {
+    .nrds-hero--effect-fixed .nrds-hero__bg {
+        background-attachment: scroll;
+    }
+}
+
+/* Tablets: two-column layouts stack, and grids drop to two columns */
+@media (max-width: 900px) {
+    .nrds-hero--split .nrds-hero__inner,
+    .nrds-fp-split,
+    .nrds-fp-features--side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .nrds-hero--split .nrds-hero__content {
+        justify-self: stretch;
+    }
+    .nrds-hero--media-left .nrds-hero__media {
+        order: 0;
+    }
+    .nrds-fp-split--media-right .nrds-fp-split__media {
+        order: 0;
+    }
+    .nrds-fp-features--side .nrds-fp-head {
+        position: static;
+    }
+    .nrds-fp-grid--3,
+    .nrds-fp-grid--4 {
+        --nrds-fp-cols: 2;
+    }
+    .nrds-fp-scroll {
+        grid-auto-columns: minmax(240px, 45%);
+    }
+}
+
+/* Phones: the hero uses its phone height and phone image */
+@media (max-width: 700px) {
+    .nrds-hero {
+        min-height: var(--nrds-hero-height-mobile, var(--nrds-hero-height, 80svh));
+    }
+    .nrds-hero--effect-fixed .nrds-hero__bg {
+        background-image: var(--nrds-hero-image-mobile, var(--nrds-hero-image));
+    }
+}
+
+/* Phones: one column, and the hero's split picture sits under the text */
+@media (max-width: 600px) {
+    .nrds-fp-grid--2,
+    .nrds-fp-grid--3,
+    .nrds-fp-grid--4 {
+        --nrds-fp-cols: 1;
+    }
+    .nrds-fp-scroll {
+        grid-auto-columns: 82%;
+    }
+    .nrds-fp-cards--overlay .nrds-fp-card {
+        min-height: 320px;
+    }
+    .nrds-fp-split__media--framed {
+        margin: 0 12px 12px 0;
+    }
+    .nrds-fp-split__media--framed::before {
+        inset: 12px -12px -12px 12px;
+    }
+    .nrds-fp-hide-mobile {
+        display: none;
+    }
+}
+
+@media (min-width: 601px) {
+    .nrds-fp-hide-desktop {
+        display: none;
+    }
+}
