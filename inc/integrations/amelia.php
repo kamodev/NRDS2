@@ -624,10 +624,12 @@ function nrds_amelia_color_map() {
 }
 
 /**
- * Booking page, usage notes and Amelia → Customize values on the Amelia
- * card (Integrations tab).
+ * Booking page, team grid help and style, and Amelia → Customize values on
+ * the Amelia card (Integrations tab).
+ *
+ * @param array $values Saved values.
  */
-function nrds_amelia_integration_panel() {
+function nrds_amelia_integration_panel( $values = array() ) {
 	$page_id = nrds_amelia_booking_page();
 	if ( isset( $_GET['nrds-booking-page'] ) && $page_id ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
 		echo '<div class="notice notice-success inline"><p>' . esc_html__( 'The booking page is ready.', 'nrds-theme' ) . '</p></div>';
@@ -655,6 +657,7 @@ function nrds_amelia_integration_panel() {
 	}
 
 	nrds_amelia_team_grid_help();
+	nrds_amelia_team_style_settings( $values );
 
 	echo '<h4>' . esc_html__( 'Values for Amelia → Customize', 'nrds-theme' ) . '</h4>';
 	echo '<p class="description">' . esc_html__( 'Matching styles the forms on the site. Copy these into Amelia → Customize so its emails and anything it renders outside the theme match too.', 'nrds-theme' ) . '</p>';

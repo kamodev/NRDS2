@@ -97,7 +97,7 @@ function nrds_render_choice_field( $key, $values, $label, $inline = true ) {
  */
 function nrds_setting_type( $key ) {
 	foreach ( array(
-		'color'  => nrds_color_fields(),
+		'color'  => array_merge( nrds_color_fields(), nrds_extra_color_fields() ),
 		'choice' => nrds_choice_fields(),
 		'number' => nrds_number_fields(),
 		'text'   => nrds_text_fields(),

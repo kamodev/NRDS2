@@ -206,5 +206,7 @@
 		$( '.nrds-colors' ).each( function() {
 			initColors( $( this ) );
 		} );
+		// Single color pickers outside the palette (Amelia team grid style).
+		$( '.nrds-picker' ).wpColorPicker();
 	} );
 }( jQuery ) );

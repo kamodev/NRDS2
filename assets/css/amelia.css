@@ -9,6 +9,9 @@
  *
  * The [amelia_team_grid] styles at the end have their own --atg-* colors,
  * set on .amelia-team-wrapper; override them there to restyle the grid.
+ * Theme Settings → Integrations → Amelia → Team grid style prints its
+ * changes after this file, and the "Theme colors" scheme adds
+ * .amelia-team-wrapper--theme.
  *
  * @package NRDS
  */
@@ -87,10 +90,27 @@
 	--atg-svc-text: #1f2937;
 	--atg-radius: 10px;
 	--atg-gap: 24px;
+	--atg-card-min: 260px;
 
 	width: 100%;
 	color: var(--atg-text);
 	box-sizing: border-box;
+}
+
+/* "Theme colors" scheme: the palette from the Colors tab. :where() keeps the
+   specificity of .amelia-team-wrapper, so Theme Settings colors still win. */
+.amelia-team-wrapper:where(.amelia-team-wrapper--theme) {
+	--atg-bg: var(--nrd-light);
+	--atg-border: var(--nrd-border);
+	--atg-text: var(--nrd-dark);
+	--atg-muted: var(--nrd-text-muted);
+	--atg-accent: var(--nrd-primary);
+	--atg-accent-hover: var(--nrd-primary-hover);
+	--atg-accent-text: var(--nrd-on-primary);
+	--atg-loc-bg: color-mix(in srgb, var(--nrd-primary) 12%, var(--nrd-light));
+	--atg-loc-text: var(--nrd-dark);
+	--atg-svc-bg: var(--nrd-surface-alt);
+	--atg-svc-text: var(--nrd-dark);
 }
 
 .amelia-team-wrapper *,
@@ -148,7 +168,7 @@
    -------------------------------------------------------------------------- */
 .amelia-team-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(var(--atg-card-min), 100%), 1fr));
 	gap: var(--atg-gap);
 	align-items: stretch;
 }

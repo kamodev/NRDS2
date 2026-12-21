@@ -30,6 +30,9 @@
  * A card's services and locations still drive the filters when its badges
  * are hidden.
  *
+ * Its look is set in Theme Settings → Integrations → Amelia → Team grid
+ * style (see nrds_amelia_team_style_colors() and the settings below).
+ *
  * Reads Amelia's own tables. Column names differ between Amelia versions,
  * so each is looked up from a list of known names. Styles: amelia.css.
  *
@@ -350,7 +353,7 @@ function nrds_amelia_team_grid_shortcode( $atts ) {
 
 	ob_start();
 	?>
-	<div id="<?php echo esc_attr( $wrapper_id ); ?>" class="amelia-team-wrapper">
+	<div id="<?php echo esc_attr( $wrapper_id ); ?>" class="amelia-team-wrapper<?php echo 'theme' === nrds_setting( 'atg_palette' ) ? ' amelia-team-wrapper--theme' : ''; ?>">
 		<?php if ( $has_filters ) : ?>
 			<div class="amelia-team-filters" role="group" aria-label="<?php esc_attr_e( 'Filter team members', 'nrds-theme' ); ?>">
 				<button type="button" class="amelia-filter-btn is-active" aria-pressed="true" data-filter-type="all" data-filter-value="">
@@ -494,4 +497,163 @@ function nrds_amelia_team_grid_help() {
 		esc_html__( 'On/off switches, all on by default; add one with 0 to turn that part off, for example show_bio="0":', 'nrds-theme' ),
 		implode( ', ', $items ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	);
+}
+
+/**
+ * Team grid colors that Theme Settings can change.
+ *
+ * @return array setting key => [ label, CSS custom property, stylesheet color ]
+ */
+function nrds_amelia_team_style_colors() {
+	return array(
+		'atg_bg'           => array( __( 'Card background', 'nrds-theme' ), '--atg-bg', '#ffffff' ),
+		'atg_border'       => array( __( 'Card border', 'nrds-theme' ), '--atg-border', '#e5e7eb' ),
+		'atg_text'         => array( __( 'Text', 'nrds-theme' ), '--atg-text', '#111827' ),
+		'atg_muted'        => array( __( 'Bio text', 'nrds-theme' ), '--atg-muted', '#4b5563' ),
+		'atg_accent'       => array( __( 'Buttons and active filter', 'nrds-theme' ), '--atg-accent', '#111827' ),
+		'atg_accent_hover' => array( __( 'Button hover', 'nrds-theme' ), '--atg-accent-hover', '#1f2937' ),
+		'atg_accent_text'  => array( __( 'Button text', 'nrds-theme' ), '--atg-accent-text', '#ffffff' ),
+		'atg_loc_bg'       => array( __( 'Location badge background', 'nrds-theme' ), '--atg-loc-bg', '#eef2ff' ),
+		'atg_loc_text'     => array( __( 'Location badge text', 'nrds-theme' ), '--atg-loc-text', '#3730a3' ),
+		'atg_svc_bg'       => array( __( 'Service badge background', 'nrds-theme' ), '--atg-svc-bg', '#f3f4f6' ),
+		'atg_svc_text'     => array( __( 'Service badge text', 'nrds-theme' ), '--atg-svc-text', '#1f2937' ),
+	);
+}
+
+/**
+ * Team grid sizes that Theme Settings can change.
+ *
+ * @return array setting key => CSS custom property
+ */
+function nrds_amelia_team_style_sizes() {
+	return array(
+		'atg_radius'   => '--atg-radius',
+		'atg_gap'      => '--atg-gap',
+		'atg_card_min' => '--atg-card-min',
+	);
+}
+
+/**
+ * Register the team grid colors as settings.
+ *
+ * @param array $fields key => [ label, color used while blank ].
+ * @return array
+ */
+function nrds_amelia_team_color_fields( $fields ) {
+	foreach ( nrds_amelia_team_style_colors() as $key => $color ) {
+		$fields[ $key ] = array( $color[0], $color[2] );
+	}
+	return $fields;
+}
+add_filter( 'nrds_extra_color_fields', 'nrds_amelia_team_color_fields' );
+
+/**
+ * Register the team grid sizes as settings.
+ *
+ * @param array $fields key => [ label, default, min, max, step, unit ].
+ * @return array
+ */
+function nrds_amelia_team_number_fields( $fields ) {
+	return $fields + array(
+		'atg_radius'   => array( __( 'Card corner radius', 'nrds-theme' ), 10, 0, 40, 1, 'px' ),
+		'atg_gap'      => array( __( 'Space between cards', 'nrds-theme' ), 24, 0, 80, 2, 'px' ),
+		'atg_card_min' => array( __( 'Narrowest card width', 'nrds-theme' ), 260, 160, 480, 10, 'px' ),
+	);
+}
+add_filter( 'nrds_number_fields', 'nrds_amelia_team_number_fields' );
+
+/**
+ * Register the team grid color scheme as a setting.
+ *
+ * @param array $fields key => [ choices, default ].
+ * @return array
+ */
+function nrds_amelia_team_choice_fields( $fields ) {
+	$fields['atg_palette'] = array(
+		array(
+			'neutral' => __( 'Neutral grays (the grid\'s own colors)', 'nrds-theme' ),
+			'theme'   => __( 'Theme colors (Colors tab)', 'nrds-theme' ),
+		),
+		'neutral',
+	);
+	return $fields;
+}
+add_filter( 'nrds_choice_fields', 'nrds_amelia_team_choice_fields' );
+
+/**
+ * CSS for the team grid colors and sizes changed in Theme Settings.
+ *
+ * Only values that differ from the stylesheet are printed, so an untouched
+ * setting keeps following amelia.css (and the color scheme).
+ *
+ * @return string
+ */
+function nrds_amelia_team_style_css() {
+	$saved = nrds_site_settings();
+	$vars  = '';
+	foreach ( nrds_amelia_team_style_colors() as $key => $color ) {
+		$value = isset( $saved[ $key ] ) ? sanitize_hex_color( $saved[ $key ] ) : '';
+		if ( $value ) {
+			$vars .= $color[1] . ':' . $value . ';';
+		}
+	}
+	$numbers = nrds_number_fields();
+	foreach ( nrds_amelia_team_style_sizes() as $key => $property ) {
+		if ( isset( $saved[ $key ] ) && is_numeric( $saved[ $key ] ) ) {
+			$value = nrds_clamp_number( $key, $saved[ $key ] );
+			if ( $value !== $numbers[ $key ][1] ) {
+				$vars .= $property . ':' . $value . 'px;';
+			}
+		}
+	}
+	return '' === $vars ? '' : '.amelia-team-wrapper{' . $vars . '}';
+}
+
+/**
+ * Print the team grid settings after amelia.css.
+ */
+function nrds_amelia_team_enqueue_style() {
+	$css = nrds_amelia_team_style_css();
+	if ( '' !== $css && wp_style_is( 'nrds-amelia', 'enqueued' ) ) {
+		wp_add_inline_style( 'nrds-amelia', $css );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'nrds_amelia_team_enqueue_style', 20 );
+
+/**
+ * "Team grid style" settings on the Amelia card (Integrations tab), printed
+ * by nrds_amelia_integration_panel(), which runs only while the integration
+ * does.
+ *
+ * @param array $values Saved values.
+ */
+function nrds_amelia_team_style_settings( $values ) {
+	echo '<h4>' . esc_html__( 'Team grid style', 'nrds-theme' ) . '</h4>';
+	echo '<p class="description">' . esc_html__( 'How [amelia_team_grid] looks on every page. Pick a color scheme, then change any color; leave a color blank to use the scheme\'s.', 'nrds-theme' ) . '</p>';
+	echo '<table class="form-table nrds-atg-style" role="presentation"><tbody>';
+
+	echo '<tr><th scope="row"><label for="nrds-atg-palette">' . esc_html__( 'Color scheme', 'nrds-theme' ) . '</label></th><td>';
+	nrds_render_choice_field( 'atg_palette', $values, __( 'Color scheme', 'nrds-theme' ), false );
+	echo '</td></tr>';
+
+	foreach ( nrds_amelia_team_style_colors() as $key => $color ) {
+		$id = 'nrds-' . str_replace( '_', '-', $key );
+		printf(
+			'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="text" id="%1$s" class="nrds-picker" name="nrds_theme_settings_options[%3$s]" value="%4$s" placeholder="%5$s"></td></tr>',
+			esc_attr( $id ),
+			esc_html( $color[0] ),
+			esc_attr( $key ),
+			esc_attr( isset( $values[ $key ] ) ? $values[ $key ] : '' ),
+			esc_attr( $color[2] )
+		);
+	}
+
+	foreach ( array_keys( nrds_amelia_team_style_sizes() ) as $key ) {
+		$id = 'nrds-' . str_replace( '_', '-', $key );
+		printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td>', esc_attr( $id ), esc_html( nrds_number_fields()[ $key ][0] ) );
+		nrds_render_number_field( $key, $values );
+		echo '</td></tr>';
+	}
+
+	echo '</tbody></table>';
 }
