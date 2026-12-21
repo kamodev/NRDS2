@@ -131,11 +131,28 @@ It works when Amelia is active and its integration is switched on (Theme Setting
 | `events_url` | *(empty)* | Page with the Amelia event list. When set, employees with an upcoming event get a **Next Event** button that opens their next event there (`?ameliaEventId=<id>&ameliaEventPopup=<id>`). Leave it empty to hide the button. |
 | `ids` | *(all)* | Only these employee IDs, comma separated, shown in this order. |
 | `exclude` | *(none)* | Leave out these employee IDs, comma separated. |
-| `show_services` | `1` | `1` shows service badges and service filters, `0` hides them. |
-| `show_locations` | `1` | `1` shows location badges and location filters, `0` hides them. |
-| `show_filters` | `1` | `1` shows the filter buttons, `0` hides them. |
 
-The on/off attributes also accept `true`, `yes` and `on`. To find an employee's ID, open the **Employee** list in the Booking (Amelia) box on any page's edit screen, which shows each name with its ID, such as "Dana Reyes (#3)".
+To find an employee's ID, open the **Employee** list in the Booking (Amelia) box on any page's edit screen, which shows each name with its ID, such as "Dana Reyes (#3)".
+
+**On/off switches**: `1` turns a part on, `0` turns it off. All are on by default, and `true`/`false`, `yes`/`no` and `on`/`off` also work.
+
+| Attribute | Turns on or off |
+| --- | --- |
+| `show_photo` | The employee's photo. |
+| `show_name` | The employee's name. |
+| `show_bio` | The bio. |
+| `show_book_button` | The **Book with …** button. |
+| `show_event_button` | The **Next Event** button (it also needs `events_url`). |
+| `show_location_badges` | Location badges on the cards. |
+| `show_service_badges` | Service badges on the cards. |
+| `show_filters` | The whole filter bar. |
+| `show_location_filters` | Location buttons in the filter bar. |
+| `show_service_filters` | Service buttons in the filter bar. |
+| `show_empty_message` | The "No team members match the selected filters." message. |
+| `show_locations` | Locations altogether: their badges and filter buttons. |
+| `show_services` | Services altogether: their badges and filter buttons. |
+
+Hiding the badges keeps the filters working: a card still matches the locations and services it has. With every filter button off, the filter bar (and its script) is left out. A card with both buttons off has no button row.
 
 **Examples**
 
@@ -144,6 +161,8 @@ The on/off attributes also accept `true`, `yes` and `on`. To find an employee's 
 [amelia_team_grid booking_url="/book-a-class/" events_url="/classes/"]
 [amelia_team_grid ids="8,3,5" show_filters="0"]
 [amelia_team_grid exclude="12" show_services="0"]
+[amelia_team_grid show_bio="0" show_service_badges="0" show_location_filters="0"]
+[amelia_team_grid ids="3" show_filters="0" show_book_button="0" events_url="/classes/"]
 ```
 
 **What shows**
@@ -208,10 +227,10 @@ Everything below turns on when the WooCommerce plugin is active and its integrat
 - Template parts: `template-parts/header/`, `template-parts/footer/`, `template-parts/content*.php`
 - PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `post-header.php`, `login.php`, `front-page.php`, `customize-front-page.php`, `icons.php`, `admin-settings.php`)
 - Front page builder: `inc/front-page.php` defines the hero fields and section types once (the Customizer controls, saving and defaults are built from them), saves them in the `nrds_front_page` option and prints the page. `inc/customize-front-page.php` adds the Customize → Front Page panel: native controls for the layout choice and the hero, and the sections editor, a custom control (`inc/class-nrds-fp-sections-control.php`). Styles are in `assets/css/front-page.css` and `assets/css/admin/customize-front-page.css`.
-- Plugin integrations: `inc/integrations/`. `integrations.php` lists them and loads each one's file (`woocommerce/`, `funnelkit.php`, `elementor.php`, `amelia.php`, `sensei-lms.php`) only when its plugin is active and its switch is on; `admin.php` draws the Integrations tab. Their styles are `assets/css/woocommerce.css`, `elementor.css` and `amelia.css`.
+- Plugin integrations: `inc/integrations/`. `integrations.php` lists them and loads each one's file (`woocommerce/`, `funnelkit.php`, `elementor.php`, `amelia.php` with `amelia-team-grid.php`, `sensei-lms.php`) only when its plugin is active and its switch is on; `admin.php` draws the Integrations tab. Their styles are `assets/css/woocommerce.css`, `elementor.css` and `amelia.css`.
 - Hooks for plugins and child themes: `nrds_bare_content` and `nrds_bare_full_width` (show a post's content alone, with no banner or sidebars), `nrds_minimal_header` (logo-only header and short footer), `nrds_do_header_location`, `nrds_do_footer_location` and `nrds_do_content_location` (let a page builder print the header, footer, single or archive), `nrds_integrations` and `nrds_integration_loaders` (add an integration), `nrds_integration_panel_{slug}` (extra content on an integration's card), `nrds_funnel_post_types`, `nrds_amelia_form_types`, `nrds_amelia_post_types`, and for the front page `nrds_fp_hero_fields`, `nrds_fp_section_types` (add or change section types) and `nrds_fp_do_section` (print a section yourself).
 - Stylesheets are enqueued in order by `nrds_theme_scripts()` in `functions.php`; `screens.css` holds all breakpoints and loads last.
-- Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen), `assets/js/customize-front-page.js` (Customize → Front Page)
+- Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen), `assets/js/customize-front-page.js` (Customize → Front Page), `assets/js/amelia-team-grid.js` (`[amelia_team_grid]` filters, loaded only on pages that show the filter bar)
 - `nrds-site/` is a static HTML mockup of the design; it isn't part of the theme zip.
 
 ### Coding standards

@@ -11,9 +11,24 @@
  * - events_url     Page with the Amelia event list. Empty hides "Next event".
  * - ids            Only these employee IDs, in this order (comma separated).
  * - exclude        Leave out these employee IDs.
- * - show_services  1 or 0. Service badges and filters.
- * - show_locations 1 or 0. Location badges and filters.
- * - show_filters   1 or 0. The filter buttons.
+ *
+ * On/off switches (1 or 0; true, yes and on also work), all on by default:
+ * - show_services          Services at all: badges and filters.
+ * - show_locations         Locations at all: badges and filters.
+ * - show_service_badges    Service badges on the cards.
+ * - show_location_badges   Location badges on the cards.
+ * - show_filters           The filter bar.
+ * - show_service_filters   Service buttons in the filter bar.
+ * - show_location_filters  Location buttons in the filter bar.
+ * - show_photo             The photo.
+ * - show_name              The name.
+ * - show_bio               The bio.
+ * - show_book_button       "Book with …".
+ * - show_event_button      "Next event" (also needs events_url).
+ * - show_empty_message     "No team members match …" when filters hide all.
+ *
+ * A card's services and locations still drive the filters when its badges
+ * are hidden.
  *
  * Reads Amelia's own tables. Column names differ between Amelia versions,
  * so each is looked up from a list of known names. Styles: amelia.css.
@@ -267,17 +282,34 @@ function nrds_amelia_team_next_events( $schema, $emp_ids ) {
 function nrds_amelia_team_grid_shortcode( $atts ) {
 	$atts = shortcode_atts(
 		array(
-			'booking_url'    => '/booking/',
-			'events_url'     => '',
-			'ids'            => '',
-			'exclude'        => '',
-			'show_services'  => '1',
-			'show_locations' => '1',
-			'show_filters'   => '1',
+			'booking_url'           => '/booking/',
+			'events_url'            => '',
+			'ids'                   => '',
+			'exclude'               => '',
+			'show_services'         => '1',
+			'show_locations'        => '1',
+			'show_service_badges'   => '1',
+			'show_location_badges'  => '1',
+			'show_filters'          => '1',
+			'show_service_filters'  => '1',
+			'show_location_filters' => '1',
+			'show_photo'            => '1',
+			'show_name'             => '1',
+			'show_bio'              => '1',
+			'show_book_button'      => '1',
+			'show_event_button'     => '1',
+			'show_empty_message'    => '1',
 		),
 		$atts,
 		'amelia_team_grid'
 	);
+
+	$show = array();
+	foreach ( $atts as $key => $value ) {
+		if ( 0 === strpos( $key, 'show_' ) ) {
+			$show[ substr( $key, 5 ) ] = nrds_amelia_team_on( $value );
+		}
+	}
 
 	$schema    = nrds_amelia_team_schema();
 	$employees = nrds_amelia_team_employees( $schema, nrds_amelia_team_ids( $atts['ids'] ), nrds_amelia_team_ids( $atts['exclude'] ) );
@@ -295,12 +327,22 @@ function nrds_amelia_team_grid_shortcode( $atts ) {
 		'by_emp' => array(),
 		'all'    => array(),
 	);
-	$services  = nrds_amelia_team_on( $atts['show_services'] ) ? nrds_amelia_team_names( $schema, 'svc', $emp_ids ) : $empty;
-	$locations = nrds_amelia_team_on( $atts['show_locations'] ) ? nrds_amelia_team_names( $schema, 'loc', $emp_ids ) : $empty;
-	$events    = '' !== trim( $atts['events_url'] ) ? nrds_amelia_team_next_events( $schema, $emp_ids ) : array();
+	$services  = $show['services'] ? nrds_amelia_team_names( $schema, 'svc', $emp_ids ) : $empty;
+	$locations = $show['locations'] ? nrds_amelia_team_names( $schema, 'loc', $emp_ids ) : $empty;
+	$events    = $show['event_button'] && '' !== trim( $atts['events_url'] ) ? nrds_amelia_team_next_events( $schema, $emp_ids ) : array();
+
+	// Filter buttons per group, and badges per group.
+	$filter_groups = array(
+		'location' => $show['filters'] && $show['location_filters'] ? $locations['all'] : array(),
+		'service'  => $show['filters'] && $show['service_filters'] ? $services['all'] : array(),
+	);
+	$badge_groups  = array(
+		'location' => $show['location_badges'],
+		'service'  => $show['service_badges'],
+	);
 
 	$wrapper_id  = wp_unique_id( 'amelia-team-' );
-	$has_filters = nrds_amelia_team_on( $atts['show_filters'] ) && ( $locations['all'] || $services['all'] );
+	$has_filters = $filter_groups['location'] || $filter_groups['service'];
 
 	if ( $has_filters ) {
 		wp_enqueue_script( 'nrds-amelia-team-grid', NRDS_URI . '/assets/js/amelia-team-grid.js', array(), NRDS_VERSION, true );
@@ -315,10 +357,7 @@ function nrds_amelia_team_grid_shortcode( $atts ) {
 					<?php esc_html_e( 'All', 'nrds-theme' ); ?>
 				</button>
 				<?php
-				foreach ( array(
-					'location' => $locations['all'],
-					'service'  => $services['all'],
-				) as $group => $names ) :
+				foreach ( $filter_groups as $group => $names ) :
 					if ( ! $names ) {
 						continue;
 					}
@@ -348,18 +387,20 @@ function nrds_amelia_team_grid_shortcode( $atts ) {
 				<div class="amelia-team-card"
 					data-locations="<?php echo esc_attr( wp_json_encode( array_values( $emp_locs ) ) ); ?>"
 					data-services="<?php echo esc_attr( wp_json_encode( array_values( $emp_svcs ) ) ); ?>">
-					<?php if ( $photo ) : ?>
+					<?php if ( $show['photo'] && $photo ) : ?>
 						<img class="amelia-team-photo" src="<?php echo esc_url( $photo ); ?>" alt="<?php echo esc_attr( $name ); ?>" loading="lazy" decoding="async">
 					<?php endif; ?>
 
-					<h3 class="amelia-team-name"><?php echo esc_html( $name ); ?></h3>
+					<?php if ( $show['name'] ) : ?>
+						<h3 class="amelia-team-name"><?php echo esc_html( $name ); ?></h3>
+					<?php endif; ?>
 
 					<?php
 					foreach ( array(
 						'location' => $emp_locs,
 						'service'  => $emp_svcs,
 					) as $group => $names ) :
-						if ( ! $names ) {
+						if ( ! $names || ! $badge_groups[ $group ] ) {
 							continue;
 						}
 						?>
@@ -370,39 +411,87 @@ function nrds_amelia_team_grid_shortcode( $atts ) {
 						</div>
 					<?php endforeach; ?>
 
-					<?php if ( ! empty( $emp->bio ) ) : ?>
+					<?php if ( $show['bio'] && ! empty( $emp->bio ) ) : ?>
 						<div class="amelia-team-bio"><?php echo wp_kses_post( $emp->bio ); ?></div>
 					<?php endif; ?>
 
-					<div class="amelia-team-actions">
-						<a class="amelia-team-book-btn" href="<?php echo esc_url( $book_link ); ?>">
+					<?php if ( $show['book_button'] || $next_event ) : ?>
+						<div class="amelia-team-actions">
+							<?php if ( $show['book_button'] ) : ?>
+								<a class="amelia-team-book-btn" href="<?php echo esc_url( $book_link ); ?>">
+									<?php
+									/* translators: %s: employee's first name. */
+									echo esc_html( sprintf( __( 'Book with %s', 'nrds-theme' ), $emp->first_name ) );
+									?>
+								</a>
+							<?php endif; ?>
 							<?php
-							/* translators: %s: employee's first name. */
-							echo esc_html( sprintf( __( 'Book with %s', 'nrds-theme' ), $emp->first_name ) );
-							?>
-						</a>
-						<?php
-						if ( $next_event ) :
-							$event_link = add_query_arg(
-								array(
-									'ameliaEventId'    => $next_event,
-									'ameliaEventPopup' => $next_event,
-								),
-								$atts['events_url']
-							);
-							?>
-							<a class="amelia-team-event-btn" href="<?php echo esc_url( $event_link ); ?>">
-								<?php esc_html_e( 'Next Event', 'nrds-theme' ); ?>
-							</a>
-						<?php endif; ?>
-					</div>
+							if ( $next_event ) :
+								$event_link = add_query_arg(
+									array(
+										'ameliaEventId'    => $next_event,
+										'ameliaEventPopup' => $next_event,
+									),
+									$atts['events_url']
+								);
+								?>
+								<a class="amelia-team-event-btn" href="<?php echo esc_url( $event_link ); ?>">
+									<?php esc_html_e( 'Next Event', 'nrds-theme' ); ?>
+								</a>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
-		<p class="amelia-team-empty" hidden><?php esc_html_e( 'No team members match the selected filters.', 'nrds-theme' ); ?></p>
+		<?php if ( $has_filters && $show['empty_message'] ) : ?>
+			<p class="amelia-team-empty" hidden><?php esc_html_e( 'No team members match the selected filters.', 'nrds-theme' ); ?></p>
+		<?php endif; ?>
 	</div>
 	<?php
 	return ob_get_clean();
 }
 add_shortcode( 'amelia_team_grid', 'nrds_amelia_team_grid_shortcode' );
+
+/**
+ * How to use [amelia_team_grid], on the Amelia card (Integrations tab).
+ */
+function nrds_amelia_team_grid_help() {
+	$switches = array(
+		'show_photo'            => __( 'photo', 'nrds-theme' ),
+		'show_name'             => __( 'name', 'nrds-theme' ),
+		'show_bio'              => __( 'bio', 'nrds-theme' ),
+		'show_book_button'      => __( '"Book with …" button', 'nrds-theme' ),
+		'show_event_button'     => __( '"Next Event" button', 'nrds-theme' ),
+		'show_location_badges'  => __( 'location badges', 'nrds-theme' ),
+		'show_service_badges'   => __( 'service badges', 'nrds-theme' ),
+		'show_filters'          => __( 'the filter bar', 'nrds-theme' ),
+		'show_location_filters' => __( 'location filter buttons', 'nrds-theme' ),
+		'show_service_filters'  => __( 'service filter buttons', 'nrds-theme' ),
+		'show_empty_message'    => __( '"no matches" message', 'nrds-theme' ),
+		'show_locations'        => __( 'locations altogether', 'nrds-theme' ),
+		'show_services'         => __( 'services altogether', 'nrds-theme' ),
+	);
+
+	echo '<h4>' . esc_html__( 'Team grid', 'nrds-theme' ) . '</h4>';
+	printf(
+		'<p>%1$s</p><p><code>[amelia_team_grid booking_url="/booking/" events_url="/events/"]</code></p>',
+		esc_html__( 'Shows your Amelia employees as cards (photo, name, locations, services, bio, a "Book with …" button and their next event) with location and service filter buttons. Put the shortcode in a Shortcode block, an Elementor Shortcode widget or a text widget.', 'nrds-theme' )
+	);
+	echo '<ul class="ul-disc">';
+	printf( '<li><code>booking_url</code>: %s</li>', esc_html__( 'page with the Amelia booking form (default /booking/); the button opens it with that employee picked.', 'nrds-theme' ) );
+	printf( '<li><code>events_url</code>: %s</li>', esc_html__( 'page with the Amelia event list; leave it out to hide "Next Event".', 'nrds-theme' ) );
+	printf( '<li><code>ids</code>, <code>exclude</code>: %s</li>', esc_html__( 'employee IDs, comma separated: only these (in this order), or all but these. The Booking box shows each employee\'s ID.', 'nrds-theme' ) );
+	echo '</ul>';
+
+	$items = array();
+	foreach ( $switches as $attr => $label ) {
+		$items[] = '<code>' . esc_html( $attr ) . '</code> ' . esc_html( $label );
+	}
+	printf(
+		'<p class="description">%1$s %2$s</p>',
+		esc_html__( 'On/off switches, all on by default; add one with 0 to turn that part off, for example show_bio="0":', 'nrds-theme' ),
+		implode( ', ', $items ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+	);
+}

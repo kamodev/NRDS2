@@ -654,6 +654,8 @@ function nrds_amelia_integration_panel() {
 		);
 	}
 
+	nrds_amelia_team_grid_help();
+
 	echo '<h4>' . esc_html__( 'Values for Amelia → Customize', 'nrds-theme' ) . '</h4>';
 	echo '<p class="description">' . esc_html__( 'Matching styles the forms on the site. Copy these into Amelia → Customize so its emails and anything it renders outside the theme match too.', 'nrds-theme' ) . '</p>';
 	echo '<table class="widefat striped nrds-color-map"><tbody>';
