@@ -1,0 +1,71 @@
+/**
+ * Appearance → Customize → Front Page: the sections editor and the Layout
+ * section's notes. The Customizer sidebar is narrow, so every field sits on
+ * its own line.
+ */
+
+/* Layout section */
+.nrds-fp-customize-warning { display: block; margin-bottom: 4px; padding: 8px 10px; border-left: 4px solid #dba617; background: #fff; color: #1d2327; }
+.nrds-fp-customize-starter { display: block; margin-top: 10px; }
+.nrds-fp-customize-starter .button { margin-top: 6px; }
+
+/* Groups and fields */
+.nrds-fp-group { margin: 12px 0 4px; padding: 0; border: 0; min-width: 0; }
+.nrds-fp-group + .nrds-fp-group { border-top: 1px solid #f0f0f1; padding-top: 8px; }
+.nrds-fp-group__title { padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: #50575e; }
+.nrds-fp-fields { display: grid; gap: 12px; }
+.nrds-fp-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nrds-fp-field__label { font-weight: 600; }
+.nrds-fp-field select,
+.nrds-fp-field textarea,
+.nrds-fp-field .regular-text { width: 100%; max-width: 100%; box-sizing: border-box; }
+.nrds-fp-field .description { margin: 0; font-size: 12px; font-style: italic; color: #646970; }
+.nrds-fp-field textarea.code { font-family: Consolas, Monaco, monospace; font-size: 12px; }
+.nrds-fp-field .small-text { width: 80px; }
+
+/* Media pickers */
+.nrds-fp-media__preview { display: grid; place-items: center; width: 100%; min-height: 56px; margin-bottom: 6px; padding: 8px; box-sizing: border-box; border: 1px solid #c3c4c7; background: repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
+.nrds-fp-media__preview img { display: block; max-width: 100%; max-height: 110px; width: auto; height: auto; }
+.nrds-fp-media__file { word-break: break-all; background: #fff; padding: 2px 8px; }
+.nrds-fp-media__empty { color: #8c8f94; font-style: italic; background: #fff; padding: 2px 8px; }
+.nrds-fp-media__remove { margin-left: 8px; vertical-align: middle; }
+.nrds-fp-media [hidden] { display: none !important; }
+
+/* Sections */
+.nrds-fp-sections { display: grid; gap: 8px; }
+.nrds-fp-section { min-width: 0; background: #fff; border: 1px solid #c3c4c7; }
+.nrds-fp-section.is-hidden { border-style: dashed; }
+.nrds-fp-section__bar,
+.nrds-fp-item__bar { display: flex; align-items: center; gap: 4px; }
+.nrds-fp-section__bar { padding: 0 4px 0 0; background: #f6f7f7; }
+.nrds-fp-section.is-open > .nrds-fp-section__bar { border-bottom: 1px solid #dcdcde; }
+.nrds-fp-section__toggle { flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 10px 8px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 13px; }
+.nrds-fp-section__toggle:focus { box-shadow: 0 0 0 2px #2271b1; outline: 0; }
+.nrds-fp-section__chevron { transition: transform .15s; color: #50575e; }
+.nrds-fp-section.is-open .nrds-fp-section__chevron { transform: rotate(90deg); }
+.nrds-fp-section__type { font-weight: 600; white-space: nowrap; }
+.nrds-fp-section__title { min-width: 0; color: #50575e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nrds-fp-section__title:not(:empty)::before { content: "— "; }
+.nrds-fp-section__hidden-badge { display: none; margin-left: auto; padding: 1px 6px; border-radius: 10px; background: #dcdcde; font-size: 11px; }
+.nrds-fp-section.is-hidden .nrds-fp-section__hidden-badge { display: inline-block; }
+.nrds-fp-section__body { padding: 4px 10px 12px; }
+.nrds-fp-section__about { margin-top: 10px; }
+.nrds-fp-controls { display: inline-flex; gap: 0; flex-shrink: 0; }
+.nrds-fp-controls .button-link { padding: 3px; border-radius: 3px; color: #50575e; text-decoration: none; }
+.nrds-fp-controls .button-link:hover,
+.nrds-fp-controls .button-link:focus { background: #f0f0f1; color: #135e96; }
+.nrds-fp-controls .button-link-delete:hover,
+.nrds-fp-controls .button-link-delete:focus { color: #b32d2e; }
+
+/* Items (cards, quotes, questions …) */
+.nrds-fp-items { display: grid; gap: 8px; margin-bottom: 10px; }
+.nrds-fp-item { min-width: 0; border: 1px solid #dcdcde; border-left: 4px solid #2271b1; background: #fcfcfc; }
+.nrds-fp-item__bar { justify-content: space-between; padding: 2px 4px 2px 8px; border-bottom: 1px solid #f0f0f1; }
+.nrds-fp-item__title { min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nrds-fp-item > .nrds-fp-fields { padding: 8px 10px 10px; }
+
+/* Add a section */
+.nrds-fp-add { display: grid; gap: 6px; margin-top: 12px; padding: 10px; border: 1px dashed #8c8f94; }
+.nrds-fp-add label { font-weight: 600; }
+.nrds-fp-add select { width: 100%; max-width: 100%; }
+.nrds-fp-empty { font-style: italic; color: #646970; }
