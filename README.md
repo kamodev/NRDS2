@@ -175,7 +175,13 @@ Hiding the badges keeps the filters working: a card still matches the locations 
 
 **Styling**
 
-The styles are at the end of `assets/css/amelia.css`. The colors and sizes are custom properties on `.amelia-team-wrapper`. Override them in a child theme or in Customize → Additional CSS, for example to use the theme's palette:
+Set the look for every grid on the site in **Appearance → Theme Settings → Integrations → Amelia → Team grid style**. These settings appear only while Amelia is active and its theme integration is on.
+
+- **Color scheme**: *Neutral grays* (the grid's own colors) or *Theme colors*, which follow the Colors tab (buttons and the active filter use Primary, text uses Dark, and so on).
+- **Colors**: card background and border, text, bio text, buttons and active filter, button hover, button text, and the location and service badge colors. A blank color uses the scheme's color.
+- **Sizes**: card corner radius (0–40px), space between cards (0–80px) and the narrowest card width (160–480px), which sets how many cards fit in a row.
+
+Under the hood the styles are at the end of `assets/css/amelia.css`, and the colors and sizes are custom properties on `.amelia-team-wrapper`. Theme Settings prints only the values you change, after `amelia.css`. You can also override the properties in a child theme or in Customize → Additional CSS:
 
 ```css
 .amelia-team-wrapper {
@@ -197,6 +203,7 @@ The styles are at the end of `assets/css/amelia.css`. The colors and sizes are c
 | `--atg-svc-bg` / `--atg-svc-text` | `#f3f4f6` / `#1f2937` | Service badges |
 | `--atg-radius` | `10px` | Card corners |
 | `--atg-gap` | `24px` | Space between cards |
+| `--atg-card-min` | `260px` | Narrowest card width |
 
 On phones (600px and narrower) the grid is one column and the buttons run full width. The filter script, `assets/js/amelia-team-grid.js`, loads only on pages where the grid has filter buttons.
 

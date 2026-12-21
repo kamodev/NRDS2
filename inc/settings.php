@@ -211,20 +211,43 @@ function nrds_font_stack( $key ) {
  * @return array
  */
 function nrds_number_fields() {
-	return array(
-		'content_width'             => array( __( 'Content width', 'nrds-theme' ), 1440, 800, 1920, 10, 'px' ),
-		'logo_width'                => array( __( 'Logo width', 'nrds-theme' ), 200, 80, 400, 5, 'px' ),
-		'font_size_base'            => array( __( 'Base text size', 'nrds-theme' ), 16, 14, 22, 1, 'px' ),
-		'blog_excerpt_length'       => array( __( 'Excerpt length', 'nrds-theme' ), 55, 10, 120, 1, __( 'words', 'nrds-theme' ) ),
-		'post_header_height'        => array( __( 'Height on wide screens', 'nrds-theme' ), 420, 160, 900, 10, 'px' ),
-		'post_header_height_mobile' => array( __( 'Height on phones', 'nrds-theme' ), 240, 120, 600, 10, 'px' ),
-		'post_header_overlay'       => array( __( 'Image darkening', 'nrds-theme' ), 45, 0, 90, 5, '%' ),
-		'post_header_size_width'    => array( __( 'Image size: width', 'nrds-theme' ), 1920, 640, 2560, 10, 'px' ),
-		'post_header_size_height'   => array( __( 'Image size: height', 'nrds-theme' ), 640, 160, 1440, 10, 'px' ),
-		'button_radius'             => array( __( 'Corner radius', 'nrds-theme' ), 6, 0, 40, 1, 'px' ),
-		'login_logo_width'          => array( __( 'Logo width', 'nrds-theme' ), 220, 80, 400, 5, 'px' ),
-		'login_overlay'             => array( __( 'Image darkening', 'nrds-theme' ), 60, 0, 90, 5, '%' ),
+	/**
+	 * Filter the number settings. Integrations add their own here.
+	 *
+	 * @param array $fields key => [ label, default, min, max, step, unit ].
+	 */
+	return apply_filters(
+		'nrds_number_fields',
+		array(
+			'content_width'             => array( __( 'Content width', 'nrds-theme' ), 1440, 800, 1920, 10, 'px' ),
+			'logo_width'                => array( __( 'Logo width', 'nrds-theme' ), 200, 80, 400, 5, 'px' ),
+			'font_size_base'            => array( __( 'Base text size', 'nrds-theme' ), 16, 14, 22, 1, 'px' ),
+			'blog_excerpt_length'       => array( __( 'Excerpt length', 'nrds-theme' ), 55, 10, 120, 1, __( 'words', 'nrds-theme' ) ),
+			'post_header_height'        => array( __( 'Height on wide screens', 'nrds-theme' ), 420, 160, 900, 10, 'px' ),
+			'post_header_height_mobile' => array( __( 'Height on phones', 'nrds-theme' ), 240, 120, 600, 10, 'px' ),
+			'post_header_overlay'       => array( __( 'Image darkening', 'nrds-theme' ), 45, 0, 90, 5, '%' ),
+			'post_header_size_width'    => array( __( 'Image size: width', 'nrds-theme' ), 1920, 640, 2560, 10, 'px' ),
+			'post_header_size_height'   => array( __( 'Image size: height', 'nrds-theme' ), 640, 160, 1440, 10, 'px' ),
+			'button_radius'             => array( __( 'Corner radius', 'nrds-theme' ), 6, 0, 40, 1, 'px' ),
+			'login_logo_width'          => array( __( 'Logo width', 'nrds-theme' ), 220, 80, 400, 5, 'px' ),
+			'login_overlay'             => array( __( 'Image darkening', 'nrds-theme' ), 60, 0, 90, 5, '%' ),
+		)
 	);
+}
+
+/**
+ * Color settings outside the four-color palette, such as an integration's
+ * own colors. They start blank, meaning "use the stylesheet's color".
+ *
+ * @return array key => [ label, color used while blank ]
+ */
+function nrds_extra_color_fields() {
+	/**
+	 * Filter the extra color settings.
+	 *
+	 * @param array $fields key => [ label, color used while blank ].
+	 */
+	return apply_filters( 'nrds_extra_color_fields', array() );
 }
 
 /**
@@ -474,6 +497,9 @@ function nrds_setting_defaults() {
 	foreach ( nrds_color_fields() as $key => $field ) {
 		$defaults[ $key ] = $field[1];
 	}
+	foreach ( nrds_extra_color_fields() as $key => $field ) {
+		$defaults[ $key ] = '';
+	}
 	foreach ( nrds_choice_fields() as $key => $field ) {
 		$defaults[ $key ] = $field[1];
 	}
@@ -559,7 +585,7 @@ function nrds_sanitize_settings( $input, $existing ) {
 		return isset( $existing[ $key ] ) ? $existing[ $key ] : '';
 	};
 
-	foreach ( nrds_color_fields() as $key => $field ) {
+	foreach ( array_merge( nrds_color_fields(), nrds_extra_color_fields() ) as $key => $field ) {
 		// Accept a color typed without the "#".
 		$value = trim( (string) $pick( $key ) );
 		$value = sanitize_hex_color( '' !== $value && '#' !== $value[0] ? '#' . $value : $value );
@@ -630,7 +656,7 @@ function nrds_sanitize_settings( $input, $existing ) {
  * @return bool
  */
 function nrds_setting_type_known( $key ) {
-	return isset( nrds_color_fields()[ $key ] ) || isset( nrds_choice_fields()[ $key ] ) || isset( nrds_text_fields()[ $key ] ) || isset( nrds_image_fields()[ $key ] ) || isset( nrds_number_fields()[ $key ] );
+	return isset( nrds_color_fields()[ $key ] ) || isset( nrds_extra_color_fields()[ $key ] ) || isset( nrds_choice_fields()[ $key ] ) || isset( nrds_text_fields()[ $key ] ) || isset( nrds_image_fields()[ $key ] ) || isset( nrds_number_fields()[ $key ] );
 }
 
 /**
