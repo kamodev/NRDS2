@@ -22,9 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/* --------------------------------------------------------------------------
- * Field definitions
- * ----------------------------------------------------------------------- */
+// -------------------- Field definitions --------------------
 
 /**
  * Choices shared by several fields.
@@ -193,7 +191,7 @@ function nrds_fp_hero_fields() {
 	$fields += nrds_fp_button_fields( 'button1', __( 'Button 1', 'nrds-theme' ), 'primary', 'buttons' );
 	$fields += nrds_fp_button_fields( 'button2', __( 'Button 2', 'nrds-theme' ), 'light', 'buttons' );
 	$fields += array(
-		'button_size' => array(
+		'button_size'          => array(
 			'type'        => 'select',
 			'label'       => __( 'Button size', 'nrds-theme' ),
 			'group'       => 'buttons',
@@ -206,7 +204,7 @@ function nrds_fp_hero_fields() {
 		),
 
 		// Background.
-		'background'         => array(
+		'background'           => array(
 			'type'    => 'select',
 			'label'   => __( 'Background', 'nrds-theme' ),
 			'group'   => 'background',
@@ -218,28 +216,28 @@ function nrds_fp_hero_fields() {
 			),
 			'default' => 'image',
 		),
-		'image'              => array(
+		'image'                => array(
 			'type'        => 'image',
 			'label'       => __( 'Image', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => $image_bg,
 			'description' => __( 'A wide photo of at least 1920px. For a video background it shows while the video loads and for visitors who turn off motion.', 'nrds-theme' ),
 		),
-		'image_mobile'       => array(
+		'image_mobile'         => array(
 			'type'        => 'image',
 			'label'       => __( 'Image on phones', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => array( 'background', array( 'image' ) ),
 			'description' => __( 'Optional. A taller crop for screens up to 700px wide.', 'nrds-theme' ),
 		),
-		'video'              => array(
+		'video'                => array(
 			'type'        => 'video',
 			'label'       => __( 'Video', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => array( 'background', array( 'video' ) ),
 			'description' => __( 'An MP4 or WebM from the Media Library. It plays muted and on a loop; keep it short and under about 10 MB.', 'nrds-theme' ),
 		),
-		'image_position'     => array(
+		'image_position'       => array(
 			'type'        => 'select',
 			'label'       => __( 'Image focus', 'nrds-theme' ),
 			'group'       => 'background',
@@ -254,7 +252,7 @@ function nrds_fp_hero_fields() {
 			'default'     => 'center',
 			'description' => __( 'Which part stays in view when the hero crops it.', 'nrds-theme' ),
 		),
-		'image_effect'       => array(
+		'image_effect'         => array(
 			'type'        => 'select',
 			'label'       => __( 'Image effect', 'nrds-theme' ),
 			'group'       => 'background',
@@ -267,21 +265,21 @@ function nrds_fp_hero_fields() {
 			'default'     => 'none',
 			'description' => __( 'Effects are turned off for visitors who ask their device for less motion, and Fixed is off on phones and tablets.', 'nrds-theme' ),
 		),
-		'bg_color'           => array(
+		'bg_color'             => array(
 			'type'        => 'color',
 			'label'       => __( 'Color', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => array( 'background', array( 'color', 'gradient' ) ),
 			'description' => __( 'Blank uses the palette\'s Dark color.', 'nrds-theme' ),
 		),
-		'bg_color2'          => array(
+		'bg_color2'            => array(
 			'type'        => 'color',
 			'label'       => __( 'Second color', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => array( 'background', array( 'gradient' ) ),
 			'description' => __( 'Blank uses the palette\'s Primary color.', 'nrds-theme' ),
 		),
-		'gradient_direction' => array(
+		'gradient_direction'   => array(
 			'type'    => 'select',
 			'label'   => __( 'Gradient direction', 'nrds-theme' ),
 			'group'   => 'background',
@@ -294,14 +292,14 @@ function nrds_fp_hero_fields() {
 			),
 			'default' => 'diagonal',
 		),
-		'overlay_color'      => array(
+		'overlay_color'        => array(
 			'type'        => 'color',
 			'label'       => __( 'Darkening color', 'nrds-theme' ),
 			'group'       => 'background',
 			'show_if'     => $image_bg,
 			'description' => __( 'A layer over the image or video so the text stays readable. Blank uses the palette\'s Dark color.', 'nrds-theme' ),
 		),
-		'overlay_opacity'    => array(
+		'overlay_opacity'      => array(
 			'type'    => 'number',
 			'label'   => __( 'Darkening strength', 'nrds-theme' ),
 			'group'   => 'background',
@@ -312,7 +310,7 @@ function nrds_fp_hero_fields() {
 			'unit'    => '%',
 			'default' => 50,
 		),
-		'overlay_style'      => array(
+		'overlay_style'        => array(
 			'type'    => 'select',
 			'label'   => __( 'Darkening style', 'nrds-theme' ),
 			'group'   => 'background',
@@ -1013,9 +1011,7 @@ function nrds_fp_field_default( $field ) {
 	return in_array( $field['type'], array( 'image', 'video', 'number' ), true ) ? 0 : '';
 }
 
-/* --------------------------------------------------------------------------
- * Saved settings
- * ----------------------------------------------------------------------- */
+// -------------------- Saved settings --------------------
 
 /**
  * The saved front page settings, with defaults filled in.
@@ -1271,13 +1267,13 @@ function nrds_fp_starter() {
 				'button1_url'  => home_url( '/' ),
 			),
 			array(
-				'type'        => 'split',
-				'eyebrow'     => __( 'Who we are', 'nrds-theme' ),
-				'heading'     => __( 'Your neighbors. *Your instructors.*', 'nrds-theme' ),
+				'type'          => 'split',
+				'eyebrow'       => __( 'Who we are', 'nrds-theme' ),
+				'heading'       => __( 'Your neighbors. *Your instructors.*', 'nrds-theme' ),
 				'heading_align' => 'left',
-				'text'        => __( 'We are everyday people who care about safety, preparedness and community, and we share one goal: helping others gain the knowledge and skills to protect themselves and their loved ones.', 'nrds-theme' ),
-				'button_text' => __( 'Meet the Team', 'nrds-theme' ),
-				'button_url'  => home_url( '/' ),
+				'text'          => __( 'We are everyday people who care about safety, preparedness and community, and we share one goal: helping others gain the knowledge and skills to protect themselves and their loved ones.', 'nrds-theme' ),
+				'button_text'   => __( 'Meet the Team', 'nrds-theme' ),
+				'button_url'    => home_url( '/' ),
 			),
 			array(
 				'type'       => 'faq',
@@ -1307,9 +1303,7 @@ function nrds_fp_starter() {
 	);
 }
 
-/* --------------------------------------------------------------------------
- * Front end
- * ----------------------------------------------------------------------- */
+// -------------------- Front end --------------------
 
 /**
  * Whether the current view is the front page built from sections.
@@ -1664,15 +1658,15 @@ function nrds_fp_hero_edge( $edge ) {
 /**
  * Heading block of a section: small text, heading and intro.
  *
- * @param array  $section Section.
- * @param string $class   Extra class.
+ * @param array  $section     Section.
+ * @param string $extra_class Extra class.
  * @return string HTML, or '' when the section has no heading text.
  */
-function nrds_fp_section_head( $section, $class = '' ) {
+function nrds_fp_section_head( $section, $extra_class = '' ) {
 	if ( '' === $section['eyebrow'] && '' === $section['heading'] && '' === $section['intro'] ) {
 		return '';
 	}
-	$html = '<header class="nrds-fp-head nrds-fp-head--' . esc_attr( $section['heading_align'] ) . ( $class ? ' ' . esc_attr( $class ) : '' ) . '">';
+	$html = '<header class="nrds-fp-head nrds-fp-head--' . esc_attr( $section['heading_align'] ) . ( $extra_class ? ' ' . esc_attr( $extra_class ) : '' ) . '">';
 	if ( '' !== $section['eyebrow'] ) {
 		$html .= '<p class="nrds-eyebrow">' . esc_html( $section['eyebrow'] ) . '</p>';
 	}
@@ -1746,9 +1740,7 @@ function nrds_fp_render() {
 	}
 }
 
-/* --------------------------------------------------------------------------
- * Section types
- * ----------------------------------------------------------------------- */
+// -------------------- Section types --------------------
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- The helpers below (nrds_fp_section_head, nrds_fp_text, nrds_fp_accent, nrds_fp_button(s), nrds_fp_html) escape their own output.
 

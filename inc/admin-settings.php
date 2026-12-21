@@ -847,11 +847,11 @@ function nrds_render_settings_page() {
 		<?php if ( 'store' === $tab ) : ?>
 			<?php nrds_render_store_tab(); ?>
 		<?php else : ?>
-		<?php
-		// novalidate: the browser would block saving over a number between the
-		// arrow-key steps or a link such as /contact; saving clamps and cleans
-		// every value instead (nrds_sanitize_settings()).
-		?>
+			<?php
+			// novalidate: the browser would block saving over a number between the
+			// arrow-key steps or a link such as /contact; saving clamps and cleans
+			// every value instead (nrds_sanitize_settings()).
+			?>
 		<form method="post" action="options.php" novalidate>
 			<?php
 			settings_fields( 'nrds_theme_settings' );

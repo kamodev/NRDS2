@@ -10,285 +10,285 @@
 /* Phones: the post header banner uses its phone height (Theme Settings →
    Post Header, or the post's own "Header Image" box) */
 @media (max-width: 700px) {
-    .post-header-image {
-        height: var(--nrds-ph-height-mobile, 240px);
-    }
-    .post-header-overlay {
-        padding: 1rem 1.25rem;
-    }
-    .post-header-image .post-title {
-        font-size: clamp(1.3rem, 6vw, 1.8rem);
-    }
+	.post-header-image {
+		height: var(--nrds-ph-height-mobile, 240px);
+	}
+	.post-header-overlay {
+		padding: 1rem 1.25rem;
+	}
+	.post-header-image .post-title {
+		font-size: clamp(1.3rem, 6vw, 1.8rem);
+	}
 }
 
 /* Phones: the header button gives its room to the menu button and icons */
 @media (max-width: 600px) {
-    .nrd-header__cta {
-        display: none;
-    }
+	.nrd-header__cta {
+		display: none;
+	}
 }
 
 /* ---------- Blog lists (from assets/css/content.css) ---------- */
 
 @media (max-width: 900px) {
-    .nrds-posts--cols-3,
-    .nrds-posts--cols-4 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+	.nrds-posts--cols-3,
+	.nrds-posts--cols-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 600px) {
-    .nrds-posts--cols-2,
-    .nrds-posts--cols-3,
-    .nrds-posts--cols-4 {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .nrds-posts--list .nrds-card {
-        flex-direction: column;
-    }
-    .nrds-posts--list .nrds-card__media {
-        flex: none;
-        width: 100%;
-    }
+	.nrds-posts--cols-2,
+	.nrds-posts--cols-3,
+	.nrds-posts--cols-4 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.nrds-posts--list .nrds-card {
+		flex-direction: column;
+	}
+	.nrds-posts--list .nrds-card__media {
+		flex: none;
+		width: 100%;
+	}
 }
 
 /* Hide the main menu on small screens and show when toggled (animated)
    Breakpoint: 900px for tablets/phones (also in assets/js/script.js) */
 @media (max-width: 900px) {
-    .menu-toggle {
-        display: inline-block;
-    }
-    .main-menu {
-        /* prepare for animated reveal */
-        display: flex;
-        flex-direction: column;
-        background: var(--background-color);
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        z-index: 999;
-        overflow: hidden;
-        max-height: 0; /* collapsed */
-        opacity: 0;
-        transform: translateY(-8px);
-        transition: max-height 360ms cubic-bezier(.2,.8,.2,1), opacity 240ms ease, transform 240ms ease;
-    }
-    .main-menu.open {
-        max-height: 1000px; /* large enough to show menu */
-        opacity: 1;
-        transform: translateY(0);
-    }
-    .main-menu li {
-        margin: 0;
-    }
-    .main-menu li a {
-        padding: 12px 16px;
-        border-bottom: 1px solid #eee;
-        color: #000;
-    }
+	.menu-toggle {
+		display: inline-block;
+	}
+	.main-menu {
+		/* prepare for animated reveal */
+		display: flex;
+		flex-direction: column;
+		background: var(--background-color);
+		position: absolute;
+		top: 100%;
+		right: 0;
+		left: 0;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+		z-index: 999;
+		overflow: hidden;
+		max-height: 0; /* collapsed */
+		opacity: 0;
+		transform: translateY(-8px);
+		transition: max-height 360ms cubic-bezier(.2,.8,.2,1), opacity 240ms ease, transform 240ms ease;
+	}
+	.main-menu.open {
+		max-height: 1000px; /* large enough to show menu */
+		opacity: 1;
+		transform: translateY(0);
+	}
+	.main-menu li {
+		margin: 0;
+	}
+	.main-menu li a {
+		padding: 12px 16px;
+		border-bottom: 1px solid #eee;
+		color: #000;
+	}
 }
 
 /* The primary menu (#primary-menu) collapses behind the toggle button;
    assets/js/script.js adds .open */
 @media (max-width: 900px) {
-    .nrd-nav #primary-menu {
-        align-items: stretch;
-        background: var(--nrd-light);
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
-        flex-direction: column;
-        gap: 0;
-        left: 0;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        position: absolute;
-        right: 0;
-        top: 100%;
-        transform: translateY(-8px);
-        transition: max-height 360ms cubic-bezier(.2,.8,.2,1), opacity 240ms ease, transform 240ms ease;
-        visibility: hidden;
-        z-index: 999;
-    }
-    .nrd-nav #primary-menu.open {
-        max-height: calc(100vh - 110px);
-        opacity: 1;
-        overflow-y: auto;
-        transform: translateY(0);
-        visibility: visible;
-    }
-    .nrd-nav #primary-menu a {
-        border-bottom: 1px solid var(--nrd-border);
-        display: block;
-        padding: 14px var(--nrd-gutter);
-    }
+	.nrd-nav #primary-menu {
+		align-items: stretch;
+		background: var(--nrd-light);
+		box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+		flex-direction: column;
+		gap: 0;
+		left: 0;
+		max-height: 0;
+		opacity: 0;
+		overflow: hidden;
+		position: absolute;
+		right: 0;
+		top: 100%;
+		transform: translateY(-8px);
+		transition: max-height 360ms cubic-bezier(.2,.8,.2,1), opacity 240ms ease, transform 240ms ease;
+		visibility: hidden;
+		z-index: 999;
+	}
+	.nrd-nav #primary-menu.open {
+		max-height: calc(100vh - 110px);
+		opacity: 1;
+		overflow-y: auto;
+		transform: translateY(0);
+		visibility: visible;
+	}
+	.nrd-nav #primary-menu a {
+		border-bottom: 1px solid var(--nrd-border);
+		display: block;
+		padding: 14px var(--nrd-gutter);
+	}
 
-    /* Submenus open as collapsible sections under their item: the link and
-       its toggle share a row, the submenu spans the row below */
-    .nrd-nav #primary-menu li {
-        display: block;
-        position: relative;
-    }
-    .nrd-nav #primary-menu .menu-item-has-children {
-        align-items: stretch;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 56px;
-    }
-    .nrd-nav #primary-menu .submenu-toggle {
-        border-bottom: 1px solid var(--nrd-border);
-        border-left: 1px solid var(--nrd-border);
-        border-radius: 0;
-        height: auto;
-        margin: 0;
-        width: 56px;
-    }
-    .nrd-nav #primary-menu .submenu-toggle svg,
-    .nrd-nav #primary-menu li:hover > .submenu-toggle svg {
-        height: 20px;
-        transform: none;
-        width: 20px;
-    }
-    .nrd-nav #primary-menu li.submenu-open > .submenu-toggle svg {
-        transform: rotate(180deg);
-    }
-    .nrd-nav #primary-menu :is(.sub-menu, .children) {
-        background: var(--nrd-surface-alt);
-        border-top: 0;
-        box-shadow: none;
-        display: none;
-        grid-column: 1 / -1;
-        min-width: 0;
-        opacity: 1;
-        padding: 0;
-        position: static;
-        transform: none;
-        visibility: visible;
-    }
-    .nrd-nav #primary-menu :is(.sub-menu, .children)::before {
-        display: none;
-    }
-    .nrd-nav #primary-menu :is(.sub-menu, .children) li,
-    .nrd-nav #primary-menu :is(.sub-menu, .children) :is(.sub-menu, .children) {
-        background: transparent;
-    }
-    /* The page-list fallback menu has no toggles, so its submenus stay open */
-    .nrd-nav #primary-menu li.submenu-open > .sub-menu,
-    .nrd-nav #primary-menu .children {
-        display: block;
-    }
-    .nrd-nav #primary-menu :is(.sub-menu, .children) a {
-        border-left: 0;
-        font-size: 1.05rem;
-        padding-left: calc(var(--nrd-gutter) + 18px);
-    }
-    .nrd-nav #primary-menu :is(.sub-menu, .children) :is(.sub-menu, .children) a {
-        padding-left: calc(var(--nrd-gutter) + 36px);
-    }
+	/* Submenus open as collapsible sections under their item: the link and
+	   its toggle share a row, the submenu spans the row below */
+	.nrd-nav #primary-menu li {
+		display: block;
+		position: relative;
+	}
+	.nrd-nav #primary-menu .menu-item-has-children {
+		align-items: stretch;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 56px;
+	}
+	.nrd-nav #primary-menu .submenu-toggle {
+		border-bottom: 1px solid var(--nrd-border);
+		border-left: 1px solid var(--nrd-border);
+		border-radius: 0;
+		height: auto;
+		margin: 0;
+		width: 56px;
+	}
+	.nrd-nav #primary-menu .submenu-toggle svg,
+	.nrd-nav #primary-menu li:hover > .submenu-toggle svg {
+		height: 20px;
+		transform: none;
+		width: 20px;
+	}
+	.nrd-nav #primary-menu li.submenu-open > .submenu-toggle svg {
+		transform: rotate(180deg);
+	}
+	.nrd-nav #primary-menu :is(.sub-menu, .children) {
+		background: var(--nrd-surface-alt);
+		border-top: 0;
+		box-shadow: none;
+		display: none;
+		grid-column: 1 / -1;
+		min-width: 0;
+		opacity: 1;
+		padding: 0;
+		position: static;
+		transform: none;
+		visibility: visible;
+	}
+	.nrd-nav #primary-menu :is(.sub-menu, .children)::before {
+		display: none;
+	}
+	.nrd-nav #primary-menu :is(.sub-menu, .children) li,
+	.nrd-nav #primary-menu :is(.sub-menu, .children) :is(.sub-menu, .children) {
+		background: transparent;
+	}
+	/* The page-list fallback menu has no toggles, so its submenus stay open */
+	.nrd-nav #primary-menu li.submenu-open > .sub-menu,
+	.nrd-nav #primary-menu .children {
+		display: block;
+	}
+	.nrd-nav #primary-menu :is(.sub-menu, .children) a {
+		border-left: 0;
+		font-size: 1.05rem;
+		padding-left: calc(var(--nrd-gutter) + 18px);
+	}
+	.nrd-nav #primary-menu :is(.sub-menu, .children) :is(.sub-menu, .children) a {
+		padding-left: calc(var(--nrd-gutter) + 36px);
+	}
 }
 
 /* Between tablet and laptop widths the full menu gets tighter so the logo,
    menu and header icons fit on one row */
 @media (min-width: 901px) and (max-width: 1180px) {
-    .nrd-header__inner {
-        gap: 16px;
-    }
-    .nrd-nav {
-        margin-right: 0;
-    }
-    .nrd-nav > ul {
-        gap: 14px;
-    }
-    .nrd-nav > ul > li > a {
-        font-size: 1.05rem;
-        letter-spacing: .03em;
-    }
-    .site-branding .site-title {
-        font-size: 1.3rem;
-    }
-    .custom-logo-link img {
-        max-width: min(160px, var(--nrds-logo-width, 200px));
-    }
+	.nrd-header__inner {
+		gap: 16px;
+	}
+	.nrd-nav {
+		margin-right: 0;
+	}
+	.nrd-nav > ul {
+		gap: 14px;
+	}
+	.nrd-nav > ul > li > a {
+		font-size: 1.05rem;
+		letter-spacing: .03em;
+	}
+	.site-branding .site-title {
+		font-size: 1.3rem;
+	}
+	.custom-logo-link img {
+		max-width: min(160px, var(--nrds-logo-width, 200px));
+	}
 }
 
 @media (min-width: 901px) {
-    .main-menu {
-        display: flex !important;
-        position: static;
-        max-height: none;
-        opacity: 1;
-        transform: none;
-    }
+	.main-menu {
+		display: flex !important;
+		position: static;
+		max-height: none;
+		opacity: 1;
+		transform: none;
+	}
 }
 
 /* ---------- Footer (from assets/css/footer.css) ---------- */
 
 /* Four columns become two... */
 @media (max-width: 900px) {
-    .nrds-footer__grid--4,
-    .nrds-footer__grid--3,
-    .nrds-footer__grid--4.has-brand,
-    .nrds-footer__grid--3.has-brand {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    /* ...with the brand block across the top row when there are three columns */
-    .nrds-footer__grid--3.has-brand .nrds-footer__col--1 {
-        grid-column: 1 / -1;
-    }
+	.nrds-footer__grid--4,
+	.nrds-footer__grid--3,
+	.nrds-footer__grid--4.has-brand,
+	.nrds-footer__grid--3.has-brand {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	/* ...with the brand block across the top row when there are three columns */
+	.nrds-footer__grid--3.has-brand .nrds-footer__col--1 {
+		grid-column: 1 / -1;
+	}
 }
 
 /* ...then one */
 @media (max-width: 600px) {
-    .nrds-footer__grid--4,
-    .nrds-footer__grid--3,
-    .nrds-footer__grid--2,
-    .nrds-footer__grid--4.has-brand,
-    .nrds-footer__grid--3.has-brand,
-    .nrds-footer__grid--2.has-brand {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .nrds-footer__bottom .nrds-footer__container {
-        flex-direction: column;
-        text-align: center;
-    }
+	.nrds-footer__grid--4,
+	.nrds-footer__grid--3,
+	.nrds-footer__grid--2,
+	.nrds-footer__grid--4.has-brand,
+	.nrds-footer__grid--3.has-brand,
+	.nrds-footer__grid--2.has-brand {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.nrds-footer__bottom .nrds-footer__container {
+		flex-direction: column;
+		text-align: center;
+	}
 }
 
 /* ---------- Page layout: content, sidebars, footer container (from style.css) ---------- */
 
 /* Responsive adjustments for mobile/tablet */
 @media (max-width: 900px) {
-    #site-content {
-        flex-direction: column;
-        gap: 1.5rem;
-        padding: 1.5rem 0.5rem;
-    }
-    #left-sidebar.sidebar,
-    #right-sidebar.sidebar {
-        max-width: 100vw;
-        width: 100%;
-        min-width: 0;
-        margin-bottom: 1.5rem;
-        border-radius: var(--card-radius);
-        /* box-shadow removed for non-fullscreen */
-    }
-    #main {
-        --main-padding-x: 0.5rem;
-        padding-top: 1.5rem;
-        padding-bottom: 1.5rem;
-        min-height: 40vh;
-    }
+	#site-content {
+		flex-direction: column;
+		gap: 1.5rem;
+		padding: 1.5rem 0.5rem;
+	}
+	#left-sidebar.sidebar,
+	#right-sidebar.sidebar {
+		max-width: 100vw;
+		width: 100%;
+		min-width: 0;
+		margin-bottom: 1.5rem;
+		border-radius: var(--card-radius);
+		/* box-shadow removed for non-fullscreen */
+	}
+	#main {
+		--main-padding-x: 0.5rem;
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+		min-height: 40vh;
+	}
 }
 
 @media (max-width: 600px) {
-    #site-content {
-        padding: 0.5rem 0.25rem;
-        gap: 1rem;
-    }
-    #main {
-        --main-padding-x: 0.25rem;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-    }
+	#site-content {
+		padding: 0.5rem 0.25rem;
+		gap: 1rem;
+	}
+	#main {
+		--main-padding-x: 0.25rem;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
+	}
 }
 
 /* ---------- Front page hero and sections (from assets/css/front-page.css) ---------- */
@@ -296,89 +296,89 @@
 /* Phones and tablets: "Fixed" hero images scroll normally (fixed backgrounds
    are unreliable on touch devices) */
 @media (max-width: 1024px), (hover: none) {
-    .nrds-hero--effect-fixed .nrds-hero__bg {
-        background-attachment: scroll;
-    }
+	.nrds-hero--effect-fixed .nrds-hero__bg {
+		background-attachment: scroll;
+	}
 }
 
 /* Tablets: two-column layouts stack, and grids drop to two columns */
 @media (max-width: 900px) {
-    .nrds-hero--split .nrds-hero__inner,
-    .nrds-fp-split,
-    .nrds-fp-features--side {
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .nrds-hero--split .nrds-hero__content {
-        justify-self: stretch;
-    }
-    .nrds-hero--media-left .nrds-hero__media {
-        order: 0;
-    }
-    .nrds-fp-split--media-right .nrds-fp-split__media {
-        order: 0;
-    }
-    .nrds-fp-features--side .nrds-fp-head {
-        position: static;
-    }
-    .nrds-fp-grid--3,
-    .nrds-fp-grid--4 {
-        --nrds-fp-cols: 2;
-    }
-    .nrds-fp-scroll {
-        grid-auto-columns: minmax(240px, 45%);
-    }
+	.nrds-hero--split .nrds-hero__inner,
+	.nrds-fp-split,
+	.nrds-fp-features--side {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.nrds-hero--split .nrds-hero__content {
+		justify-self: stretch;
+	}
+	.nrds-hero--media-left .nrds-hero__media {
+		order: 0;
+	}
+	.nrds-fp-split--media-right .nrds-fp-split__media {
+		order: 0;
+	}
+	.nrds-fp-features--side .nrds-fp-head {
+		position: static;
+	}
+	.nrds-fp-grid--3,
+	.nrds-fp-grid--4 {
+		--nrds-fp-cols: 2;
+	}
+	.nrds-fp-scroll {
+		grid-auto-columns: minmax(240px, 45%);
+	}
 }
 
 /* Phones: the hero uses its phone height and phone image */
 @media (max-width: 700px) {
-    .nrds-hero {
-        min-height: var(--nrds-hero-height-mobile, var(--nrds-hero-height, 80svh));
-    }
-    .nrds-hero--effect-fixed .nrds-hero__bg {
-        background-image: var(--nrds-hero-image-mobile, var(--nrds-hero-image));
-    }
+	.nrds-hero {
+		min-height: var(--nrds-hero-height-mobile, var(--nrds-hero-height, 80svh));
+	}
+	.nrds-hero--effect-fixed .nrds-hero__bg {
+		background-image: var(--nrds-hero-image-mobile, var(--nrds-hero-image));
+	}
 }
 
 /* Phones: one column, and the hero's split picture sits under the text */
 @media (max-width: 600px) {
-    .nrds-fp-grid--2,
-    .nrds-fp-grid--3,
-    .nrds-fp-grid--4 {
-        --nrds-fp-cols: 1;
-    }
-    .nrds-fp-scroll {
-        grid-auto-columns: 82%;
-    }
-    .nrds-fp-cards--overlay .nrds-fp-card {
-        min-height: 320px;
-    }
-    .nrds-fp-split__media--framed {
-        margin: 0 12px 12px 0;
-    }
-    .nrds-fp-split__media--framed::before {
-        inset: 12px -12px -12px 12px;
-    }
-    .nrds-fp-hide-mobile {
-        display: none;
-    }
+	.nrds-fp-grid--2,
+	.nrds-fp-grid--3,
+	.nrds-fp-grid--4 {
+		--nrds-fp-cols: 1;
+	}
+	.nrds-fp-scroll {
+		grid-auto-columns: 82%;
+	}
+	.nrds-fp-cards--overlay .nrds-fp-card {
+		min-height: 320px;
+	}
+	.nrds-fp-split__media--framed {
+		margin: 0 12px 12px 0;
+	}
+	.nrds-fp-split__media--framed::before {
+		inset: 12px -12px -12px 12px;
+	}
+	.nrds-fp-hide-mobile {
+		display: none;
+	}
 }
 
 @media (min-width: 601px) {
-    .nrds-fp-hide-desktop {
-        display: none;
-    }
+	.nrds-fp-hide-desktop {
+		display: none;
+	}
 }
 
 /* Sticky header under the WordPress admin bar (signed-in users): the bar is
    46px tall up to 782px wide, and below 600px it scrolls away with the page. */
 @media screen and (max-width: 782px) {
-    .admin-bar .nrd-header.sticky-header {
-        top: 46px;
-    }
+	.admin-bar .nrd-header.sticky-header {
+		top: 46px;
+	}
 }
 
 @media screen and (max-width: 600px) {
-    .admin-bar .nrd-header.sticky-header {
-        top: 0;
-    }
+	.admin-bar .nrd-header.sticky-header {
+		top: 0;
+	}
 }

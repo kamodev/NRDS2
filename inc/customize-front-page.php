@@ -5,10 +5,10 @@
  * sections editor (one custom control). Fields come from the definitions in
  * inc/front-page.php, and everything is stored in the nrds_front_page option.
  *
- * assets/js/customize-front-page.js shows each hero control only when it
- * applies, and runs the sections editor: it adds, removes, duplicates and
- * reorders sections and items and copies them into the Customizer setting,
- * so the preview updates as you edit.
+ * The script, assets/js/customize-front-page.js, shows each hero control
+ * only when it applies, and runs the sections editor: it adds, removes,
+ * duplicates and reorders sections and items and copies them into the
+ * Customizer setting, so the preview updates as you edit.
  *
  * @package NRDS
  */

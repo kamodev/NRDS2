@@ -188,12 +188,12 @@
 			if ( ! $( this ).closest( '.wp-picker-container' ).length ) {
 				const input = this;
 				$( this ).wpColorPicker( {
-					change: function( event, ui ) {
+					change( event, ui ) {
 						// The picker updates the input after this callback.
 						$( input ).val( ui.color.toString() );
 						sync();
 					},
-					clear: function() {
+					clear() {
 						sync();
 					},
 				} );
