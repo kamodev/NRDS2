@@ -544,7 +544,7 @@ function nrds_setting( $key ) {
  * @return array
  */
 function nrds_sanitize_settings( $input, $existing ) {
-	$input    = is_array( $input ) ? $input : array();
+	$input    = nrds_upgrade_settings( $input ); // A whole-option write may carry version 2 keys.
 	$existing = nrds_upgrade_settings( $existing );
 	$out      = array();
 	$pick     = function ( $key ) use ( $input, $existing ) {
@@ -555,7 +555,9 @@ function nrds_sanitize_settings( $input, $existing ) {
 	};
 
 	foreach ( nrds_color_fields() as $key => $field ) {
-		$value = sanitize_hex_color( trim( (string) $pick( $key ) ) );
+		// Accept a color typed without the "#".
+		$value = trim( (string) $pick( $key ) );
+		$value = sanitize_hex_color( '' !== $value && '#' !== $value[0] ? '#' . $value : $value );
 		if ( $value ) {
 			$out[ $key ] = strtolower( $value );
 		}
@@ -602,7 +604,28 @@ function nrds_sanitize_settings( $input, $existing ) {
 		}
 	}
 
+	// Keep saved values this request doesn't know about, such as the shop
+	// sidebar switches while the WooCommerce integration is off, so turning
+	// an integration off and on again doesn't lose its settings.
+	// $existing is empty when the whole option is written at once, so the
+	// input's own values are kept then.
+	foreach ( $existing + $input as $key => $value ) {
+		if ( is_string( $key ) && '_tab' !== $key && ! array_key_exists( $key, $out ) && ! nrds_setting_type_known( $key ) && is_scalar( $value ) ) {
+			$out[ sanitize_key( $key ) ] = is_string( $value ) ? sanitize_text_field( $value ) : $value;
+		}
+	}
+
 	return $out;
+}
+
+/**
+ * Whether a key is one of the settings registered on this request.
+ *
+ * @param string $key Setting key.
+ * @return bool
+ */
+function nrds_setting_type_known( $key ) {
+	return isset( nrds_color_fields()[ $key ] ) || isset( nrds_choice_fields()[ $key ] ) || isset( nrds_text_fields()[ $key ] ) || isset( nrds_image_fields()[ $key ] ) || isset( nrds_number_fields()[ $key ] );
 }
 
 /**

@@ -345,13 +345,28 @@ function nrds_settings_sections( $tab ) {
 			);
 
 		case 'post-header':
+			$where = array(
+				'post_header_image' => array( 'label' => __( 'Posts', 'nrds-theme' ) ),
+				'page_header_image' => array( 'label' => __( 'Pages', 'nrds-theme' ) ),
+			);
+			// Full-width Elementor layouts have their own default (see inc/integrations/elementor.php).
+			if ( function_exists( 'nrds_elementor_full_width_layout' ) ) {
+				$where['elementor_page_header'] = array(
+					'label'       => __( 'Elementor pages', 'nrds-theme' ),
+					'description' => 'on' === nrds_setting( 'elementor_full_width' )
+						? __( 'Pages and posts built with Elementor, shown full width. The banner sits above the Elementor layout, full width, with the title over the page\'s featured image. Set the featured image in the page\'s Featured Image box (in Elementor: the gear icon → Featured Image).', 'nrds-theme' )
+						: sprintf(
+							/* translators: %s: Integrations tab link. */
+							__( 'Has no effect right now: Elementor pages are set to show inside the theme layout on the <a href="%s">Integrations</a> tab, so they follow the Pages setting above.', 'nrds-theme' ),
+							esc_url( admin_url( 'themes.php?page=nrds-theme-settings&tab=integrations' ) )
+						),
+				);
+			}
 			return array(
 				array(
 					__( 'Where it shows', 'nrds-theme' ),
 					__( 'The post header is a banner with the title over an image at the top of a post or page. Each post and page can override these defaults in the "Header Image" box on its edit screen.', 'nrds-theme' ),
-					array(
-						'post_header_image'         => array( 'label' => __( 'Posts', 'nrds-theme' ) ),
-						'page_header_image'         => array( 'label' => __( 'Pages', 'nrds-theme' ) ),
+					$where + array(
 						'post_header_default_image' => array(
 							'background'  => $palette['--nrd-dark'],
 							'description' => __( 'The banner uses, in order: the post\'s featured image, this image, then the header image from Customize → Header Image.', 'nrds-theme' ),
@@ -832,7 +847,12 @@ function nrds_render_settings_page() {
 		<?php if ( 'store' === $tab ) : ?>
 			<?php nrds_render_store_tab(); ?>
 		<?php else : ?>
-		<form method="post" action="options.php">
+		<?php
+		// novalidate: the browser would block saving over a number between the
+		// arrow-key steps or a link such as /contact; saving clamps and cleans
+		// every value instead (nrds_sanitize_settings()).
+		?>
+		<form method="post" action="options.php" novalidate>
 			<?php
 			settings_fields( 'nrds_theme_settings' );
 			// Marks this save as one tab's fields, to merge with the other tabs' stored values.

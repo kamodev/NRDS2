@@ -1,7 +1,8 @@
 <?php
 /**
- * Content without the theme's title banner, sidebars, post navigation or
- * comments: page-builder layouts (Elementor) and funnel steps (FunnelKit).
+ * Content without the theme's sidebars, post navigation or comments, and
+ * without the title banner unless an integration turns it on:
+ * page-builder layouts (Elementor) and funnel steps (FunnelKit).
  *
  * Layouts that set their own widths, such as Elementor's, run edge to edge.
  * Other content (for example a funnel step written in the block editor)
@@ -30,6 +31,13 @@ if ( apply_filters( 'nrds_do_content_location', false, 'single' ) ) {
 }
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'nrds-bare' ); ?>>
+	<?php
+	// The header image banner, when an integration turns it on for this
+	// layout (Theme Settings → Post Header → Elementor pages).
+	if ( nrds_bare_post_header( get_the_ID() ) && nrds_post_header() ) {
+		get_template_part( 'template-parts/post-header' );
+	}
+	?>
 	<?php if ( $nrds_full_width ) : ?>
 		<?php the_content(); ?>
 	<?php else : ?>

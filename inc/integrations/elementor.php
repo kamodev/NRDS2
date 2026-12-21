@@ -2,9 +2,11 @@
 /**
  * Elementor integration.
  *
- * - Pages built with Elementor render full width, without the theme's title
- *   banner, sidebars or padding, so the Elementor layout controls the page
- *   (Theme Settings → Integrations can keep them inside the theme layout).
+ * - Pages built with Elementor render full width, without the theme's
+ *   sidebars or padding, so the Elementor layout controls the page (Theme
+ *   Settings → Integrations can keep them inside the theme layout). The
+ *   header image banner (the title over the featured image) can show above
+ *   the layout: Theme Settings → Post Header → Elementor pages.
  * - Elementor Pro's Theme Builder can replace the header, footer, single and
  *   archive templates (all core locations are registered).
  * - Elementor's global colors and fonts follow Theme Settings → Colors and
@@ -58,12 +60,58 @@ function nrds_elementor_bare_content( $bare ) {
 	if ( nrds_elementor_location_applies( 'single' ) ) {
 		return true;
 	}
-	if ( 'on' === nrds_setting( 'elementor_full_width' ) && nrds_is_built_with_elementor() ) {
+	if ( nrds_elementor_full_width_layout( get_queried_object_id() ) ) {
 		return true;
 	}
 	return $bare;
 }
 add_filter( 'nrds_bare_content', 'nrds_elementor_bare_content' );
+
+/**
+ * Whether a post is shown as a full-width Elementor layout.
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function nrds_elementor_full_width_layout( $post_id ) {
+	return 'on' === nrds_setting( 'elementor_full_width' ) && nrds_is_built_with_elementor( $post_id );
+}
+
+/**
+ * Header image banner on full-width Elementor layouts, by default: never,
+ * when the page has a featured image, or always (Theme Settings → Post
+ * Header → Elementor pages). A page's own "Header Image" box still wins.
+ *
+ * @param string  $display 'show' or 'hide'.
+ * @param WP_Post $post    The post.
+ * @return string
+ */
+function nrds_elementor_post_header_display( $display, $post ) {
+	if ( ! nrds_elementor_full_width_layout( $post->ID ) ) {
+		return $display;
+	}
+	switch ( nrds_setting( 'elementor_page_header' ) ) {
+		case 'featured':
+			return has_post_thumbnail( $post ) ? 'show' : 'hide';
+		case 'always':
+			return 'show';
+	}
+	return 'hide';
+}
+add_filter( 'nrds_post_header_display', 'nrds_elementor_post_header_display', 10, 2 );
+
+/**
+ * Full-width Elementor layouts print the banner above the layout when it
+ * applies (a Theme Builder single template replaces the whole view instead).
+ *
+ * @param bool $show    Whether bare content shows the banner.
+ * @param int  $post_id Post ID.
+ * @return bool
+ */
+function nrds_elementor_bare_post_header( $show, $post_id ) {
+	return $show || nrds_elementor_full_width_layout( $post_id );
+}
+add_filter( 'nrds_bare_post_header', 'nrds_elementor_bare_post_header', 10, 2 );
 
 /**
  * Elementor layouts run edge to edge; Elementor sets its own widths.

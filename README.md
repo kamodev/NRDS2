@@ -42,6 +42,7 @@ Posts show a header banner by default. The banner uses, in order: the post's fea
 - *Theme Settings → Post Header* sets: on/off for posts and for pages, the default image, banner height on wide screens and on phones, how much the image is darkened, the image focus (center, top or bottom), title alignment and position, whether post details show in the banner, and the **header image size**.
 - *Header image size*: WordPress saves a copy of each uploaded image at this width and height (cropped or scaled), named "Post header", and the banner uses it. Images uploaded before a size change keep their old copy until thumbnails are regenerated (for example with the Regenerate Thumbnails plugin).
 - *Per post or page*: the **Header Image** box on the edit screen overrides the defaults for that one post: show or hide the banner, its height on wide screens and on phones, and the image focus. Blank boxes use the theme defaults.
+- *Elementor pages* (shown when the Elementor integration runs): pages and posts built with Elementor and shown full width can have the banner above the Elementor layout: **No banner** (the default), **on pages that have a featured image**, or **always** (the featured image, else the default header image). Set the featured image in the page's Featured Image box, or in Elementor under the gear icon → Featured Image. The page's own Header Image box still overrides this. When Elementor pages are set to show inside the theme layout (Integrations tab), they follow the *Pages* setting instead.
 - The front page, the Full Width template, and WooCommerce's cart, checkout and account pages never show the banner.
 
 ### Front page
@@ -101,7 +102,7 @@ The page uses the theme fonts, palette and button style, and its title reads "Lo
 - **WooCommerce**: see *WooCommerce store* below. The checkout can use a **minimal header and footer** (logo and a secure-checkout note) so buyers are not pulled away from paying; the order confirmation keeps the full header.
 - **FunnelKit (Funnel Builder)**: sales, opt-in, checkout, upsell and thank-you steps show only their own content, with no title banner, sidebars or post links, and a minimal or full header and footer. FunnelKit's own checkout designs keep their form styles. For a completely blank step, pick FunnelKit's "Canvas" template on that step.
 - **Elementor**:
-  - Pages built with Elementor run full width under the theme header, without the title banner, sidebars or theme padding (or, if chosen, inside the normal theme layout).
+  - Pages built with Elementor run full width under the theme header, without sidebars or theme padding (or, if chosen, inside the normal theme layout). The title banner with the featured image can show above the layout: Theme Settings → Post Header → *Elementor pages*.
   - Elementor Pro's Theme Builder can replace the header, footer, single and archive templates; all core locations are registered.
   - Elementor's global colors and fonts follow Theme Settings: Primary = Dark, Secondary = Secondary, Text = Dark, Accent = Primary, the theme fonts, and the content width. The whole palette is added as "NRDS" custom colors, and your own Elementor colors are kept. **Restore Elementor's previous colors and fonts** puts back what Elementor had before and turns matching off.
   - Elementor buttons follow the theme's button style.

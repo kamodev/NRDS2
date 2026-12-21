@@ -127,7 +127,7 @@ function nrds_integrations() {
 				'search'  => 'elementor',
 				'summary' => __( 'Pages built with Elementor run full width under the theme header. Elementor Pro\'s Theme Builder can replace the header, footer, single and archive templates. Elementor\'s global colors and fonts follow Theme Settings, and its buttons match the theme\'s button style.', 'nrds-theme' ),
 				'options' => array(
-					'elementor_full_width'     => array( __( 'Elementor pages', 'nrds-theme' ), __( 'Full width leaves out the title banner, sidebars and theme padding, so the Elementor layout controls the whole page.', 'nrds-theme' ) ),
+					'elementor_full_width'     => array( __( 'Elementor pages', 'nrds-theme' ), __( 'Full width leaves out the sidebars and theme padding, so the Elementor layout controls the whole page. Whether the title banner with the featured image shows above it is set on the Post Header tab.', 'nrds-theme' ) ),
 					'elementor_sync'           => array( __( 'Global colors and fonts', 'nrds-theme' ), __( 'When matched, Elementor\'s global colors follow the Colors tab (Primary = Dark, Secondary = Secondary, Text = Dark, Accent = Primary) and its global fonts follow the Typography tab. The theme\'s colors are also added as "NRDS" custom colors. Your own custom colors in Elementor are kept, and the previous values can be restored.', 'nrds-theme' ) ),
 					'elementor_default_editor' => array( __( 'Editor for new pages and posts', 'nrds-theme' ), __( 'With Elementor as the default, "Add New" opens Elementor; an "Add New (Block Editor)" link stays in each menu.', 'nrds-theme' ) ),
 				),
@@ -189,6 +189,14 @@ function nrds_integration_choice_fields( $fields ) {
 				'off' => __( 'Inside the theme layout, like any page', 'nrds-theme' ),
 			),
 			'on',
+		),
+		'elementor_page_header'       => array(
+			array(
+				'hide'     => __( 'No banner: the Elementor layout starts under the site header', 'nrds-theme' ),
+				'featured' => __( 'Show the banner on pages that have a featured image', 'nrds-theme' ),
+				'always'   => __( 'Always show the banner (featured image, else the default header image)', 'nrds-theme' ),
+			),
+			'hide',
 		),
 		'elementor_sync'              => array(
 			array(
