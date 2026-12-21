@@ -64,6 +64,44 @@ function nrds_post_header_types() {
 }
 
 /**
+ * Whether a post shows the banner when its "Header Image" box is left on
+ * the theme default.
+ *
+ * @param WP_Post $post Post.
+ * @return string 'show' or 'hide'.
+ */
+function nrds_post_header_default_display( $post ) {
+	$types   = nrds_post_header_types();
+	$display = isset( $types[ $post->post_type ] ) ? nrds_setting( $types[ $post->post_type ] ) : 'hide';
+
+	/**
+	 * Filter the default banner display for a post, for example for pages
+	 * built with a page builder (see inc/integrations/elementor.php).
+	 *
+	 * @param string  $display 'show' or 'hide'.
+	 * @param WP_Post $post    The post.
+	 */
+	return 'show' === apply_filters( 'nrds_post_header_display', $display, $post ) ? 'show' : 'hide';
+}
+
+/**
+ * Whether bare content (a page-builder layout, see template-parts/content-bare.php)
+ * prints the header banner above it. Off unless an integration turns it on.
+ *
+ * @param int $post_id Post ID.
+ * @return bool
+ */
+function nrds_bare_post_header( $post_id ) {
+	/**
+	 * Filter whether bare content shows the header banner.
+	 *
+	 * @param bool $show    Default false.
+	 * @param int  $post_id Post ID.
+	 */
+	return (bool) apply_filters( 'nrds_bare_post_header', false, $post_id );
+}
+
+/**
  * Everything needed to draw a post's header banner.
  *
  * @param int|WP_Post|null $post Post (defaults to the current one).
@@ -77,10 +115,10 @@ function nrds_post_header( $post = null ) {
 		return null;
 	}
 
-	// Display: the post's own choice, else the theme default for its type.
+	// Display: the post's own choice, else the theme default for it.
 	$display = get_post_meta( $post->ID, '_nrds_ph_display', true );
 	if ( 'show' !== $display && 'hide' !== $display ) {
-		$display = nrds_setting( $types[ $post->post_type ] );
+		$display = nrds_post_header_default_display( $post );
 	}
 	if ( 'show' !== $display ) {
 		return null;
@@ -153,8 +191,13 @@ function nrds_post_header( $post = null ) {
  * @return array
  */
 function nrds_post_header_body_class( $classes ) {
-	// The front page and the Full Width template never show the banner.
-	if ( is_singular() && ! is_front_page() && ! is_page_template( 'page-full-width.php' ) && nrds_post_header( get_queried_object_id() ) ) {
+	// The front page and the Full Width template never show the banner, and
+	// bare content only when an integration prints it.
+	$post_id = get_queried_object_id();
+	if ( nrds_is_bare_content() && ! nrds_bare_post_header( $post_id ) ) {
+		return $classes;
+	}
+	if ( is_singular() && ! is_front_page() && ! is_page_template( 'page-full-width.php' ) && nrds_post_header( $post_id ) ) {
 		$classes[] = 'has-post-header-image';
 	}
 	return $classes;
@@ -175,8 +218,7 @@ add_action( 'add_meta_boxes', 'nrds_add_post_header_meta_box' );
  * @param WP_Post $post Post being edited.
  */
 function nrds_render_post_header_meta_box( $post ) {
-	$types     = nrds_post_header_types();
-	$default   = 'show' === nrds_setting( $types[ $post->post_type ] ) ? __( 'show', 'nrds-theme' ) : __( 'hide', 'nrds-theme' );
+	$default   = 'show' === nrds_post_header_default_display( $post ) ? __( 'show', 'nrds-theme' ) : __( 'hide', 'nrds-theme' );
 	$display   = get_post_meta( $post->ID, '_nrds_ph_display', true );
 	$height    = get_post_meta( $post->ID, '_nrds_ph_height', true );
 	$height_m  = get_post_meta( $post->ID, '_nrds_ph_height_mobile', true );

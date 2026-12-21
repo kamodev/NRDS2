@@ -290,3 +290,17 @@
         padding-bottom: 1rem;
     }
 }
+
+/* Sticky header under the WordPress admin bar (signed-in users): the bar is
+   46px tall up to 782px wide, and below 600px it scrolls away with the page. */
+@media screen and (max-width: 782px) {
+    .admin-bar .nrd-header.sticky-header {
+        top: 46px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .admin-bar .nrd-header.sticky-header {
+        top: 0;
+    }
+}
