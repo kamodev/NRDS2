@@ -45,6 +45,24 @@ Posts show a header banner by default. The banner uses, in order: the post's fea
 - *Elementor pages* (shown when the Elementor integration runs): pages and posts built with Elementor and shown full width can have the banner above the Elementor layout: **No banner** (the default), **on pages that have a featured image**, or **always** (the featured image, else the default header image). Set the featured image in the page's Featured Image box, or in Elementor under the gear icon → Featured Image. The page's own Header Image box still overrides this. When Elementor pages are set to show inside the theme layout (Integrations tab), they follow the *Pages* setting instead.
 - The front page, the Full Width template, and WooCommerce's cart, checkout and account pages never show the banner.
 
+### Front page
+
+**Appearance → Customize → Front Page** builds the front page, with a live preview. Its **Layout** section chooses what the front page shows: **Page content** (what is written in the block editor, as before; the default) or **Hero and sections**. It needs a static front page (Customize → Homepage Settings, or Settings → Reading → "A static page"). Changes show in the preview straight away and go live when you press **Publish**.
+
+The hero settings are split into five Customizer sections (*Hero: Text*, *Buttons*, *Background*, *Layout and size*, *Extras*), and each setting shows only when it applies (for example the video picker only when the background is a video).
+
+- *Hero*: show or hide it, and set:
+  - *Text*: small text above the heading, the heading (blank uses the site title), a highlighted second line in the Primary color, and the text (blank uses the tagline). Four heading sizes.
+  - *Buttons*: two buttons, each with its own text, link and style (Primary, Secondary, Light, Dark or Outline), at normal or large size.
+  - *Background*: an image (with an optional taller image for phones), a muted looping video, a solid color or a gradient (four directions). Images and videos get a darkening layer with its own color, strength and style (even, stronger at the top or bottom, or stronger behind the text). Image focus, and an optional effect: fixed (the page scrolls over the image) or a slow zoom.
+  - *Layout and size*: text over the background, or text beside a picture (left or right). Height on wide screens (full screen, 80%, 60% or 40% of the screen, just fit the text, or a custom height) and on phones. Text alignment (left, center or right), position (top, middle or bottom), width (narrow, medium or wide) and color (light or dark). Bottom edge shape: straight, curve, angle or wave, filled with the first section's background.
+  - *Extras*: HTML or a shortcode under the buttons (for example a booking form), a scroll-down arrow, and a fade-in.
+- *Sections*: add as many as needed, in any order, and move, duplicate, hide or remove them. Types: **Page content** (the block editor content), **Cards** (picture cards with a title, text and button; 2–4 columns or one row that scrolls sideways; text over the picture or below it), **Feature list** (numbered, check-marked or plain points, with the heading above or beside them), **Call to action**, **Picture and text**, **Latest posts** (optionally from one category), **Testimonials**, **Questions and answers**, **Logos** and **Custom HTML or shortcode** (for an events calendar, form or newsletter plugin).
+- Every section has a small text above the heading, a heading (words between `*asterisks*` show in the Primary color), intro text and heading alignment, plus its look: background (light, light gray, dark, Primary color, or an image with darkening), space above and below, which screens it shows on, and a link name so a menu item can jump to it (`/#faq`).
+- **Load the sample layout** (in the Layout section) saves a hero and sections based on the NRDS design as a starting point. It replaces the current hero and sections straight away.
+- When the hero shows, its heading is the page's main heading and the site title in the header becomes plain text.
+- Motion (fade-in, zoom, video, scroll arrow) is turned off for visitors whose device asks for less motion; the hero image shows instead of the video.
+
 ### Primary menu
 
 - Menu items with sub-items get dropdowns. On wide screens a submenu opens as a panel below its item when it is hovered, reached with the keyboard (Tab), or its chevron is clicked or tapped; a third level flies out to the side. Escape or a click elsewhere closes it, and a panel that would run off the right edge of the window opens leftward instead.
@@ -123,11 +141,12 @@ Everything below turns on when the WooCommerce plugin is active and its integrat
 
 - Templates: `header.php`, `footer.php`, `index.php` (blog, archives, search), `front-page.php`, `page.php`, `single.php`, `404.php`, `comments.php`, `searchform.php`, `page-full-width.php`, `sidebar-left.php`, `sidebar-right.php`
 - Template parts: `template-parts/header/`, `template-parts/footer/`, `template-parts/content*.php`
-- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `post-header.php`, `login.php`, `icons.php`, `admin-settings.php`)
+- PHP helpers: `inc/` (`settings.php`, `layout.php`, `template-tags.php`, `navigation.php`, `post-header.php`, `login.php`, `front-page.php`, `customize-front-page.php`, `icons.php`, `admin-settings.php`)
+- Front page builder: `inc/front-page.php` defines the hero fields and section types once (the Customizer controls, saving and defaults are built from them), saves them in the `nrds_front_page` option and prints the page. `inc/customize-front-page.php` adds the Customize → Front Page panel: native controls for the layout choice and the hero, and the sections editor, a custom control (`inc/class-nrds-fp-sections-control.php`). Styles are in `assets/css/front-page.css` and `assets/css/admin/customize-front-page.css`.
 - Plugin integrations: `inc/integrations/`. `integrations.php` lists them and loads each one's file (`woocommerce/`, `funnelkit.php`, `elementor.php`, `amelia.php`, `sensei-lms.php`) only when its plugin is active and its switch is on; `admin.php` draws the Integrations tab. Their styles are `assets/css/woocommerce.css`, `elementor.css` and `amelia.css`.
-- Hooks for plugins and child themes: `nrds_bare_content` and `nrds_bare_full_width` (show a post's content alone, with no banner or sidebars), `nrds_minimal_header` (logo-only header and short footer), `nrds_do_header_location`, `nrds_do_footer_location` and `nrds_do_content_location` (let a page builder print the header, footer, single or archive), `nrds_integrations` and `nrds_integration_loaders` (add an integration), `nrds_integration_panel_{slug}` (extra content on an integration's card), `nrds_funnel_post_types`, `nrds_amelia_form_types` and `nrds_amelia_post_types`.
+- Hooks for plugins and child themes: `nrds_bare_content` and `nrds_bare_full_width` (show a post's content alone, with no banner or sidebars), `nrds_minimal_header` (logo-only header and short footer), `nrds_do_header_location`, `nrds_do_footer_location` and `nrds_do_content_location` (let a page builder print the header, footer, single or archive), `nrds_integrations` and `nrds_integration_loaders` (add an integration), `nrds_integration_panel_{slug}` (extra content on an integration's card), `nrds_funnel_post_types`, `nrds_amelia_form_types`, `nrds_amelia_post_types`, and for the front page `nrds_fp_hero_fields`, `nrds_fp_section_types` (add or change section types) and `nrds_fp_do_section` (print a section yourself).
 - Stylesheets are enqueued in order by `nrds_theme_scripts()` in `functions.php`; `screens.css` holds all breakpoints and loads last.
-- Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen)
+- Scripts: `assets/js/script.js` (sticky header, mobile menu, dropdown submenus), `assets/js/admin-settings.js` (Theme Settings screen), `assets/js/customize-front-page.js` (Customize → Front Page)
 - `nrds-site/` is a static HTML mockup of the design; it isn't part of the theme zip.
 
 ### Coding standards

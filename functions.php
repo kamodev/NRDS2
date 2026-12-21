@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NRDS_VERSION', '3.5.1' );
+define( 'NRDS_VERSION', '3.6.1' );
 define( 'NRDS_DIR', get_template_directory() );
 define( 'NRDS_URI', get_template_directory_uri() );
 
@@ -20,6 +20,9 @@ require NRDS_DIR . '/inc/template-tags.php';
 require NRDS_DIR . '/inc/navigation.php';
 require NRDS_DIR . '/inc/post-header.php';
 require NRDS_DIR . '/inc/login.php';
+require NRDS_DIR . '/inc/front-page.php';
+// Customize → Front Page. Loaded everywhere: the Customizer preview is a front-end request.
+require NRDS_DIR . '/inc/customize-front-page.php';
 
 // Plugin integrations (WooCommerce, FunnelKit, Elementor, Amelia, Sensei LMS),
 // each loaded only when its plugin is active and its switch in Theme Settings
@@ -194,7 +197,7 @@ add_action( 'widgets_init', 'nrds_theme_sidebars' );
 function nrds_style_parts() {
 	return apply_filters(
 		'nrds_style_parts',
-		array( 'header', 'navigation', 'button', 'content', 'comments', 'social-icons', 'footer', 'screens' )
+		array( 'header', 'navigation', 'button', 'content', 'comments', 'social-icons', 'footer', 'front-page', 'screens' )
 	);
 }
 
