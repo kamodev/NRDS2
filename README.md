@@ -110,12 +110,76 @@ The page uses the theme fonts, palette and button style, and its title reads "Lo
 - **Amelia (booking)**:
   - A **Booking (Amelia)** box on posts and pages adds a booking form, service catalog, event list, event calendar or customer panel (Amelia Pro) before or after the content, with a heading, narrowed to a service, category, employee, location, package, event or event tag picked from Amelia's lists.
   - `[nrds_booking type="booking" service="3" heading="Book a lesson"]` places the same section anywhere (types: `booking`, `catalog`, `events`, `calendar`, `panel`; `heading="-"` for none).
-  - `[amelia_team_grid booking_url="/booking/" events_url="/events/"]` shows the team (Amelia employees) as cards with photo, locations, services, bio, a **Book with …** button and, when `events_url` is set, a **Next Event** button for their next event. Location and service buttons above the grid filter it. Other attributes: `ids` (only these employee IDs, in this order), `exclude`, and `show_services`, `show_locations`, `show_filters` (`1` or `0`). Restyle it by overriding the `--atg-*` colors on `.amelia-team-wrapper`.
+  - `[amelia_team_grid]` shows the team (Amelia employees) as cards with location and service filters. See *Team grid shortcode* below.
   - The section has the anchor `#booking`, so any button linking to `#booking`, including the header button, jumps to the form.
   - Booking forms take the theme colors and fonts (or keep Amelia's own), and the card lists the values to copy into Amelia → Customize for its emails.
   - Sidebars can step aside on pages with a booking form, unless the page picks its own sidebars.
   - **Create a booking page** publishes a "Book an Appointment" page with the step-by-step form.
 - **Sensei LMS**: hides "There are no published lessons in this course yet." and the self-enrollment notice "Please contact the course administrator to sign up for this course."; each can be shown again.
+
+### Team grid shortcode (Amelia)
+
+`[amelia_team_grid]` shows your Amelia employees as a grid of cards. Each card has the employee's photo, name, location and service badges, bio, a **Book with …** button and, optionally, a **Next Event** button. Buttons above the grid filter the cards by location and service.
+
+It works when Amelia is active and its integration is switched on (Theme Settings → Integrations). With the integration off, the shortcode isn't registered and shows as plain text.
+
+**Attributes**
+
+| Attribute | Default | What it does |
+| --- | --- | --- |
+| `booking_url` | `/booking/` | Page with the Amelia booking form. **Book with …** links there with `?ameliaEmployeeId=<id>` added, so the form opens with that employee picked. |
+| `events_url` | *(empty)* | Page with the Amelia event list. When set, employees with an upcoming event get a **Next Event** button that opens their next event there (`?ameliaEventId=<id>&ameliaEventPopup=<id>`). Leave it empty to hide the button. |
+| `ids` | *(all)* | Only these employee IDs, comma separated, shown in this order. |
+| `exclude` | *(none)* | Leave out these employee IDs, comma separated. |
+| `show_services` | `1` | `1` shows service badges and service filters, `0` hides them. |
+| `show_locations` | `1` | `1` shows location badges and location filters, `0` hides them. |
+| `show_filters` | `1` | `1` shows the filter buttons, `0` hides them. |
+
+The on/off attributes also accept `true`, `yes` and `on`. To find an employee's ID, open the **Employee** list in the Booking (Amelia) box on any page's edit screen, which shows each name with its ID, such as "Dana Reyes (#3)".
+
+**Examples**
+
+```
+[amelia_team_grid]
+[amelia_team_grid booking_url="/book-a-class/" events_url="/classes/"]
+[amelia_team_grid ids="8,3,5" show_filters="0"]
+[amelia_team_grid exclude="12" show_services="0"]
+```
+
+**What shows**
+
+- Employees who are visible in Amelia (hidden or blocked employees are left out), sorted by first and last name unless `ids` sets the order.
+- Only visible services and locations appear as badges and filters.
+- **Next Event** points to the employee's earliest upcoming approved event.
+- Filters: click buttons to turn them on or off. A card shows when it matches any chosen location *and* any chosen service. **All** clears the filters, and a message appears when no one matches.
+- With no matching employees, or when Amelia's tables can't be read, the shortcode prints nothing.
+
+**Styling**
+
+The styles are at the end of `assets/css/amelia.css`. The colors and sizes are custom properties on `.amelia-team-wrapper`. Override them in a child theme or in Customize → Additional CSS, for example to use the theme's palette:
+
+```css
+.amelia-team-wrapper {
+	--atg-accent: var(--nrd-primary);
+	--atg-accent-hover: var(--nrd-primary-hover);
+	--atg-accent-text: var(--nrd-on-primary);
+}
+```
+
+| Property | Default | Used for |
+| --- | --- | --- |
+| `--atg-bg` | `#ffffff` | Card and filter button background |
+| `--atg-border` | `#e5e7eb` | Card border |
+| `--atg-text` | `#111827` | Names and text |
+| `--atg-muted` | `#4b5563` | Bio and the "no matches" message |
+| `--atg-accent` / `--atg-accent-hover` | `#111827` / `#1f2937` | **Book with …** button, active filters, focus outlines |
+| `--atg-accent-text` | `#ffffff` | Text on the accent color |
+| `--atg-loc-bg` / `--atg-loc-text` | `#eef2ff` / `#3730a3` | Location badges |
+| `--atg-svc-bg` / `--atg-svc-text` | `#f3f4f6` / `#1f2937` | Service badges |
+| `--atg-radius` | `10px` | Card corners |
+| `--atg-gap` | `24px` | Space between cards |
+
+On phones (600px and narrower) the grid is one column and the buttons run full width. The filter script, `assets/js/amelia-team-grid.js`, loads only on pages where the grid has filter buttons.
 
 ### WooCommerce store
 
