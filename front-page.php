@@ -2,7 +2,7 @@
 /**
  * Front page.
  *
- * Built from sections (Appearance → Theme Settings → Front Page): the hero
+ * Built from sections (Appearance → Customize → Front Page): the hero
  * banner and the sections set up there, which can include the page's own
  * content. Otherwise the page shows its content without a title, so it can
  * start with a full-width hero built in the editor. When the front page shows
