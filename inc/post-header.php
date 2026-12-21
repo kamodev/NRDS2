@@ -73,6 +73,9 @@ function nrds_post_header_types() {
 function nrds_post_header_default_display( $post ) {
 	$types   = nrds_post_header_types();
 	$display = isset( $types[ $post->post_type ] ) ? nrds_setting( $types[ $post->post_type ] ) : 'hide';
+	if ( 'featured' === $display ) {
+		$display = has_post_thumbnail( $post ) ? 'show' : 'hide';
+	}
 
 	/**
 	 * Filter the default banner display for a post, for example for pages

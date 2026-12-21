@@ -6,7 +6,8 @@
  *   sidebars or padding, so the Elementor layout controls the page (Theme
  *   Settings → Integrations can keep them inside the theme layout). The
  *   header image banner (the title over the featured image) can show above
- *   the layout: Theme Settings → Post Header → Elementor pages.
+ *   the layout, also on Elementor's own "Elementor Full Width" template:
+ *   Theme Settings → Post Header → Elementor pages.
  * - Elementor Pro's Theme Builder can replace the header, footer, single and
  *   archive templates (all core locations are registered).
  * - Elementor's global colors and fonts follow Theme Settings → Colors and
@@ -78,7 +79,34 @@ function nrds_elementor_full_width_layout( $post_id ) {
 }
 
 /**
- * Header image banner on full-width Elementor layouts, by default: never,
+ * Elementor's own page template for a post, when it uses one: "Elementor
+ * Full Width" (elementor_header_footer) or "Elementor Canvas"
+ * (elementor_canvas). These bypass the theme's page.php and single.php.
+ *
+ * @param int $post_id Post ID.
+ * @return string Template slug, or ''.
+ */
+function nrds_elementor_page_template( $post_id ) {
+	$template = get_page_template_slug( $post_id );
+	return in_array( $template, array( 'elementor_header_footer', 'elementor_canvas' ), true ) ? $template : '';
+}
+
+/**
+ * Print the header image banner above the layout on Elementor's "Elementor
+ * Full Width" template, which skips the theme's templates, when Theme
+ * Settings → Post Header → Elementor pages (or the page's own "Header
+ * Image" box) turns it on.
+ */
+function nrds_elementor_template_post_header() {
+	if ( is_singular() && nrds_post_header( get_queried_object_id() ) ) {
+		get_template_part( 'template-parts/post-header' );
+	}
+}
+add_action( 'elementor/page_templates/header-footer/before_content', 'nrds_elementor_template_post_header' );
+
+/**
+ * Header image banner on full-width Elementor layouts and the "Elementor
+ * Full Width" template, by default: never,
  * when the page has a featured image, or always (Theme Settings → Post
  * Header → Elementor pages). A page's own "Header Image" box still wins.
  *
@@ -87,7 +115,11 @@ function nrds_elementor_full_width_layout( $post_id ) {
  * @return string
  */
 function nrds_elementor_post_header_display( $display, $post ) {
-	if ( ! nrds_elementor_full_width_layout( $post->ID ) ) {
+	$template = nrds_elementor_page_template( $post->ID );
+	if ( 'elementor_canvas' === $template ) {
+		return 'hide'; // A blank canvas: no theme header, no banner.
+	}
+	if ( ! $template && ! nrds_elementor_full_width_layout( $post->ID ) ) {
 		return $display;
 	}
 	switch ( nrds_setting( 'elementor_page_header' ) ) {

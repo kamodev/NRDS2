@@ -354,10 +354,10 @@ function nrds_settings_sections( $tab ) {
 				$where['elementor_page_header'] = array(
 					'label'       => __( 'Elementor pages', 'nrds-theme' ),
 					'description' => 'on' === nrds_setting( 'elementor_full_width' )
-						? __( 'Pages and posts built with Elementor, shown full width. The banner sits above the Elementor layout, full width, with the title over the page\'s featured image. Set the featured image in the page\'s Featured Image box (in Elementor: the gear icon → Featured Image).', 'nrds-theme' )
+						? __( 'Pages and posts built with Elementor, shown full width, and pages using Elementor\'s "Elementor Full Width" template. The banner sits above the Elementor layout, full width, with the title over the page\'s featured image. Set the featured image in the page\'s Featured Image box (in Elementor: the gear icon → Featured Image). Pages on the "Elementor Canvas" template never show it.', 'nrds-theme' )
 						: sprintf(
 							/* translators: %s: Integrations tab link. */
-							__( 'Has no effect right now: Elementor pages are set to show inside the theme layout on the <a href="%s">Integrations</a> tab, so they follow the Pages setting above.', 'nrds-theme' ),
+							__( 'Applies only to pages using Elementor\'s "Elementor Full Width" template: other Elementor pages are set to show inside the theme layout on the <a href="%s">Integrations</a> tab, so they follow the Pages setting above.', 'nrds-theme' ),
 							esc_url( admin_url( 'themes.php?page=nrds-theme-settings&tab=integrations' ) )
 						),
 				);
