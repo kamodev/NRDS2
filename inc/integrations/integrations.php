@@ -136,7 +136,7 @@ function nrds_integrations() {
 				'name'    => 'Amelia',
 				'plugin'  => 'ameliabooking/ameliabooking.php',
 				'search'  => 'amelia booking',
-				'summary' => __( 'Adds a "Booking" box to posts and pages that shows an Amelia booking form, service catalog, event list, event calendar or customer panel with the content, narrowed to a service, category, employee, location, package, event or tag. [nrds_booking] places one anywhere, buttons linking to #booking jump to the form, and the forms take the theme colors and fonts.', 'nrds-theme' ),
+				'summary' => __( 'Adds a "Booking" box to posts and pages that shows an Amelia booking form, service catalog, event list, event calendar or customer panel with the content, narrowed to a service, category, employee, location, package, event or tag. [nrds_booking] places one anywhere, buttons linking to #booking jump to the form, and the forms take the theme colors and fonts. [amelia_team_grid] shows your team as cards with location and service filters.', 'nrds-theme' ),
 				'options' => array(
 					'amelia_match'   => array( __( 'Booking form style', 'nrds-theme' ), __( 'Matching applies the palette and fonts to Amelia\'s forms. The values to copy into Amelia → Customize are listed below, for its emails and customer panel.', 'nrds-theme' ) ),
 					'amelia_sidebar' => array( __( 'Sidebars on pages with a booking form', 'nrds-theme' ), __( 'Hiding them gives the booking form the full width.', 'nrds-theme' ) ),
