@@ -249,6 +249,11 @@ function nrds_choice_fields() {
 		'show' => __( 'Show', 'nrds-theme' ),
 		'hide' => __( 'Hide', 'nrds-theme' ),
 	);
+	$banner    = array(
+		'show'     => __( 'Show', 'nrds-theme' ),
+		'featured' => __( 'Only when it has a featured image', 'nrds-theme' ),
+		'hide'     => __( 'Hide', 'nrds-theme' ),
+	);
 
 	$fields = array(
 		'site_width'   => array(
@@ -329,8 +334,8 @@ function nrds_choice_fields() {
 		'single_post_nav'       => array( $show_hide, 'show' ),
 
 		// Post header (the banner behind the title on posts and pages).
-		'post_header_image'     => array( $show_hide, 'show' ),
-		'page_header_image'     => array( $show_hide, 'hide' ),
+		'post_header_image'     => array( $banner, 'show' ),
+		'page_header_image'     => array( $banner, 'featured' ),
 		'post_header_fallback'  => array(
 			array(
 				'banner' => __( "Show the banner in the palette's Dark color", 'nrds-theme' ),

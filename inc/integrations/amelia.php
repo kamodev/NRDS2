@@ -14,6 +14,8 @@
  *   lists the values for Amelia → Customize (emails, customer panel).
  * - Sidebars can step aside on pages with a booking form.
  * - One click creates a ready-made booking page.
+ * - [amelia_team_grid] shows the team (Amelia employees) as cards with
+ *   location and service filters (inc/integrations/amelia-team-grid.php).
  *
  * Loaded by inc/integrations/integrations.php only when Amelia is active and
  * the integration is switched on.
@@ -662,3 +664,6 @@ function nrds_amelia_integration_panel() {
 	echo '</tbody></table>';
 }
 add_action( 'nrds_integration_panel_amelia', 'nrds_amelia_integration_panel' );
+
+// [amelia_team_grid]: the team grid with filters.
+require_once __DIR__ . '/amelia-team-grid.php';
