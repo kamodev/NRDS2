@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin integrations: WooCommerce, FunnelKit, Elementor, Amelia and
- * Sensei LMS.
+ * Plugin integrations: WooCommerce, FunnelKit, Elementor, Amelia, Sensei LMS
+ * and WP Course Listings.
  *
  * Each integration has a theme-wide switch in Appearance → Theme Settings →
  * Integrations (on by default). Its file loads only when the switch is on
@@ -61,6 +61,15 @@ function nrds_sensei_active() {
 }
 
 /**
+ * Whether WP Course Listings is active.
+ *
+ * @return bool
+ */
+function nrds_courses_active() {
+	return defined( 'WP_Course_Listings\\VERSION' );
+}
+
+/**
  * What loads each integration: slug => [ plugin check, file ].
  *
  * This list has no labels, so the loader below can use it before
@@ -79,11 +88,12 @@ function nrds_integration_loaders() {
 	return apply_filters(
 		'nrds_integration_loaders',
 		array(
-			'woocommerce' => array( 'nrds_woocommerce_active', 'woocommerce/woocommerce.php' ),
-			'funnelkit'   => array( 'nrds_funnelkit_active', 'funnelkit.php' ),
-			'elementor'   => array( 'nrds_elementor_active', 'elementor.php' ),
-			'amelia'      => array( 'nrds_amelia_active', 'amelia.php' ),
-			'sensei'      => array( 'nrds_sensei_active', 'sensei-lms.php' ),
+			'woocommerce'        => array( 'nrds_woocommerce_active', 'woocommerce/woocommerce.php' ),
+			'funnelkit'          => array( 'nrds_funnelkit_active', 'funnelkit.php' ),
+			'elementor'          => array( 'nrds_elementor_active', 'elementor.php' ),
+			'amelia'             => array( 'nrds_amelia_active', 'amelia.php' ),
+			'sensei'             => array( 'nrds_sensei_active', 'sensei-lms.php' ),
+			'wp_course_listings' => array( 'nrds_courses_active', 'course-listings.php' ),
 		)
 	);
 }
@@ -93,6 +103,7 @@ function nrds_integration_loaders() {
  *     name:    Plugin name.
  *     plugin:  Plugin file relative to the plugins folder (for status links).
  *     search:  Search term for the plugin installer.
+ *     url:     Download page, for a plugin that isn't on WordPress.org (optional).
  *     summary: What the integration does.
  *     options: Setting key => [ label, description ] shown with it.
  * }
@@ -103,7 +114,7 @@ function nrds_integrations() {
 	return apply_filters(
 		'nrds_integrations',
 		array(
-			'woocommerce' => array(
+			'woocommerce'        => array(
 				'name'    => 'WooCommerce',
 				'plugin'  => 'woocommerce/woocommerce.php',
 				'search'  => 'woocommerce',
@@ -112,7 +123,7 @@ function nrds_integrations() {
 					'wc_checkout_header' => array( __( 'Checkout page header', 'nrds-theme' ), __( 'The minimal header shows only the logo and a secure-checkout note, so buyers are not pulled away from paying. The order confirmation always shows the full header.', 'nrds-theme' ) ),
 				),
 			),
-			'funnelkit'   => array(
+			'funnelkit'          => array(
 				'name'    => 'FunnelKit',
 				'plugin'  => 'funnel-builder/funnel-builder.php',
 				'search'  => 'funnelkit',
@@ -121,7 +132,7 @@ function nrds_integrations() {
 					'funnel_header' => array( __( 'Funnel step header', 'nrds-theme' ), __( 'For a completely blank step, choose FunnelKit\'s "Canvas" template on that step instead.', 'nrds-theme' ) ),
 				),
 			),
-			'elementor'   => array(
+			'elementor'          => array(
 				'name'    => 'Elementor',
 				'plugin'  => 'elementor/elementor.php',
 				'search'  => 'elementor',
@@ -132,7 +143,7 @@ function nrds_integrations() {
 					'elementor_default_editor' => array( __( 'Editor for new pages and posts', 'nrds-theme' ), __( 'With Elementor as the default, "Add New" opens Elementor; an "Add New (Block Editor)" link stays in each menu.', 'nrds-theme' ) ),
 				),
 			),
-			'amelia'      => array(
+			'amelia'             => array(
 				'name'    => 'Amelia',
 				'plugin'  => 'ameliabooking/ameliabooking.php',
 				'search'  => 'amelia booking',
@@ -142,7 +153,7 @@ function nrds_integrations() {
 					'amelia_sidebar' => array( __( 'Sidebars on pages with a booking form', 'nrds-theme' ), __( 'Hiding them gives the booking form the full width.', 'nrds-theme' ) ),
 				),
 			),
-			'sensei'      => array(
+			'sensei'             => array(
 				'name'    => 'Sensei LMS',
 				'plugin'  => 'sensei-lms/sensei-lms.php',
 				'search'  => 'sensei lms',
@@ -150,6 +161,17 @@ function nrds_integrations() {
 				'options' => array(
 					'sensei_hide_no_lessons'      => array( __( '"No published lessons" notice', 'nrds-theme' ), __( '"There are no published lessons in this course yet." on courses without published lessons.', 'nrds-theme' ) ),
 					'sensei_hide_self_enrollment' => array( __( 'Self-enrollment notice', 'nrds-theme' ), __( '"Please contact the course administrator to sign up for this course." on courses that don\'t allow self-enrollment.', 'nrds-theme' ) ),
+				),
+			),
+			'wp_course_listings' => array(
+				'name'    => 'WP Course Listings',
+				'plugin'  => 'wp-course-listings/wp-course-listings.php',
+				'search'  => 'wp course listings',
+				'url'     => 'https://github.com/kamodev/wp-course-listings/releases',
+				'summary' => __( 'Course pages get the title banner with the course\'s featured image and their own sidebar settings on the Layout tab. [course_listings] uses the theme\'s cards, and course details, prices, filters and tables take the theme colors and fonts.', 'nrds-theme' ),
+				'options' => array(
+					'wcl_course_header' => array( __( 'Course page banner', 'nrds-theme' ), __( 'Uses the course\'s featured image. Each course can override it in its Header Image box.', 'nrds-theme' ) ),
+					'wcl_card_style'    => array( __( 'Course listing cards', 'nrds-theme' ), __( 'Theme cards match the blog\'s and end with a "View course" link, unless the shortcode sets show_read_more="0".', 'nrds-theme' ) ),
 				),
 			),
 		)
@@ -228,6 +250,21 @@ function nrds_integration_choice_fields( $fields ) {
 		),
 		'sensei_hide_no_lessons'      => array( $hide, 'hide' ),
 		'sensei_hide_self_enrollment' => array( $hide, 'hide' ),
+		'wcl_course_header'           => array(
+			array(
+				'show'     => __( 'Show', 'nrds-theme' ),
+				'featured' => __( 'Only when it has a featured image', 'nrds-theme' ),
+				'hide'     => __( 'Hide', 'nrds-theme' ),
+			),
+			'featured',
+		),
+		'wcl_card_style'              => array(
+			array(
+				'theme'  => __( 'Theme cards, like the blog', 'nrds-theme' ),
+				'plugin' => __( 'The plugin\'s own cards', 'nrds-theme' ),
+			),
+			'theme',
+		),
 	);
 }
 add_filter( 'nrds_choice_fields', 'nrds_integration_choice_fields' );

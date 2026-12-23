@@ -1,0 +1,113 @@
+/* ==========================================================================
+   WP Course Listings: course details, [course_listings] cards, filters and
+   tables in the theme's colors and fonts. Loaded by
+   inc/integrations/course-listings.php; phone rules are in screens.css.
+
+   The plugin's stylesheet can load after this one (the shortcode adds it in
+   the page body), so every rule here starts with a body class to win.
+   ========================================================================== */
+
+/* The plugin takes its colors and fonts from these properties. */
+body.nrds-courses {
+	--wcl-accent: var(--nrd-primary);
+	--wcl-accent-hover: var(--nrd-primary-hover);
+	--wcl-program: var(--nrd-secondary);
+	--wcl-text: var(--nrd-dark);
+	--wcl-muted: var(--nrd-text-muted);
+	--wcl-border: var(--nrd-border);
+	--wcl-surface: var(--nrd-light);
+	--wcl-surface-alt: var(--nrd-surface-alt);
+	--wcl-heading-font: var(--nrd-font-head);
+	--wcl-radius: 0;
+}
+
+/* ---------- Cards, like .nrds-card in content.css ---------- */
+.nrds-course-cards .wcl-listing .wcl-course-listings {
+	gap: 28px;
+}
+
+.nrds-course-cards .wcl-listing.wcl-cols-auto:not(.wcl-layout-list) .wcl-course-listings {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course {
+	gap: 0;
+	overflow: hidden;
+	padding: 0;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-thumb {
+	margin: 0;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-thumb img {
+	border-radius: 0;
+	object-fit: cover;
+}
+
+.nrds-course-cards .wcl-listing.wcl-ratio-original .wcl-course-listings .wcl-course-thumb img {
+	aspect-ratio: 16 / 10;
+}
+
+.nrds-course-cards .wcl-listing.wcl-layout-list .wcl-course-listings .wcl-course-thumb {
+	flex: 0 0 min(38%, 340px);
+}
+
+.nrds-course-cards .wcl-listing.wcl-layout-list.wcl-ratio-original .wcl-course-listings .wcl-course-thumb img {
+	height: 100%;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-body {
+	padding: 20px 22px 24px;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-title {
+	font-size: 1.35rem;
+	margin: 0 0 .4rem;
+	text-transform: var(--nrds-heading-case, uppercase);
+}
+
+/* The price row, or the link when there is none, sits at the card's foot. */
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-purchase {
+	margin-top: auto;
+	padding-top: 15px;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-more {
+	font-family: var(--nrd-font-head);
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.nrds-course-cards .wcl-listing .wcl-course-listings .wcl-course-purchase + .wcl-course-more {
+	margin-top: 0;
+}
+
+/* "Courses in Program Order" runs across the whole grid. */
+.nrds-course-cards .wcl-listing .wcl-course-listings::before {
+	grid-column: 1 / -1;
+	margin-bottom: 0;
+}
+
+/* ---------- Page links, like .nrds-pagination ---------- */
+.nrds-course-cards .wcl-pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 2.5rem;
+}
+
+.nrds-course-cards .wcl-pagination .page-numbers {
+	display: inline-grid;
+	margin: 0;
+	min-width: 42px;
+	padding: 8px 12px;
+	place-items: center;
+}
+
+.nrds-course-cards .wcl-pagination .page-numbers.current,
+.nrds-course-cards .wcl-pagination a.page-numbers:hover {
+	background: var(--nrd-primary);
+	border-color: var(--nrd-primary);
+	color: var(--nrd-on-primary);
+}

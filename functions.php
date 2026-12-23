@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NRDS_VERSION', '3.6.5' );
+define( 'NRDS_VERSION', '3.7.0' );
 define( 'NRDS_DIR', get_template_directory() );
 define( 'NRDS_URI', get_template_directory_uri() );
 
@@ -24,8 +24,8 @@ require NRDS_DIR . '/inc/front-page.php';
 // Customize → Front Page. Loaded everywhere: the Customizer preview is a front-end request.
 require NRDS_DIR . '/inc/customize-front-page.php';
 
-// Plugin integrations (WooCommerce, FunnelKit, Elementor, Amelia, Sensei LMS),
-// each loaded only when its plugin is active and its switch in Theme Settings
+// Plugin integrations (WooCommerce, FunnelKit, Elementor, Amelia, Sensei LMS,
+// WP Course Listings), each loaded only when its plugin is active and its switch in Theme Settings
 // → Integrations is on.
 require NRDS_DIR . '/inc/integrations/integrations.php';
 
