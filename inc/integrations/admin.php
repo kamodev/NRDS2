@@ -34,6 +34,10 @@ function nrds_render_plugin_status( $slug ) {
 		return;
 	}
 	echo '<span class="nrds-status">' . esc_html__( 'Not installed', 'nrds-theme' ) . '</span>';
+	if ( ! empty( $integration['url'] ) ) {
+		echo ' <a class="button button-small" href="' . esc_url( $integration['url'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Download', 'nrds-theme' ) . '</a>';
+		return;
+	}
 	if ( current_user_can( 'install_plugins' ) ) {
 		$url = self_admin_url( 'plugin-install.php?tab=search&type=term&s=' . rawurlencode( $integration['search'] ) );
 		echo ' <a class="button button-small" href="' . esc_url( $url ) . '">' . esc_html__( 'Install', 'nrds-theme' ) . '</a>';

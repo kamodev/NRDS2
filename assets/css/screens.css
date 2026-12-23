@@ -52,6 +52,27 @@
 	}
 }
 
+/* ---------- Course listings (from assets/css/course-listings.css) ----------
+   The plugin stacks its list layout at 700px. */
+@media (max-width: 700px) {
+	.nrds-course-cards .wcl-listing.wcl-layout-list .wcl-course-listings .wcl-course-thumb {
+		flex: none;
+		width: 100%;
+	}
+	.nrds-course-cards .wcl-listing.wcl-layout-list.wcl-ratio-original .wcl-course-listings .wcl-course-thumb img {
+		height: auto;
+	}
+}
+
+/* The plugin's card styles also match its table rows; keep those as rows
+   where the table isn't stacked. */
+@media (min-width: 701px) {
+	.nrds-courses .wcl-listing .wcl-course-table .wcl-course {
+		border: 0;
+		display: table-row;
+	}
+}
+
 /* Hide the main menu on small screens and show when toggled (animated)
    Breakpoint: 900px for tablets/phones (also in assets/js/script.js) */
 @media (max-width: 900px) {
